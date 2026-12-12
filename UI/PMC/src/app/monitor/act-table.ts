@@ -1,4 +1,4 @@
-import { Component, inject, input, output, computed, signal, ElementRef, DestroyRef, afterNextRender } from '@angular/core';
+import { Component, inject, input, output, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -122,22 +122,6 @@ const UNIT: Record<string, string> = { 'Rs Cr': '₹ Cr', m: 'Mtr', km: 'Km', sq
   `,
 })
 export class ActTable {
-  // keeps the column header row just below the sticky view-tabs bar while the page or the table scrolls
-  private readonly host = inject(ElementRef<HTMLElement>);
-  private readonly stickInit = (() => {
-    const onScroll = () => {
-      const box = this.host.nativeElement.querySelector('.plist.wbal') as HTMLElement | null;
-      if (!box) return;
-      const bar = document.querySelector('m-view-tabs') as HTMLElement | null;
-      const barBottom = bar ? bar.getBoundingClientRect().bottom : 0;
-      const off = Math.max(0, Math.round(barBottom - box.getBoundingClientRect().top));
-      box.style.setProperty('--stick', off + 'px');
-      box.classList.toggle('stuck', off > 0 || box.scrollTop > 0);
-    };
-    afterNextRender(() => { window.addEventListener('scroll', onScroll, true); window.addEventListener('resize', onScroll); onScroll(); });
-    inject(DestroyRef).onDestroy(() => { window.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', onScroll); });
-    return true;
-  })();
   protected readonly fmt = fmt;
   protected readonly fp = figText;
   protected readonly fz = figNonZero;

@@ -1905,12 +1905,3 @@ table:not(.xg-t):not(:is(m-gantt-page, m-action-plan) table) > thead > tr > * { 
 .table-responsive { max-height: calc(100vh - 160px); overflow: auto; }
 .tscroll { max-height: calc(100vh - 160px); }
 
-/* Work Progress (activity) tables: the box scrolls both ways so the column header row stays on top */
-@media (min-width: 641px) {
-  .plist.wbal { overflow: auto !important; max-height: calc(100vh - 150px); }
-  .plist.wbal .prow.phead { position: sticky !important; top: var(--stick, 0px) !important; z-index: 6; }
-}
-@media (min-width: 641px) {
-  /* header gets a soft shadow once it is riding over the rows */
-  .plist.wbal.stuck .prow.phead { box-shadow: 0 6px 10px -6px rgba(20, 40, 70, .28); }
-}
