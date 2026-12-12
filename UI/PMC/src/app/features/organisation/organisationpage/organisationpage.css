@@ -1,0 +1,385 @@
+:host {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.org-chart-page {
+  width: 100%;
+  background: transparent;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.org-chart-scroll {
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.org-chart-canvas {
+  min-width: 1740px;
+  padding: 0.5rem 1rem 2.5rem;
+}
+
+/* Title Header */
+.org-title-box {
+  background-color: #93c5fd;
+  border: 1.5px solid #1e293b;
+  border-radius: 4px;
+  min-width: 380px;
+  color: #0f172a;
+}
+
+.org-title-box h2 {
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+}
+
+/* Base Node Card */
+.org-node {
+  border: 1.5px solid #1e293b;
+  border-radius: 4px;
+  padding: 6px 10px;
+  text-align: center;
+  width: 300px;
+  line-height: 1.25;
+}
+
+.node-title {
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.node-subtitle {
+  font-weight: 500;
+  font-size: 0.76rem;
+  margin-top: 2px;
+}
+
+.node-phone {
+  font-size: 0.7rem;
+  margin-top: 2px;
+}
+
+.dept-box {
+  width: 100%;
+  max-width: 152px;
+  padding: 5px 6px;
+  border-radius: 4px;
+}
+
+.dept-box .node-title {
+  font-size: 0.7rem;
+}
+
+.dept-box .node-subtitle {
+  font-size: 0.66rem;
+}
+
+.dept-box .node-phone {
+  font-size: 0.62rem;
+}
+
+/* Colors matching reference */
+.node-yellow {
+  background-color: #fef08a;
+}
+
+.node-blue {
+  background-color: #bae6fd;
+}
+
+.node-green {
+  background-color: #bbf7d0;
+}
+
+.node-peach {
+  background-color: #fed7aa;
+}
+
+.node-pink {
+  background-color: #fbcfe8;
+}
+
+.node-grey {
+  background-color: #e2e8f0;
+}
+
+/* Connectors */
+.v-line {
+  width: 1.5px;
+  height: 18px;
+  background-color: #1e293b;
+}
+
+/* Vertical line with attached arrowhead at bottom */
+.v-line-down {
+  width: 1.5px;
+  flex: 1 1 auto;
+  min-height: 24px;
+  background-color: #1e293b;
+  position: relative;
+}
+
+.v-line-down::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -3.5px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid #1e293b;
+}
+
+.v-arrow-down {
+  width: 1.5px;
+  height: 18px;
+  background-color: #1e293b;
+  position: relative;
+}
+
+.v-arrow-down::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -3.5px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid #1e293b;
+}
+
+/* Longer downward arrow */
+.v-arrow-down-lg {
+  width: 1.5px;
+  height: 24px;
+  background-color: #1e293b;
+  position: relative;
+}
+
+.v-arrow-down-lg::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -3.5px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid #1e293b;
+}
+
+/* Arrow pointing UP into EPC Contractor box */
+.v-arrow-up {
+  width: 1.5px;
+  height: 18px;
+  background-color: #1e293b;
+  position: relative;
+}
+
+.v-arrow-up::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -3.5px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 6px solid #1e293b;
+}
+
+/* 3-Column Branch */
+.tree-3-col {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+}
+
+.tree-3-top-line {
+  width: 66.666%;
+  height: 1.5px;
+  background-color: #1e293b;
+  margin: 0 auto;
+}
+
+.tree-3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.tree-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 2-Column Branch */
+.tree-2-col {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+}
+
+.tree-2-top-line {
+  width: 50%;
+  height: 1.5px;
+  background-color: #1e293b;
+  margin: 0 auto;
+}
+
+.tree-2-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+/* Project Coordinator Side Attachment */
+.spine-coord-wrapper {
+  position: relative;
+  width: 660px;
+  height: 70px;
+}
+
+.spine-line-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  height: 35px;
+  background-color: #1e293b;
+  transform: translateX(-50%);
+}
+
+.spine-line-bottom {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  width: 1.5px;
+  height: 35px;
+  background-color: #1e293b;
+  transform: translateX(-50%);
+}
+
+.spine-line-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -3.5px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid #1e293b;
+}
+
+/* Horizontal line pointing LEFT into vertical spine */
+.coord-arrow-left {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  right: 150px;
+  height: 1.5px;
+  background-color: #1e293b;
+}
+
+.coord-arrow-left::before {
+  content: '';
+  position: absolute;
+  top: -3.5px;
+  left: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-right: 6px solid #1e293b;
+}
+
+.coord-box-pos {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+/* Bottom Departments Row */
+.dept-section {
+  width: 100%;
+}
+
+.dept-top-bar {
+  width: 90%;
+  height: 1.5px;
+  background-color: #1e293b;
+  margin: 0 auto;
+}
+
+.dept-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dept-col {
+  flex: 1 1 0;
+  min-width: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dept-col-civil {
+  flex: 2.3 1 0;
+  min-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.civil-branch-box {
+  width: 100%;
+}
+
+.civil-top-bar {
+  width: 50%;
+  height: 1.5px;
+  background-color: #1e293b;
+  margin: 0 auto;
+}
+
+.civil-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.civil-sub-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Civil Execution Sub-Work Pair */
+.civil-work-pair {
+  width: 100%;
+}
+
+.civil-work-bar {
+  width: 50%;
+  height: 1.5px;
+  background-color: #1e293b;
+  margin: 0 auto;
+}
+
+.civil-work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.civil-work-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.civil-work-bottom-bar {
+  width: 50%;
+  height: 1.5px;
+  background-color: #1e293b;
+  margin: 0 auto;
+}

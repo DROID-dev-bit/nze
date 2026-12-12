@@ -1,0 +1,352 @@
+/* Action plan (m-action-plan): the client's Excel "Action Plan" sheet as a live grid. Blue mono theme;
+   red only for delay, green only for cleared / completed. */
+m-action-plan { display: block; min-width: 0; }
+.ap-card { --ap-blue: #2a6fc9; --ap-navy: #1f3b5c; --ap-l1: #f6f9fe; --ap-l2: #eaf2fc; --ap-line: #dde7f3; --ap-red: #c0392b; --ap-grn: #2f8a55; --ap-mut: #7d8aa0; }
+.ap-card .red { color: #c0392b; }
+.ap-card .grn { color: #2f8a55; }
+.ap-card .mut { color: #7d8aa0; }
+
+/* sections */
+.ap-sec { margin-top: 18px; }
+.ap-none { margin: 0; color: #3d5068; font-size: .92rem; }
+.ap-note { margin: 6px 0 0; font-size: .8rem; color: #7d8aa0; }
+
+/* the toolbar: Week | Day | Month, the span of the calendar, Today, download, print */
+.ap-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.ap-sp { flex: 1; }
+.ap-seg { display: inline-flex; border: 1px solid #c9d8ec; border-radius: 8px; overflow: hidden; }
+.ap-seg button { background: #fff; border: 0; padding: 6px 14px; font: inherit; font-size: .86rem; font-weight: 600; color: #1f3b5c; cursor: pointer; }
+.ap-seg button + button { border-left: 1px solid #c9d8ec; }
+.ap-seg button:hover:not(.on) { background: #f6f9fe; color: #2a6fc9; }
+.ap-seg button.on { background: #2a6fc9; color: #fff; }
+.ap-seg button:focus-visible, .ap-btn:focus-visible { outline: 2px solid #2a6fc9; outline-offset: 2px; }
+.ap-range { font-size: .82rem; color: #5b6b82; font-variant-numeric: tabular-nums; }
+.ap-btn { background: #fff; border: 1px solid #c9d8ec; border-radius: 8px; padding: 6px 11px; font: inherit; font-size: .86rem; color: #1f3b5c; cursor: pointer; }
+.ap-btn:hover { border-color: #2a6fc9; color: #2a6fc9; }
+.ap-btn:disabled { opacity: .6; cursor: progress; }
+
+/* the header strip and the grid: the same columns (one <colgroup>), the strip pinned under the page's tab bar */
+.ap-tbl {
+  --w-sl: 34px; --w-act: 170px; --w-u: 46px; --w-tot: 64px; --w-ttd: 68px; --w-cmp: 78px; --w-bal: 64px; --w-st: 98px; --w-lab: 84px;
+  --l-act: var(--w-sl); --l-u: calc(var(--l-act) + var(--w-act)); --l-tot: calc(var(--l-u) + var(--w-u)); --l-ttd: calc(var(--l-tot) + var(--w-tot));
+  --l-cmp: calc(var(--l-ttd) + var(--w-ttd)); --l-bal: calc(var(--l-cmp) + var(--w-cmp)); --l-st: calc(var(--l-bal) + var(--w-bal)); --l-lab: calc(var(--l-st) + var(--w-st));
+  /* all the columns before the calendar, and the part of them that stays frozen */
+  --w-fz: calc(var(--w-sl) + var(--w-act) + var(--w-u) + var(--w-tot) + var(--w-ttd) + var(--w-cmp) + var(--w-bal) + var(--w-st) + var(--w-lab));
+  --stuck: calc(var(--l-lab) + var(--w-lab));
+}
+.ap-head {
+  position: sticky; top: var(--ap-top, var(--tabs-h, 54px)); z-index: 15;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain;
+  border: 1px solid #dde7f3; border-bottom: 0; border-radius: 8px 8px 0 0; background: #eaf2fc; box-shadow: 0 5px 6px -6px rgba(31, 59, 92, .45);
+}
+.ap-head::-webkit-scrollbar { display: none; }
+.ap-grid { overflow-x: auto; overflow-y: hidden; border: 1px solid #dde7f3; border-top: 0; border-radius: 0 0 8px 8px; position: relative; background: #fff; }
+.ap-grid thead.ap-pth { display: none; }
+.ap-tbl table { table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; color: #1f3b5c; }
+.ap-tbl col.k-sl { width: var(--w-sl); }
+.ap-tbl col.k-act { width: var(--w-act); }
+.ap-tbl col.k-u { width: var(--w-u); }
+.ap-tbl col.k-tot { width: var(--w-tot); }
+.ap-tbl col.k-ttd { width: var(--w-ttd); }
+.ap-tbl col.k-cmp { width: var(--w-cmp); }
+.ap-tbl col.k-bal { width: var(--w-bal); }
+.ap-tbl col.k-st { width: var(--w-st); }
+.ap-tbl col.k-lab { width: var(--w-lab); }
+.ap-tbl th, .ap-tbl td { border-right: 1px solid #e6edf6; border-bottom: 1px solid #e6edf6; padding: 0 6px; height: 28px; white-space: nowrap; }
+.ap-tbl tr.sz > td { height: 0; padding: 0; border: 0; }
+
+/* header rows */
+.ap-tbl thead th { background: #eaf2fc; color: #1f3b5c; font-size: 12.5px; font-weight: 650; text-align: center; }
+.ap-tbl thead .h1 th { height: 30px; }
+.ap-tbl thead .h2 th { height: 24px; font-size: 11.5px; }
+.ap-tbl thead .hl th { height: 26px; font-size: 12px; }
+.ap-tbl thead th small { display: block; font-weight: 400; font-size: 11px; color: #5b6b82; }
+.ap-tbl thead th.mh { text-align: left; border-bottom-color: #c9d8ec; letter-spacing: .04em; border-right: 2px solid #c9d8ec; }
+.ap-tbl thead th.mh.nowm { background: #d6e6fa; }
+.ap-tbl thead th.wg { text-align: left; font-weight: 600; color: #3d5068; border-bottom-color: #d3e0f0; border-right: 1px solid #c9d8ec; }
+.ap-tbl thead th.wg.now { background: #d6e6fa; color: #1f3b5c; }
+/* a heading over many columns keeps its text in view just right of the frozen columns */
+.ap-tbl .mh-t { position: sticky; left: calc(var(--stuck) + 8px); display: inline-block; }
+.ap-tbl thead th.ph.now { background: #2a6fc9; color: #fff; }
+.ap-tbl thead th.ph.now small { color: #e3edfa; }
+.ap-tbl thead th.ph.mt { background: #dfeaf8; border-right: 2px solid #c9d8ec; }
+.ap-tbl thead th.ph.d { padding: 0; line-height: 1.05; }
+.ap-tbl thead .hl th.ph.d { height: 32px; }
+.ap-tbl thead th.ph.d b { display: block; font-weight: 700; font-size: 12.5px; }
+.ap-tbl thead th.ph.d small { font-size: 10.5px; font-weight: 500; }
+.ap-tbl thead th.ph.sun:not(.now) { background: #e3ecf8; }
+
+/* frozen columns */
+.ap-tbl .fz { position: sticky; z-index: 2; background: #fff; }
+.ap-tbl thead .fz { z-index: 6; background: #eaf2fc; vertical-align: middle; white-space: normal; line-height: 1.15; }
+.ap-tbl .f-sl { left: 0; text-align: center; color: #5b6b82; }
+.ap-tbl .f-act { left: var(--l-act); white-space: normal; text-align: left; line-height: 1.2; padding: 4px 8px; }
+.ap-tbl .f-u { left: var(--l-u); text-align: center; color: #5b6b82; font-size: 13px; }
+.ap-tbl .f-tot { left: var(--l-tot); text-align: right; }
+.ap-tbl .f-ttd { left: var(--l-ttd); text-align: right; }
+.ap-tbl .f-cmp { left: var(--l-cmp); text-align: right; }
+.ap-tbl .f-bal { left: var(--l-bal); text-align: right; }
+.ap-tbl .f-st { left: var(--l-st); text-align: left; white-space: normal; }
+.ap-tbl .f-lab { left: var(--l-lab); text-align: left; font-size: 12.5px; font-weight: 650; color: #5b6b82; background: #f6f9fe; border-right: 2px solid #c9d8ec; }
+.ap-tbl thead .f-ttd, .ap-tbl thead .f-tot, .ap-tbl thead .f-cmp, .ap-tbl thead .f-bal { text-align: right; }
+.ap-tbl thead .f-act, .ap-tbl thead .f-st { text-align: left; }
+.ap-grid td.f-cmp.c { color: #2a6fc9; font-weight: 700; }
+.ap-grid .f-act .nm { background: none; border: 0; padding: 0; font: inherit; font-weight: 650; color: #1f3b5c; text-align: left; cursor: pointer; }
+.ap-grid .f-act .nm:hover { color: #2a6fc9; text-decoration: underline; }
+/* long names (approvals, land steps) stay within three lines; the full name is in the tooltip */
+.ap-grid .f-act .nm, .ap-grid .f-act .tg span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.ap-grid .f-act small { display: block; font-size: 11px; color: #8a99ad; }
+.ap-grid .f-tot sup { color: #2a6fc9; margin-left: 1px; }
+
+/* status */
+.ap-grid .st { display: inline-block; font-size: 12.5px; font-weight: 650; padding: 2px 8px; border-radius: 10px; line-height: 1.3; }
+.ap-grid .st.late { background: #fdecea; color: #c0392b; }
+.ap-grid .st.ok { background: #eaf2fc; color: #2a6fc9; }
+.ap-grid .st.done { background: #e8f5ee; color: #2f8a55; }
+.ap-grid .st.notyet, .ap-grid .st.none { background: #f3f5f8; color: #7d8aa0; font-weight: 500; }
+.ap-grid .f-st small.from { display: block; font-size: 11px; color: #8a99ad; margin-top: 1px; }
+
+/* period cells: weeks, month totals, days, months */
+.ap-grid td.wc, .ap-grid td.mt { text-align: center; overflow: hidden; padding: 0 4px; }
+.ap-grid td.mt { background: #f6f9fe; font-weight: 650; border-right: 2px solid #c9d8ec; }
+.ap-grid td.dy { padding: 0 2px; font-size: 12.5px; }
+.ap-grid td.sun { background: #fbfcfe; }
+.ap-tbl .we { border-right-color: #d3e0f0; }
+.ap-tbl .me, .ap-tbl .ye { border-right: 2px solid #c9d8ec; }
+.ap-grid td.cp { cursor: pointer; }
+.ap-grid td.cp:hover { outline: 2px solid #2a6fc9; outline-offset: -2px; }
+.ap-grid td.now { background: #eaf2fc; }
+.ap-grid .ap-r.t td.wc { color: #1f3b5c; }
+.ap-grid .ap-r.c td.wc, .ap-grid .ap-r.c td.mt { color: #2a6fc9; font-weight: 650; }
+.ap-grid .ap-r.d td.red { color: #c0392b; font-weight: 750; }
+.ap-grid .ap-r.d td.zero { color: #a9b6c7; }
+.ap-grid .ap-r.d td.tick, .ap-grid .ap-r.d td.done { color: #2f8a55; font-size: 11.5px; font-weight: 700; white-space: normal; line-height: 1.05; }
+.ap-grid .ap-r.d td.dy.tick, .ap-grid .ap-r.d td.dy.done { font-size: 10px; letter-spacing: -.2px; padding: 1px 1px; }
+/* under a delay: the date(s) the outstanding shortfall became due, small and grey, in brackets */
+.ap-grid .ap-r.d td.red { white-space: normal; line-height: 1.1; padding-top: 2px; padding-bottom: 2px; }
+.ap-grid td .due { display: block; margin-top: 1px; font-size: 9.5px; font-weight: 500; font-style: normal; color: #7d8aa0; line-height: 1.12; white-space: normal; letter-spacing: -.15px; overflow-wrap: anywhere; }
+.ap-grid td.dy .due { font-size: 8.5px; letter-spacing: -.3px; }
+.ap-grid .ap-r.d td, .ap-grid .ap-r.d th, .ap-grid .ap-r.one td, .ap-grid .ap-r.one th, .ap-grid .ap-r.t td[rowspan] { border-bottom: 2px solid #d3e0f0; }
+.ap-grid .ap-r.late .f-sl { box-shadow: inset 4px 0 0 #c0392b; }
+.ap-grid .ap-r.fin td, .ap-grid .ap-r.fin th { background: #f1f9f4; }
+.ap-grid .ap-r.fin .f-lab { color: #2f8a55; }
+.ap-grid .ap-r.none td.span { text-align: left; color: #7d8aa0; font-style: italic; padding: 0 12px; }
+.ap-grid .ap-r.none .span-t { position: sticky; left: calc(var(--stuck) + 12px); display: inline-block; }
+.ap-grid .ap-r.none td.span .spinner-border { width: 12px; height: 12px; border-width: 2px; vertical-align: -1px; margin-right: 4px; }
+
+/* completed activities: one row, ✓ where it was finished, a red badge where a shortfall was carried */
+.ap-grid .cp .cv { display: block; font-weight: 650; color: #2a6fc9; font-size: 13.5px; line-height: 1.2; }
+.ap-grid .cp .bdg { display: inline-block; margin-top: 2px; font-size: 11px; line-height: 15px; color: #fff; background: #c0392b; border-radius: 8px; padding: 0 5px; }
+.ap-grid td.wc .grn, .ap-grid td.mt .grn { color: #2f8a55; font-weight: 750; white-space: normal; line-height: 1.1; }
+.ap-grid td.dy .grn { font-size: 10.5px; letter-spacing: -.2px; }
+.ap-grid .ap-r.fin .f-lab { white-space: normal; line-height: 1.1; }
+
+/* tasks and opening balances in the Completed row */
+.ap-grid .ap-r.c td.grn { color: #2f8a55; font-weight: 750; }
+.ap-grid td.ob { font-style: italic; }
+.ap-grid td.ob::after { content: '*'; color: #2a6fc9; font-style: normal; margin-left: 1px; }
+
+/* sub-items: a collapsible group row with its activities together */
+.ap-grid .ap-r.g td, .ap-grid .ap-r.g th { background: #f3f7fd; }
+.ap-grid .ap-r.g td.fz { background: #eaf1fb; }
+.ap-grid .ap-r.g .f-lab { background: #e3edfa; }
+.ap-grid .ap-r.g td.wc, .ap-grid .ap-r.g td.mt { font-weight: 700; }
+.ap-grid .ap-r.g td.now { background: #e1ecfa; }
+.ap-grid .ap-r.g.fin td, .ap-grid .ap-r.g.fin th { background: #edf7f1; }
+.ap-grid .f-act .tg { display: inline-flex; gap: 6px; align-items: baseline; background: none; border: 0; padding: 0; font: inherit; font-weight: 750; color: #1f3b5c; text-align: left; cursor: pointer; }
+.ap-grid .f-act .tg:hover span { color: #2a6fc9; text-decoration: underline; }
+.ap-grid .f-act .tg .bi { font-size: 10px; color: #2a6fc9; flex: none; }
+
+/* the room kept for the columns not drawn (wide grids draw only the columns near the scroll position) */
+.ap-tbl th.sp, .ap-tbl td.sp { padding: 0; border-right: 0; background: #fff; }
+.ap-tbl thead th.sp { background: #eaf2fc; }
+
+/* the grid's width decides how much stays frozen (the page may have a side menu) */
+.ap-sec:has(> .ap-grid) { container-type: inline-size; }
+/* narrower than a desktop (iPad, 12-12-2026): Sl. No., Activity, Unit, Status and Particulars stay frozen; the four
+   Quantity columns scroll under them (Status then sits right after Unit) */
+@container (max-width: 1099.98px) {
+  .ap-tbl { --l-st: calc(var(--l-u) + var(--w-u)); --l-lab: calc(var(--l-st) + var(--w-st)); }
+  .ap-tbl .f-tot, .ap-tbl .f-ttd, .ap-tbl .f-cmp, .ap-tbl .f-bal { position: static; }
+}
+/* narrow tablets: Status scrolls too; Sl. No., Activity, Unit and Particulars stay */
+@container (max-width: 699.98px) {
+  .ap-tbl { --l-lab: calc(var(--l-u) + var(--w-u)); }
+  .ap-tbl .f-st { position: static; }
+}
+/* phones: the activity name and the row label stay; everything else scrolls under them */
+@container (max-width: 599.98px) {
+  .ap-tbl .f-u { position: static; }
+  .ap-tbl { --w-sl: 0px; --w-act: 116px; --w-lab: 72px; --l-act: 0px; --l-lab: var(--w-act); }
+  .ap-tbl .f-sl { padding: 0; border-right: 0; font-size: 0; overflow: hidden; }
+  .ap-tbl .f-act { padding: 4px 6px; font-size: 13px; }
+  .ap-grid .ap-r.late .f-act { box-shadow: inset 4px 0 0 #c0392b; }
+  .ap-tbl .f-lab { font-size: 11.5px; padding: 0 4px; }
+}
+@media (max-width: 699.98px) {
+  .ap-range { display: none; }
+}
+
+/* 6. drawer */
+.ap-back { position: fixed; inset: 0; background: rgba(15, 30, 50, .28); z-index: 1060; }
+.ap-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(410px, 100vw); background: #fff; z-index: 1061; box-shadow: -8px 0 30px rgba(15, 30, 50, .18);
+  overflow-y: auto; padding: 16px 18px 22px; color: #1f3b5c; display: flex; flex-direction: column; gap: 12px; }
+.ap-drawer header { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; border-bottom: 1px solid #e6edf6; padding-bottom: 10px; }
+.ap-drawer header .sub { font-size: .78rem; font-weight: 650; color: #2a6fc9; text-transform: uppercase; letter-spacing: .04em; }
+.ap-drawer header h4 { margin: 2px 0 0; font-size: 1.15rem; font-weight: 700; color: #1f3b5c; }
+.ap-drawer header small { color: #8a99ad; }
+.ap-drawer .x { background: none; border: 1px solid #dde7f3; border-radius: 8px; width: 34px; height: 34px; color: #1f3b5c; cursor: pointer; flex: none; }
+.ap-drawer dl { margin: 0; display: flex; flex-direction: column; }
+.ap-drawer dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed #e6edf6; }
+.ap-drawer dt { font-weight: 500; color: #5b6b82; font-size: .88rem; }
+.ap-drawer dd { margin: 0; font-weight: 650; font-size: .95rem; text-align: right; font-variant-numeric: tabular-nums; }
+.ap-drawer dd.c { color: #2a6fc9; }
+.ap-drawer dd.red { color: #c0392b; }
+.ap-drawer dd.grn { color: #2f8a55; }
+.ap-drawer .say { margin: 0; background: #f6f9fe; border-radius: 8px; padding: 10px 12px; font-size: .9rem; line-height: 1.45; }
+.ap-drawer .why { display: flex; flex-direction: column; gap: 2px; font-size: .88rem; }
+.ap-drawer .why b, .ap-drawer .ents b { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #5b6b82; }
+.ap-drawer .ents { display: flex; flex-direction: column; gap: 4px; font-size: .86rem; }
+.ap-drawer .ents > div { display: grid; grid-template-columns: 88px minmax(56px, auto) 1fr; gap: 8px; }
+.ap-drawer .ents .q { font-weight: 700; color: #2a6fc9; text-align: right; }
+.ap-drawer .ents .r { color: #5b6b82; }
+.ap-open { align-self: flex-start; margin-top: 4px; background: #2a6fc9; color: #fff !important; border-radius: 8px; padding: 8px 14px; font-weight: 650; text-decoration: none; }
+.ap-open:hover { background: #1f5aa8; }
+
+/* print: one header only (the grid's own, repeated on every page; the pinned strip is a screen aid) */
+@media print {
+  .ap-head { display: none !important; }
+  .ap-grid thead.ap-pth { display: table-header-group !important; }
+  .ap-grid { border-top: 1px solid #dde7f3; border-radius: 8px; }
+  .ap-tbl .mh-t, .ap-grid .ap-r.none .span-t { position: static !important; }
+  .ap-grid td, .ap-grid th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* the Print button: the work calendar alone, landscape, the columns that were on screen */
+  body.ap-print .mon-page > :not(m-action-plan) { display: none !important; }
+  body.ap-print .ap-bar, body.ap-print .ap-drawer, body.ap-print .ap-back { display: none !important; }
+  body.ap-print .ap-grid { max-height: none !important; overflow: visible !important; border: 0; }
+  body.ap-print .ap-tbl { --w-act: 120px; }
+  body.ap-print .ap-grid table { font-size: 10px; width: auto !important; table-layout: auto !important; }
+  body.ap-print .ap-grid .fz { position: static !important; }
+  body.ap-print .ap-grid th, body.ap-print .ap-grid td { height: 18px; padding: 0 3px; }
+  body.ap-print .ap-tbl col.k-w, body.ap-print .ap-tbl col.k-mt, body.ap-print .ap-tbl col.k-m { width: 34px !important; }
+  body.ap-print .ap-tbl col.k-d { width: 22px !important; }
+  body.ap-print .ap-card { box-shadow: none; border: 0; }
+}
+
+/* WORK CALENDAR heading, as the PROGRESS heading of the tables */
+.ap-wc-h { display: flex; justify-content: center; padding: 4px 0 10px; }
+.ap-wc-h h2 { margin: 0; font-size: 1.12rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: var(--navy, #1f3b5c); text-align: center; }
+
+/* each row's working span, from its start to its end: light green completed, light blue in progress, light grey not started */
+.ap-grid td.sp-g { background-color: #e9f6ed !important; }
+.ap-grid td.sp-b { background-color: #e3eefb !important; }
+.ap-grid td.sp-n { background-color: #eef0f3 !important; }
+
+/* Quantity heading over Total / Target / Completed / Balance (as the PROGRESS tables); week headings centred */
+.ap-tbl th.qgrp, .ap-grid th.qgrp { text-align: center !important; font-weight: 800; color: #1f3b5c; background: #c9dbf1 !important; border-bottom: 1px solid #b9cde8; }
+.ap-tbl th.qsub, .ap-grid th.qsub { text-align: center !important; font-size: .78rem; font-weight: 700; background: #e3edf9 !important; vertical-align: middle; }
+.ap-tbl th.wg, .ap-tbl th.wg .mh-t, .ap-grid th.wg, .ap-grid th.wg .mh-t { text-align: center !important; justify-content: center; }
+
+/* rich colours (10-12-2026): the frozen columns in one colour; each month its own colour (month heading solid, weeks and days lighter), bold */
+.ap-tbl tbody td.fz, .ap-tbl tbody th.fz { background: #eef4fc; }
+.ap-tbl tbody .ap-r.g td.fz, .ap-tbl tbody .ap-r.g th.fz { background: #dde9f8; }
+.ap-tbl tbody th.f-lab { background: #e4edf9; color: #1f3b5c; font-weight: 700; }
+.ap-tbl thead th.mh, .ap-tbl thead th.wg, .ap-tbl thead tr.hl th { font-weight: 800 !important; }
+.ap-tbl thead th.mh .mh-t { font-weight: 800; letter-spacing: .04em; }
+.ap-tbl thead th.mh.mc0 { background: #1f6fd1 !important; color: #fff !important; }
+.ap-tbl thead th.mh.mc1 { background: #0f8f7e !important; color: #fff !important; }
+.ap-tbl thead th.mh.mc2 { background: #6f45c9 !important; color: #fff !important; }
+.ap-tbl thead th.mh.mc3 { background: #d0771f !important; color: #fff !important; }
+.ap-tbl thead th.mh.mc4 { background: #b8235f !important; color: #fff !important; }
+.ap-tbl thead th.mh.mc5 { background: #2b8a3e !important; color: #fff !important; }
+.ap-tbl thead th.wg.mc0:not(.now), .ap-tbl thead tr.hl th.mc0:not(.now) { background: #d6e6fb !important; color: #12407e !important; }
+.ap-tbl thead th.wg.mc1:not(.now), .ap-tbl thead tr.hl th.mc1:not(.now) { background: #d2f0eb !important; color: #0b5a50 !important; }
+.ap-tbl thead th.wg.mc2:not(.now), .ap-tbl thead tr.hl th.mc2:not(.now) { background: #e6dcfa !important; color: #4a2a8f !important; }
+.ap-tbl thead th.wg.mc3:not(.now), .ap-tbl thead tr.hl th.mc3:not(.now) { background: #fbe6cf !important; color: #8a4a0c !important; }
+.ap-tbl thead th.wg.mc4:not(.now), .ap-tbl thead tr.hl th.mc4:not(.now) { background: #f8d9e6 !important; color: #7d1440 !important; }
+.ap-tbl thead th.wg.mc5:not(.now), .ap-tbl thead tr.hl th.mc5:not(.now) { background: #d9f0dc !important; color: #1d5e2a !important; }
+.ap-tbl thead tr.hl th.mc0:not(.now), .ap-tbl thead tr.hl th.mc1:not(.now), .ap-tbl thead tr.hl th.mc2:not(.now),
+.ap-tbl thead tr.hl th.mc3:not(.now), .ap-tbl thead tr.hl th.mc4:not(.now), .ap-tbl thead tr.hl th.mc5:not(.now) { filter: brightness(1.04); }
+/* every cell of a month in that month's light colour (the row's working span keeps its green / blue / grey on top) */
+.ap-tbl tbody td.mc0 { background-color: #f1f6fe; }
+.ap-tbl tbody td.mc1 { background-color: #eefaf7; }
+.ap-tbl tbody td.mc2 { background-color: #f5f1fd; }
+.ap-tbl tbody td.mc3 { background-color: #fdf5ec; }
+.ap-tbl tbody td.mc4 { background-color: #fcf0f5; }
+.ap-tbl tbody td.mc5 { background-color: #f0f9f1; }
+/* the Target / Completed / Remarks label column in its own colour; grid lines a little darker */
+.ap-tbl tbody th.f-lab, .ap-tbl tbody td.f-lab { background: #fff3d6 !important; color: #7a4a00 !important; font-weight: 700; border-right: 2px solid #e2c48a !important; }
+.ap-tbl thead th.f-lab { background: #ffe8b3 !important; border-right: 2px solid #e2c48a !important; }
+.ap-tbl th, .ap-tbl td { border-right-color: #c6d3e4; border-bottom-color: #c6d3e4; }
+.ap-tbl .me, .ap-tbl .ye, .ap-tbl thead th.mh, .ap-grid td.mt { border-right-color: #9fb6d4 !important; }
+.ap-grid .ap-r.t td, .ap-grid .ap-r.t th { border-top: 1px solid #9fb6d4; }
+/* no blue in the calendar (10-12-2026): month colours — purple, teal, orange, magenta, green, olive */
+.ap-tbl thead th.mh.mc0 { background: #8e24aa !important; }
+.ap-tbl thead th.mh.mc1 { background: #00897b !important; }
+.ap-tbl thead th.mh.mc2 { background: #d4701c !important; }
+.ap-tbl thead th.mh.mc3 { background: #c2185b !important; }
+.ap-tbl thead th.mh.mc4 { background: #2e7d32 !important; }
+.ap-tbl thead th.mh.mc5 { background: #8d6e1f !important; }
+.ap-tbl thead th.wg.mc0:not(.now), .ap-tbl thead tr.hl th.mc0:not(.now) { background: #efdcf5 !important; color: #5e1675 !important; }
+.ap-tbl thead th.wg.mc1:not(.now), .ap-tbl thead tr.hl th.mc1:not(.now) { background: #d3efeb !important; color: #00574e !important; }
+.ap-tbl thead th.wg.mc2:not(.now), .ap-tbl thead tr.hl th.mc2:not(.now) { background: #fbe3cc !important; color: #84420a !important; }
+.ap-tbl thead th.wg.mc3:not(.now), .ap-tbl thead tr.hl th.mc3:not(.now) { background: #f8d6e4 !important; color: #7d0f3b !important; }
+.ap-tbl thead th.wg.mc4:not(.now), .ap-tbl thead tr.hl th.mc4:not(.now) { background: #d9eedb !important; color: #1b5e20 !important; }
+.ap-tbl thead th.wg.mc5:not(.now), .ap-tbl thead tr.hl th.mc5:not(.now) { background: #f1e7cc !important; color: #5c4710 !important; }
+.ap-tbl tbody td.mc0 { background-color: #faf3fc; }
+.ap-tbl tbody td.mc1 { background-color: #f0faf8; }
+.ap-tbl tbody td.mc2 { background-color: #fef6ee; }
+.ap-tbl tbody td.mc3 { background-color: #fdf1f6; }
+.ap-tbl tbody td.mc4 { background-color: #f2f9f2; }
+.ap-tbl tbody td.mc5 { background-color: #fbf7ec; }
+/* in progress: lavender instead of blue */
+.ap-grid td.sp-b { background-color: #ece4f8 !important; }
+/* finishing (10-12-2026): every heading centred; the label column in its own neutral slate (no colour repeated from the months) */
+.ap-tbl thead th, .ap-tbl thead th .mh-t { text-align: center !important; justify-content: center; vertical-align: middle !important; }
+.ap-tbl thead th.fz { font-weight: 800; color: #24364d; }
+.ap-tbl tbody th.f-lab, .ap-tbl tbody td.f-lab { background: #e9edf2 !important; color: #2f3d4f !important; border-right: 2px solid #9aa7b8 !important; }
+.ap-tbl thead th.f-lab { background: #d5dce5 !important; color: #24364d !important; border-right: 2px solid #9aa7b8 !important; }
+.ap-tbl thead th.f-sl, .ap-tbl thead th.f-act, .ap-tbl thead th.f-u, .ap-tbl thead th.f-st { background: #dfe7f0 !important; }
+.ap-tbl tbody td.f-sl, .ap-tbl tbody td.f-u { text-align: center; }
+.ap-tbl tbody td.f-st { text-align: center; }
+
+/* the date chip beside every calendar heading (as on the PROGRESS tables) */
+.ap-wc-h { position: relative; align-items: center; min-height: 58px; }
+.ap-wc-h m-cal.tbl-cal { position: absolute; right: 0; top: 0; }
+.mcard > h2 m-cal.tbl-cal { margin-left: 14px; font-size: .9rem; font-weight: 400; }
+@media (max-width: 767px) { .ap-wc-h { flex-direction: column; } .ap-wc-h m-cal.tbl-cal { position: static; margin-top: 8px; } }
+/* month and week headings stay readable while scrolling sideways: centred over their columns, and kept in view
+   (beside the frozen columns) when the month runs past the edge of the screen */
+.ap-tbl thead th.mh .mh-t, .ap-tbl thead th.wg .mh-t {
+  display: inline-block; position: sticky; left: calc(var(--w-fz) + 12px); right: 12px; padding: 0 6px; white-space: nowrap;
+}
+
+/* Day view: a "Week total" column after each week's days and a "Month total" after each month (as the Excel's summaries) */
+.ap-tbl thead tr.hl th.wt { font-size: .72rem !important; line-height: 1.1; white-space: normal; }
+.ap-tbl tbody td.wt { font-weight: 800; background-color: #fff8e8 !important; border-left: 2px solid #c9b48a !important; border-right: 2px solid #c9b48a !important; }
+.ap-tbl tbody td.mt.me { font-weight: 800; background-color: #fdeed2 !important; border-right: 3px solid #b8945a !important; }
+
+/* each row's working span, clearly coloured from its start to its end, with a bar at the start and the end:
+   green = completed, amber = in progress (to today), slate = planned / not started */
+.ap-grid td.sp-g { background-color: #cfeed6 !important; }
+.ap-grid td.sp-b { background-color: #ffe6c4 !important; }
+.ap-grid td.sp-n { background-color: #dfe5ee !important; }
+.ap-grid td.sp-s { box-shadow: inset 3px 0 0 #3d6b4f; }
+.ap-grid td.sp-b.sp-s { box-shadow: inset 3px 0 0 #d07a16; }
+.ap-grid td.sp-n.sp-s { box-shadow: inset 3px 0 0 #7d8aa0; }
+.ap-grid td.sp-e { box-shadow: inset -3px 0 0 #3d6b4f; }
+.ap-grid td.sp-b.sp-e { box-shadow: inset -3px 0 0 #d07a16; }
+.ap-grid td.sp-n.sp-e { box-shadow: inset -3px 0 0 #7d8aa0; }
+.ap-grid td.sp-s.sp-e { box-shadow: inset 3px 0 0 #3d6b4f, inset -3px 0 0 #3d6b4f; }
+/* figures in the calendar's left columns centred (as the period cells), recorded-to-date figures upright, room for 6,217.75 */
+.ap-tbl { --w-tot: 70px; --w-ttd: 68px; --w-cmp: 82px; --w-bal: 80px; }
+.ap-tbl tbody .f-u, .ap-tbl tbody .f-tot, .ap-tbl tbody .f-ttd, .ap-tbl tbody .f-cmp, .ap-tbl tbody .f-bal, .ap-tbl tbody .f-st { text-align: center !important; }
+.ap-grid td.ob, .ap-grid td.ob * { font-style: normal !important; }
+/* Remarks row: every figure on the same line at the top of its cell, the due dates below it (uniform across the row) */
+.ap-grid tr.ap-r.d > td:not(.fz) { vertical-align: top; padding-top: 6px; height: 64px; }
+.ap-grid tr.ap-r.d > td:not(.fz) .due { margin-top: 3px; }
+/* Particulars: the same light tone as the calendar it introduces (header like the calendar's heading rows) */
+.ap-tbl tbody th.f-lab, .ap-tbl tbody td.f-lab { background: #f6f1fb !important; color: #3b2a55 !important; border-right: 2px solid #c9b6e4 !important; }
+.ap-tbl thead th.f-lab { background: #ece2f7 !important; color: #3b2a55 !important; border-right: 2px solid #c9b6e4 !important; }
+.ap-tbl tbody tr.ap-r.d th.f-lab { vertical-align: top; padding-top: 8px; }
+.ap-grid td.wt, .ap-grid td.mt { text-align: center !important; }

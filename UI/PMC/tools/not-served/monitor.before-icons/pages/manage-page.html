@@ -1,0 +1,297 @@
+<m-view-tabs />
+<section class="mcard">
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    <h1 class="me-auto"><i class="bi bi-pencil-square"></i> Workspace</h1>
+    <span class="small text-muted">{{ auth.user()?.displayName }} · {{ auth.user()?.role }} · {{ auth.user()?.organisation }}</span>
+    @if (auth.canEnter()) { <a class="btn btn-sm btn-primary" routerLink="/diary"><i class="bi bi-journal-plus"></i> Today's site diary</a> }
+    <button class="btn btn-sm btn-outline-secondary" (click)="logout()"><i class="bi bi-box-arrow-right"></i> Sign out</button>
+  </div>
+  <div class="tabs2 mt-2">
+    @for (t of tabs(); track t.key) { <button [class.on]="current() === t.key" (click)="open(t.key)"><i class="bi" [class]="t.icon"></i> {{ t.label }}</button> }
+  </div>
+  @if (msg()) { <div class="alert alert-info py-2 small mt-2 mb-0">{{ msg() }}</div> }
+</section>
+
+@switch (current()) {
+  <!-- ============================== daily drawings -->
+  @case ('drawings') { <m-drawings-panel /> }
+  <!-- ============================== record progress -->
+  @case ('entry') {
+    <div class="mgrid c2">
+      <section class="mcard">
+        <h2><i class="bi bi-search"></i> Find the activity</h2>
+        <input class="form-control form-control-sm mb-2" placeholder="Type a code or name, e.g. pile, 8.2, water" [(ngModel)]="q" (ngModelChange)="filter.set($event)" aria-label="Search activities">
+        <div class="tscroll" style="max-height:420px">
+          <table class="mt">
+            <tbody>
+              @for (w of found(); track w.id) {
+                <tr class="click" (click)="choose(w)" [class.draft]="quick.item?.id === w.id"><td class="code">{{ w.code }}</td><td class="nm">{{ w.name }}<small>{{ w.kind === 'Status' ? 'by stage' : (w.totalQty ?? '') + ' ' + (w.unit ?? '') }}</small></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="mcard">
+        <h2><i class="bi bi-plus-circle"></i> Record progress</h2>
+        @if (quick.item; as w) {
+          <form class="mform" (ngSubmit)="saveQuick()">
+            <div class="wide"><b>{{ w.code }} {{ w.name }}</b>&ngsp;<a [routerLink]="['/phase', w.id]" class="small ms-1">open page</a></div>
+            <div><label for="qd">Date</label><input id="qd" type="date" class="form-control form-control-sm" name="d" [(ngModel)]="quick.date" required></div>
+            @if (w.kind === 'Quantity') {
+              <div><label for="qq">Done on this date ({{ w.unit }})</label><input id="qq" type="number" step="any" class="form-control form-control-sm" name="q" [(ngModel)]="quick.qty" required></div>
+            } @else {
+              <div><label for="qs">Stage</label><select id="qs" class="form-select form-select-sm" name="s" [(ngModel)]="quick.step">@for (s of steps; track $index) { <option [value]="$index">{{ s }}</option> }</select></div>
+            }
+            <div class="wide"><label for="qr">Remarks</label><input id="qr" class="form-control form-control-sm" name="r" [(ngModel)]="quick.remarks"></div>
+            <div class="wide"><button class="btn btn-sm btn-primary" [disabled]="busy()">Save draft</button> <small class="text-muted">To add a photo, use the activity's own page.</small></div>
+          </form>
+        } @else { <div class="empty">Pick an activity on the left.</div> }
+        <h2 class="mt-3"><i class="bi bi-clock-history"></i> My recent entries</h2>
+        <div class="tscroll" style="max-height:300px">
+          <table class="mt">
+            <thead><tr><th>Date</th><th>Activity</th><th class="num">Qty / stage</th><th>Status</th></tr></thead>
+            <tbody>
+              @for (e of mine().slice(0, 50); track e.id) {
+                <tr [class.draft]="e.state === 'Draft'" [class.rejected]="e.state === 'Rejected'">
+                  <td>{{ fmt.date(e.date) }}</td><td class="nm"><a [routerLink]="['/phase', e.workItemId]">{{ e.itemCode }} {{ e.itemName }}</a>@if (e.rejectReason) { <small>Rejected: {{ e.rejectReason }}</small> }</td>
+                  <td class="num">{{ e.qty != null ? fmt.num(e.qty) : e.step }}</td><td><span class="pill" [class.draft]="e.state === 'Draft'" [class.verified]="e.state === 'Verified'" [class.rejected]="e.state === 'Rejected'">{{ e.state }}</span></td>
+                </tr>
+              } @empty { <tr><td colspan="4" class="empty">None yet.</td></tr> }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  }
+
+  <!-- ============================== verify -->
+  @case ('verify') {
+    <section class="mcard flush">
+      <h2><i class="bi bi-check2-square"></i> Progress entries waiting for verification ({{ drafts().length }})
+        <span class="hint"><button class="btn btn-sm btn-success py-0" [disabled]="!picked().size || busy()" (click)="verifyPicked()">Verify selected ({{ picked().size }})</button></span></h2>
+      <div class="tscroll">
+        <table class="mt">
+          <thead><tr><th><input type="checkbox" class="form-check-input" (change)="all($any($event.target).checked)" aria-label="Select all"></th><th>Date</th><th>Activity</th><th class="num">Qty / stage</th><th class="num">Cumulative after</th><th>Remarks</th><th>By</th><th></th></tr></thead>
+          <tbody>
+            @for (e of drafts(); track e.id) {
+              <tr>
+                <td><input type="checkbox" class="form-check-input" [checked]="picked().has(e.id)" (change)="toggle(e.id)" [attr.aria-label]="'Select ' + e.itemName"></td>
+                <td>{{ fmt.date(e.date) }}</td><td class="nm"><a [routerLink]="['/phase', e.workItemId]">{{ e.itemCode }} {{ e.itemName }}</a></td>
+                <td class="num">{{ e.qty != null ? fmt.num(e.qty) + ' ' + fmt.unit(e.unit) : e.step }}</td><td class="num">{{ e.cumulative != null ? fmt.num(e.cumulative) : '' }}</td>
+                <td>{{ e.remarks }}@for (a of e.attachments; track a.id) { <i class="bi bi-paperclip ms-1" [title]="a.fileName"></i> }</td><td>{{ e.enteredBy }}<br><small class="text-muted">{{ fmt.date(e.enteredAt) }}</small></td>
+                <td><button class="btn btn-sm btn-outline-danger py-0" (click)="rejectOne(e.id)">Reject</button></td>
+              </tr>
+            } @empty { <tr><td colspan="8" class="empty px-3">Nothing waiting. You cannot verify your own entries.</td></tr> }
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="mcard flush">
+      <h2><i class="bi bi-journal-check"></i> Site diaries waiting ({{ draftDiaries().length }})</h2>
+      <table class="mt">
+        <thead><tr><th>Date</th><th>Organisation</th><th class="num">Workers</th><th class="num">Machines</th><th>Weather</th><th>Safety</th><th>By</th><th></th></tr></thead>
+        <tbody>
+          @for (d of draftDiaries(); track d.id) {
+            <tr><td><a [routerLink]="['/day', d.date]">{{ fmt.date(d.date) }}</a></td><td>{{ d.organisation }}</td><td class="num">{{ d.totalManpower }}</td><td class="num">{{ d.totalMachines }}</td>
+              <td>{{ d.weather }}{{ d.rainMm ? ', ' + d.rainMm + ' mm' : '' }}</td><td>{{ d.safetyIncidents }} incident(s)</td><td>{{ d.enteredBy }}</td>
+              <td class="text-nowrap"><button class="btn btn-sm btn-success py-0" (click)="diaryAction(d.id, true)">Verify</button> <button class="btn btn-sm btn-outline-danger py-0" (click)="diaryAction(d.id, false)">Reject</button></td></tr>
+          } @empty { <tr><td colspan="8" class="empty px-3">No diaries waiting.</td></tr> }
+        </tbody>
+      </table>
+    </section>
+  }
+
+  <!-- ============================== tree editor -->
+  @case ('tree') {
+    <section class="mcard flush">
+      <h2><i class="bi bi-diagram-3"></i> Phases and sub-items ({{ tree().length }})
+        <span class="hint"><label class="me-2"><input type="checkbox" class="form-check-input" [(ngModel)]="showDeleted" (change)="reloadTree()"> show removed</label>
+          Weight blank = equal share of the parent. Siblings' weights are scaled to 100%.</span></h2>
+      <div class="tscroll" style="max-height:70vh">
+        <table class="mt">
+          <thead><tr><th>Code</th><th>Name</th><th>Measured</th><th>Unit</th><th class="num">Total</th><th class="num">Weight</th><th>Start</th><th>Finish</th><th></th></tr></thead>
+          <tbody>
+            @for (r of tree(); track r.id) {
+              @if (!r.isDeleted || showDeleted) {
+                <tr [class.rejected]="r.isDeleted">
+                  @if (editId === r.id) {
+                    <td><input class="form-control form-control-sm" style="width:70px" [(ngModel)]="edit.code" aria-label="Code"></td>
+                    <td><input class="form-control form-control-sm" [(ngModel)]="edit.name" aria-label="Name"></td>
+                    <td><select class="form-select form-select-sm" [(ngModel)]="edit.kind" aria-label="Measured by" [disabled]="!r.leaf || r.kind === 'Summary'">
+                      <option value="Quantity">Quantity</option><option value="Status">Stage</option><option value="Group">Group</option>@if (r.kind === 'Summary') { <option value="Summary">Summary</option> }</select></td>
+                    <td><input class="form-control form-control-sm" style="width:70px" [(ngModel)]="edit.unit" aria-label="Unit"></td>
+                    <td><input type="number" step="any" class="form-control form-control-sm" style="width:100px" [(ngModel)]="edit.totalQty" aria-label="Total"></td>
+                    <td><input type="number" step="any" class="form-control form-control-sm" style="width:80px" [(ngModel)]="edit.weight" aria-label="Weight"></td>
+                    <td><input type="date" class="form-control form-control-sm" [(ngModel)]="edit.plannedStart" aria-label="Start"></td>
+                    <td><input type="date" class="form-control form-control-sm" [(ngModel)]="edit.plannedFinish" aria-label="Finish"></td>
+                    <td class="text-nowrap"><button class="btn btn-sm btn-primary py-0" (click)="saveEdit()">Save</button> <button class="btn btn-sm btn-link py-0" (click)="editId = null">Cancel</button></td>
+                  } @else {
+                    <td class="code">{{ r.code }}</td>
+                    <td [style.padding-left.px]="8 + r.depth * 18" [class.fw-bold]="r.depth === 0"><a [routerLink]="['/phase', r.id]" class="text-reset">{{ r.name }}</a></td>
+                    <td class="small">{{ r.kind === 'Status' ? 'Stage' : r.kind }}</td><td>{{ r.unit }}</td><td class="num">{{ r.totalQty != null ? fmt.num(r.totalQty) : '' }}</td>
+                    <td class="num" [title]="'Share of parent: ' + (r.weight != null && r.siblingsWeight ? (r.weight / r.siblingsWeight * 100).toFixed(1) + '% of weighted siblings' : 'equal share')">{{ r.weight ?? '–' }}</td>
+                    <td class="small">{{ fmt.date(r.plannedStart) }}</td><td class="small">{{ fmt.date(r.plannedFinish) }}</td>
+                    <td class="text-nowrap">
+                      @if (r.isDeleted) { <button class="btn btn-sm btn-link py-0" (click)="restore(r)">Restore</button> }
+                      @else {
+                        <button class="btn btn-sm btn-link p-0 me-1" title="Edit" (click)="startEdit(r)"><i class="bi bi-pencil"></i></button>
+                        @if (r.kind !== 'Summary') { <button class="btn btn-sm btn-link p-0 me-1" title="Add sub-item" (click)="addChild(r)"><i class="bi bi-plus-square"></i></button> }
+                        <button class="btn btn-sm btn-link p-0 me-1" title="Move up" (click)="move(r, -1)"><i class="bi bi-arrow-up"></i></button>
+                        <button class="btn btn-sm btn-link p-0 me-1" title="Move down" (click)="move(r, 1)"><i class="bi bi-arrow-down"></i></button>
+                        @if (r.depth > 0) {
+                          <button class="btn btn-sm btn-link p-0 me-1" title="Move under another item" (click)="reparent(r)"><i class="bi bi-box-arrow-in-down-right"></i></button>
+                          <button class="btn btn-sm btn-link p-0 text-danger" title="Remove" (click)="del(r)"><i class="bi bi-trash"></i></button>
+                        }
+                      }
+                    </td>
+                  }
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <!-- ============================== import -->
+  @case ('import') {
+    <section class="mcard">
+      <h2><i class="bi bi-file-earmark-excel"></i> Update the plan from the work-plan Excel</h2>
+      <p class="small text-muted">Upload the schedule in the same layout as <i>Shedule of Rotary project 4-12-26.xlsx</i> (Sl. No, Activity, Unit, Total QTY, From, To, with a "Progress" row under each activity).
+        Rows are matched by serial number. Changed dates and quantities update the current plan (the frozen baseline is kept). Progress in the sheet becomes draft entries for verification.</p>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <input type="file" accept=".xlsx" class="form-control form-control-sm w-auto" (change)="pickFile($event)" aria-label="Excel file">
+        <button class="btn btn-sm btn-primary" [disabled]="!file || busy()" (click)="doPreview()">Compare</button>
+      </div>
+    </section>
+    @if (preview(); as p) {
+      <section class="mcard flush">
+        <h2>{{ p.rows }} rows read · {{ changed().length }} with changes</h2>
+        <table class="mt">
+          <thead><tr><th>Sl</th><th>Activity</th><th>Matched</th><th>Type</th><th>Changes</th></tr></thead>
+          <tbody>
+            @for (c of changed(); track c.sl) { <tr><td>{{ c.sl }}</td><td class="nm">{{ c.activity }}</td><td class="code">{{ c.code ?? '—' }}</td><td><span class="pill" [class.draft]="c.type === 'new'">{{ c.type }}</span></td><td class="small">{{ c.changes.join('; ') }}</td></tr> }
+            @empty { <tr><td colspan="5" class="empty px-3">The Excel matches the system.</td></tr> }
+          </tbody>
+        </table>
+        <div class="p-3 d-flex flex-wrap gap-2 align-items-center">
+          <label for="np" class="small">New rows go under:</label>
+          <select id="np" class="form-select form-select-sm w-auto" [(ngModel)]="newParent"><option [ngValue]="null">— skip new rows —</option>@for (g of groups(); track g.id) { <option [ngValue]="g.id">{{ g.code }} {{ g.name }}</option> }</select>
+          <button class="btn btn-sm btn-primary" [disabled]="busy() || !changed().length" (click)="doApply()">Apply {{ changed().length }} changes</button>
+        </div>
+      </section>
+    }
+  }
+
+  <!-- ============================== money -->
+  @case ('money') {
+    @if (money(); as m) {
+      <div class="mgrid c2">
+        <section class="mcard">
+          <h2><i class="bi bi-receipt"></i> Add a bill</h2>
+          <form class="mform" (ngSubmit)="addBill()">
+            <div><label for="bn">Bill no.</label><input id="bn" class="form-control form-control-sm" name="bn" [(ngModel)]="bill.billNo" required></div>
+            <div><label for="bd">Bill date</label><input id="bd" type="date" class="form-control form-control-sm" name="bd" [(ngModel)]="bill.billDate" required></div>
+            <div><label for="ba">Amount (₹)</label><input id="ba" type="number" min="0" class="form-control form-control-sm" name="ba" [(ngModel)]="bill.amount" required></div>
+            <div><label for="bp">Paid on</label><input id="bp" type="date" class="form-control form-control-sm" name="bp" [(ngModel)]="bill.paidOn"></div>
+            <div><label for="bq">Paid amount (₹)</label><input id="bq" type="number" min="0" class="form-control form-control-sm" name="bq" [(ngModel)]="bill.paidAmount"></div>
+            <div class="wide"><label for="bx">Description</label><input id="bx" class="form-control form-control-sm" name="bx" [(ngModel)]="bill.description"></div>
+            <div class="wide"><button class="btn btn-sm btn-primary" [disabled]="busy()">Add bill</button></div>
+          </form>
+          <table class="mt mt-3"><thead><tr><th>Bill</th><th>Date</th><th class="num">Amount</th><th></th></tr></thead><tbody>
+            @for (p of m.payments; track p.id) { <tr><td>{{ p.billNo }} {{ p.description }}</td><td>{{ fmt.date(p.billDate) }}</td><td class="num">{{ fmt.crore(p.amount) }}</td><td><button class="btn btn-sm btn-link text-danger p-0" (click)="delBill(p.id)"><i class="bi bi-trash"></i></button></td></tr> }
+          </tbody></table>
+        </section>
+        <section class="mcard flush">
+          <h2><i class="bi bi-flag"></i> Milestones: certified amounts</h2>
+          <table class="mt"><thead><tr><th>No</th><th class="num">Amount</th><th>Target</th><th class="num">Certified</th><th></th></tr></thead><tbody>
+            @for (x of m.milestones; track x.no) { <tr><td class="code">M{{ x.no }}</td><td class="num">{{ fmt.crore(x.amount) }}</td><td>{{ fmt.date(x.targetDate) }}</td><td class="num">{{ fmt.crore(x.achievedAmount) }} ({{ fmt.pct(x.achievedPct) }})</td>
+              <td><button class="btn btn-sm btn-link p-0" (click)="certify(x.no, x.amount)">Update</button></td></tr> }
+          </tbody></table>
+        </section>
+      </div>
+    }
+  }
+
+  <!-- ============================== baselines -->
+  @case ('baseline') {
+    <section class="mcard">
+      <h2><i class="bi bi-bookmark"></i> Baselines</h2>
+      <p class="small text-muted">Planned progress and delay are measured against the current baseline. Freeze a new one only after a formally approved change (e.g. extension of time).
+        Old baselines are kept, and the original plan stays on the S-curve, so a delay can never be hidden by moving dates.</p>
+      <table class="mt mb-3"><thead><tr><th>#</th><th>Name</th><th>Reason</th><th>Frozen</th><th>By</th><th></th></tr></thead><tbody>
+        @for (b of baselines(); track b.id) { <tr><td>{{ b.id }}</td><td>{{ b.name }}</td><td>{{ b.reason }}</td><td>{{ fmt.date(b.createdAt) }}</td><td>{{ b.createdBy }}</td><td>@if (b.isCurrent) { <span class="pill verified">current</span> }</td></tr> }
+      </tbody></table>
+      <form class="mform" (ngSubmit)="rebaseline()">
+        <div><label for="bln">Name</label><input id="bln" class="form-control form-control-sm" name="n" [(ngModel)]="baseline.name"></div>
+        <div class="wide"><label for="blr">Reason (approval reference)</label><input id="blr" class="form-control form-control-sm" name="r" [(ngModel)]="baseline.reason" required></div>
+        <div class="wide"><button class="btn btn-sm btn-warning" [disabled]="busy() || !baseline.reason">Freeze current plan as new baseline</button></div>
+      </form>
+    </section>
+  }
+
+  <!-- ============================== users -->
+  @case ('users') {
+    <section class="mcard flush">
+      <h2><i class="bi bi-people"></i> Users</h2>
+      <table class="mt"><thead><tr><th>User</th><th>Name</th><th>Organisation</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>
+        @for (u of users(); track u.id) {
+          <tr [class.rejected]="!u.isActive"><td class="code">{{ u.userName }}</td><td>{{ u.displayName }}</td><td>{{ u.organisation }}</td>
+            <td><select class="form-select form-select-sm w-auto" [ngModel]="u.role" (ngModelChange)="setRole(u, $event)" [attr.aria-label]="'Role of ' + u.userName"><option>Admin</option><option>Engineer</option><option>Viewer</option></select></td>
+            <td>{{ u.isActive ? 'Active' : 'Disabled' }}</td>
+            <td class="text-nowrap"><button class="btn btn-sm btn-link p-0 me-2" (click)="resetPw(u)">Reset password</button><button class="btn btn-sm btn-link p-0" (click)="setActive(u, !u.isActive)">{{ u.isActive ? 'Disable' : 'Enable' }}</button></td></tr>
+        }
+      </tbody></table>
+      <form class="mform p-3" (ngSubmit)="addUser()">
+        <div><label for="un">User name</label><input id="un" class="form-control form-control-sm" name="un" [(ngModel)]="user.userName" required></div>
+        <div><label for="ud">Display name</label><input id="ud" class="form-control form-control-sm" name="ud" [(ngModel)]="user.displayName"></div>
+        <div><label for="uo">Organisation</label><select id="uo" class="form-select form-select-sm" name="uo" [(ngModel)]="user.organisation"><option>PMC</option><option>EPC</option><option>B-SMILE</option><option>Other</option></select></div>
+        <div><label for="ur">Role</label><select id="ur" class="form-select form-select-sm" name="ur" [(ngModel)]="user.role"><option>Engineer</option><option>Viewer</option><option>Admin</option></select></div>
+        <div><label for="up">Password</label><input id="up" type="password" class="form-control form-control-sm" name="up" [(ngModel)]="user.password" required minlength="8" autocomplete="new-password"></div>
+        <div><button class="btn btn-sm btn-primary" [disabled]="busy()">Add user</button></div>
+      </form>
+    </section>
+  }
+
+  <!-- ============================== audit -->
+  @case ('audit') {
+    <section class="mcard flush">
+      <h2><i class="bi bi-shield-lock"></i> Audit log (latest {{ audit().length }})</h2>
+      <div class="tscroll" style="max-height:70vh">
+        <table class="mt"><thead><tr><th>When</th><th>User</th><th>Action</th><th>What</th><th>Before</th><th>After</th></tr></thead><tbody>
+          @for (a of audit(); track a.id) {
+            <tr><td class="text-nowrap small">{{ fmt.date(a.at) }} {{ a.at.slice(11, 16) }}</td><td>{{ a.user }}</td><td>{{ a.action }}</td><td class="small">{{ a.entity }} {{ a.entityId ?? '' }}</td>
+              <td class="small text-muted" style="max-width:280px;word-break:break-word">{{ a.before }}</td><td class="small" style="max-width:280px;word-break:break-word">{{ a.after }}</td></tr>
+          }
+        </tbody></table>
+      </div>
+    </section>
+  }
+
+  <!-- ============================== settings -->
+  @case ('settings') {
+    <section class="mcard">
+      <h2><i class="bi bi-sliders"></i> Project settings</h2>
+      <form class="mform" (ngSubmit)="saveSettings()">
+        @for (k of settingKeys(); track k) {
+          <div [class.wide]="(settings[k] ?? '').length > 40"><label [for]="'s-' + k">{{ k }}</label><input [id]="'s-' + k" class="form-control form-control-sm" [name]="k" [(ngModel)]="settings[k]"></div>
+        }
+        <div class="wide"><button class="btn btn-sm btn-primary" [disabled]="busy()">Save settings</button>
+          <small class="text-muted ms-2">RagGreen / RagAmber are the SPI limits for "on track" and "slipping".</small></div>
+      </form>
+    </section>
+  }
+
+  <!-- ============================== account -->
+  @case ('account') {
+    <section class="mcard" style="max-width:520px">
+      <h2><i class="bi bi-key"></i> Change my password</h2>
+      <form class="mform" (ngSubmit)="changePw()">
+        <div class="wide"><label for="pc">Current password</label><input id="pc" type="password" class="form-control form-control-sm" name="c" [(ngModel)]="pw.current" autocomplete="current-password" required></div>
+        <div class="wide"><label for="pn">New password (8+ characters)</label><input id="pn" type="password" class="form-control form-control-sm" name="n" [(ngModel)]="pw.next" autocomplete="new-password" required minlength="8"></div>
+        <div class="wide"><button class="btn btn-sm btn-primary" [disabled]="busy()">Change password</button></div>
+      </form>
+    </section>
+  }
+}

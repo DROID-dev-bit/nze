@@ -1,0 +1,130 @@
+[
+ {
+  "section": "drawings",
+  "date": "2026-12-04",
+  "title": "Utility Map",
+  "description": "Utility map",
+  "printSize": "A0",
+  "url": "assets/docfiles/Utility%20Map.pdf"
+ },
+ {
+  "section": "contract",
+  "date": "2026-11-29",
+  "title": "Payment Schedule",
+  "description": "Micro billing payment schedule (Schedule-H)",
+  "printSize": "A3",
+  "url": "assets/pdfs/Payment%20Shedule.pdf"
+ },
+ {
+  "section": "contract",
+  "date": "2026-11-29",
+  "title": "Milestones",
+  "description": "Milestones as per EPC contract",
+  "printSize": "A3",
+  "url": "assets/docfiles/Milestone.pdf"
+ },
+ {
+  "section": "land",
+  "date": "2026-11-20",
+  "title": "Form-1 notification, Bengaluru Central City Corporation",
+  "description": "Form-1 notification, Bengaluru Central City Corporation",
+  "printSize": "A4",
+  "url": "assets/docfiles/Baiyyappanahalli%20Schedule%2020-11-2026%20(Central).pdf"
+ },
+ {
+  "section": "land",
+  "date": "2026-11-20",
+  "title": "Form-1 notification, Bengaluru North City Corporation",
+  "description": "Form-1 notification, Bengaluru North City Corporation",
+  "printSize": "A4",
+  "url": "assets/docfiles/Baiyyappanahalli%20Schedule%2020-11-2026%20(North).pdf"
+ },
+ {
+  "section": "land",
+  "date": "2026-11-20",
+  "title": "Land Acquisition Plan, IOC Junction to Old Madras Road",
+  "description": "Land acquisition plan, IOC Junction to Old Madras Road",
+  "printSize": "A0",
+  "url": "assets/docfiles/Land%20Acquisition%20Plan%20IOC%20junction%20to%20OMR.pdf"
+ },
+ {
+  "section": "land",
+  "date": "2026-11-20",
+  "title": "Land Acquisition Plan, IOC Junction to ITC Limited",
+  "description": "Land acquisition plan, IOC Junction to ITC Limited",
+  "printSize": "A0",
+  "url": "assets/docfiles/Land%20Acquisition%20Plan%20IOC%20junction%20to%20ITC%20limited.pdf"
+ },
+ {
+  "section": "drawings",
+  "date": "2026-11-17",
+  "title": "GAD, ROB at Railway Level Crossing 136A",
+  "description": "General arrangement drawing, 2-lane ROB at railway level crossing 136A",
+  "printSize": "A0",
+  "url": "assets/docfiles/GAD%20ROB.pdf"
+ },
+ {
+  "section": "drawings",
+  "date": "2026-10-29",
+  "title": "GAD, IOC Junction to Baiyyappanahalli",
+  "description": "General arrangement drawing, IOC Junction to Baiyyappanahalli",
+  "printSize": "A1",
+  "url": "assets/docfiles/GAD%20IOC%20Junction%20to%20Baiyyappanahalli.pdf"
+ },
+ {
+  "section": "drawings",
+  "date": "2026-10-29",
+  "title": "GAD, IOC Junction to ITC Limited",
+  "description": "General arrangement drawing, IOC Junction to ITC Limited",
+  "printSize": "A1",
+  "url": "assets/docfiles/GAD%20IOC%20Junction%20to%20ITC%20Limited.pdf"
+ },
+ {
+  "section": "drawings",
+  "date": "2026-10-16",
+  "title": "GAD, Elevated Rotary at IOC Junction",
+  "description": "General arrangement drawing, elevated rotary",
+  "printSize": "A0",
+  "url": "assets/docfiles/GAD%20Elevated%20Rotary.pdf"
+ },
+ {
+  "section": "land",
+  "date": "2026-07-09",
+  "title": "Land Acquisition, Railways (Parts 1 to 5)",
+  "description": "Railway land acquisition, parts 1 to 5",
+  "printSize": "A0",
+  "url": "assets/docfiles/Land%20Acquisition%20Railways%20Part%201%20to%205.pdf"
+ },
+ {
+  "section": "contract",
+  "date": "2026-06-03",
+  "title": "Work Order, EPC Contractor",
+  "description": "Work order to M/s. Dineshchandra R Agrawal Infracon Pvt. Ltd.",
+  "printSize": "A4",
+  "url": "assets/docfiles/Work%20order%2003-06-2026.pdf"
+ },
+ {
+  "section": "contract",
+  "date": "2026-04-03",
+  "title": "Letter of Acceptance (LOA)",
+  "description": "Letter of acceptance to M/s. Dineshchandra R Agrawal Infracon Pvt. Ltd.",
+  "printSize": "A4",
+  "url": "assets/docfiles/Letter%20of%20Acceptannce%20LOA%2003-04-2026.pdf"
+ },
+ {
+  "section": "drawings",
+  "date": "2025-09-18",
+  "title": "Alignment of Rotary (DPR)",
+  "description": "Concept and alignment plan of the rotary and ROB",
+  "printSize": "A0",
+  "url": "assets/docfiles/Concept%20%26%20Alignment%20Plan%20DPR%20Full.pdf"
+ },
+ {
+  "section": "contract",
+  "date": "2025-09-18",
+  "title": "Tender Document",
+  "description": "Tender document (signed copy)",
+  "printSize": "A4",
+  "url": "assets/docfiles/Tender%20Documet%20Signed%20copy.pdf"
+ }
+]

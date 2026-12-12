@@ -1,0 +1,53 @@
+@if (isOpen()) {
+  <div class="modal-overlay" (click)="onClose()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-content border-0 shadow-lg rounded-3">
+  <div class="modal-header text-white py-2 px-3 d-flex align-items-center"
+    style="background: linear-gradient(90deg, #23435a 0%, #2f5d7c 100%);">
+    <h6 class="modal-title fw-semibold mb-0 lh-sm">Edit Department</h6>
+    <button type="button" class="btn-close btn-close-white ms-auto p-1" aria-label="Close"
+      (click)="onClose()"></button>
+  </div>
+</div>
+
+      <form [formGroup]="departmentForm" (ngSubmit)="onSubmit()">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="slNo">Sl. No.</label>
+            <input
+              id="slNo"
+              type="number"
+              formControlName="slNo"
+              min="1"
+            />
+            @if (departmentForm.get('slNo')?.touched && departmentForm.get('slNo')?.invalid) {
+              <span class="error-text">Sl. No. must be 1 or greater.</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="departmentName">Department Name</label>
+            <input
+              id="departmentName"
+              type="text"
+              formControlName="departmentName"
+              placeholder="Enter department name"
+            />
+            @if (departmentForm.get('departmentName')?.touched && departmentForm.get('departmentName')?.invalid) {
+              <span class="error-text">Department name is required.</span>
+            }
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="onClose()">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary" (click)="onSubmit()">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

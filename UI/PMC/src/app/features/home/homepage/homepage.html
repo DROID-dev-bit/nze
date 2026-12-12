@@ -1,0 +1,201 @@
+<!-- Main Content Below Navbar -->
+<div class="container-fluid pt-0 pb-3 flex-grow-1 mt-0"
+    style="background: linear-gradient(135deg, #eaf1f5 0%, #c5d5e0 50%, #9ab4c6 100%) !important;">
+    <div class="container pb-0">
+        <!-- Project Title & Authority Header -->
+        <div class="card shadow-sm mb-4 project-header"
+            style="background: linear-gradient(135deg, #eaf1f5 0%, #c5d5e0 50%, #9ab4c6 100%) !important; border: 1px solid #6f94ad;">
+            <div class="card-body text-center p-4">
+                <p class="fw-bold text-dark mb-3 fs-5">
+                    Name of Work : Construction of Elevated Rotary Flyover at IOC Junction and Construction of
+                    Additional 2
+                    Lane
+                    ROB at Baiyyappanahalli Railway Level crossing on EPC Mode-Lumpsum, Turnkey with Allowable Price
+                    Escalation
+                    basis
+                </p>
+                <hr class="w-50 mx-auto my-3">
+
+                <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3 px-lg-3">
+                    <!-- Left: Karnataka Logo -->
+                    <div class="d-flex flex-column align-items-center text-center flex-shrink-0">
+                        <div class="d-inline-flex align-items-center justify-content-center p-2 rounded-circle overflow-hidden shadow-sm"
+                            style="width: 84px; height: 84px; background: #ffffff; border: 2px solid #23435a;">
+                            <img src="/karnataka-emblem.png" alt="Government of Karnataka Emblem" class="rounded-circle"
+                                style="width: 54px; height: 54px; object-fit: contain;" />
+                        </div>
+                        <span class="fw-semibold text-dark small mt-1" style="max-width: 120px; line-height: 1.2;">
+                            Government of Karnataka
+                        </span>
+                    </div>
+
+                    <!-- Center: Organization Name & SPV Badge -->
+                    <div class="d-flex flex-column align-items-center text-center flex-grow-1">
+                        <h4 class="fw-bold text-uppercase mb-0 text-primary" style="font-size: xx-large;">
+                            Bengaluru Smart Infrastructure Limited
+                        </h4>
+                        <span class="badge bg-secondary mt-1" style="font-size: large;">
+                            A special-purpose vehicle (SPV) established by government of Karnataka
+                        </span>
+                    </div>
+
+                    <!-- Right: B-Smile Logo -->
+                    <div class="d-inline-flex align-items-center justify-content-center px-3 py-2 rounded-3 shadow-sm flex-shrink-0"
+                        style="background: #ffffff; border: 2px solid #23435a;">
+                        <img src="/BSmile_emblem.png" alt="B-SMILE Logo"
+                            style="height: 56px; width: auto; object-fit: contain;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PMC & EPC Contractor Section -->
+        <div class="row g-4 mb-4">
+            @for (card of stakeholders(); track card.roleTitle) {
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm pmc-card">
+                    <div class="card-header bg-transparent fw-bold text-uppercase text-primary">
+                        {{ card.roleTitle }}
+                    </div>
+                    <div class="card-body p-0 d-flex flex-column flex-md-row">
+                        <!-- 70% Left Section -->
+                        <div class="pmc-left-col p-3">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="text-center flex-shrink-0">
+                                    <div
+                                        class="mb-1 d-flex align-items-center justify-content-center rounded-3 shadow-sm pmc-logo-box">
+                                        <img [src]="card.logoSrc" [alt]="card.logoAlt" class="pmc-logo-img" />
+                                    </div>
+                                </div>
+                                <div class="small">
+                                    <h6 class="fw-bold mb-1">{{ card.companyName }}</h6>
+                                    <p class="mb-1 text-muted">
+                                        @for (line of card.addressLines; track line; let last = $last) {
+                                        {{ line }}@if (!last) {<br>}
+                                        }
+                                    </p>
+                                    <p class="mb-1"><strong>Phone:</strong> {{ card.phone }}</p>
+                                    <p [class.mb-0]="!card.website" [class.mb-1]="!!card.website">
+                                        <strong>Email:</strong> {{ card.email }}
+                                    </p>
+                                    @if (card.website) {
+                                    <p class="mb-0">
+                                        <strong>Website:</strong>
+                                        <a [href]="card.website" target="_blank" rel="noopener">{{ card.websiteLabel ??
+                                            card.website }}</a>
+                                    </p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 30% Right Section -->
+                        <div class="pmc-right-col p-3 small d-flex flex-column justify-content-center gap-2">
+                            <div>
+                                <strong class="text-dark">Appointment Date:</strong>
+                                <span class="text-muted d-block">{{ card.appointmentDate }}</span>
+                            </div>
+                            <div>
+                                <strong class="text-dark">Contract Period:</strong>
+                                <span class="text-muted d-block">{{ card.contractPeriodDays }} days</span>
+                            </div>
+                            <div>
+                                <strong class="text-dark" >Days Left:</strong>
+                                <span class="text-dark d-block">{{ card.daysLeftLabel }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+        <!-- Stakeholders Section -->
+        <div class="card shadow-sm mb-0"
+            style="background: linear-gradient(135deg, #eaf1f5 0%, #c5d5e0 50%, #9ab4c6 100%) !important; border: 1px solid #6f94ad;">
+            <div class="card-header bg-transparent fw-bold text-uppercase text-primary text-bg-dark text-center">
+                Stake Holders
+            </div>
+            <div class="card-body">
+                <div class="row row-cols-2 row-cols-md-5 g-3 text-center">
+
+                    <!-- BWSSB (Water Supply) -->
+                    <div class="col">
+                        <a href="javascript:void(0)"
+                            class="p-3 rounded stakeholder-card h-100 w-100 d-flex flex-column align-items-center justify-content-center text-decoration-none text-dark shadow-sm"
+                            style="background: linear-gradient(135deg, #eaf1f5 0%, #c5d5e0 50%, #9ab4c6 100%) !important; border: 1px solid #6f94ad;">
+                            <div class="mb-2 d-flex align-items-center justify-content-center rounded-circle overflow-hidden"
+                                style="width: 72px; height: 72px; background: #ffffff; border: 1.5px solid #2f5d7c;">
+                                <img src="/BWSSB_emblem.png" alt="Logo" class="w-100 h-100"
+                                    style="object-fit: contain; transform: scale(1.15);" />
+                            </div>
+                            <span class="fw-bold small">BWSSB</span>
+                            <span class="fw-bold small">(Utility Shifting)</span>
+                        </a>
+                    </div>
+
+                    <!-- BESCOM (Electricity) -->
+                    <div class="col">
+                        <a href="javascript:void(0)"
+                            class="p-3 rounded stakeholder-card h-100 w-100 d-flex flex-column align-items-center justify-content-center text-decoration-none text-dark shadow-sm"
+                            style="background: linear-gradient(135deg, #eaf1f5 0%, #c5d5e0 50%, #9ab4c6 100%) !important; border: 1px solid #6f94ad;">
+                            <div class="mb-2 d-flex align-items-center justify-content-center rounded-circle overflow-hidden"
+                                style="width: 72px; height: 72px; background: #ffffff; border: 1.5px solid #2f5d7c;">
+                                <img src="/BESCOM_emblem.png" alt="Logo" class="w-100 h-100"
+                                    style="object-fit: contain; transform: scale(1.15);" />
+                            </div>
+                            <span class="fw-bold small">BESCOM</span>
+                            <span class="fw-bold small">(Utility Shifting)</span>
+                        </a>
+                    </div>
+                    <!-- K-RIDE (Suburban Rail) -->
+                    <div class="col">
+                        <a href="javascript:void(0)"
+                            class="p-3 rounded stakeholder-card h-100 w-100 d-flex flex-column align-items-center justify-content-center text-decoration-none text-dark shadow-sm"
+                            style="background: linear-gradient(135deg, #eaf1f5 0%, #c5d5e0 50%, #9ab4c6 100%) !important; border: 1px solid #6f94ad;">
+                            <div class="mb-2 d-flex align-items-center justify-content-center rounded-circle overflow-hidden"
+                                style="width: 72px; height: 72px; background: #ffffff; border: 1.5px solid #2f5d7c;">
+                                <img src="/KRIDE_emblem.png" alt="Logo" class="w-100 h-100"
+                                    style="object-fit: contain; transform: scale(1.15);" />
+                            </div>
+                            <span class="fw-bold small">K-RIDE</span>
+                            <span class="fw-bold small">(NOC)</span>
+                        </a>
+                    </div>
+
+                    <!-- SWR (South Western Railway) -->
+                    <div class="col">
+                        <a href="javascript:void(0)"
+                            class="p-3 rounded stakeholder-card h-100 w-100 d-flex flex-column align-items-center justify-content-center text-decoration-none text-dark shadow-sm"
+                            style="background: linear-gradient(135deg, #eaf1f5 0%, #c5d5e0 50%, #9ab4c6 100%) !important; border: 1px solid #6f94ad;">
+                            <div class="mb-2 d-flex align-items-center justify-content-center rounded-circle overflow-hidden"
+                                style="width: 72px; height: 72px; background: #ffffff; border: 1.5px solid #2f5d7c;">
+                                <img src="/SWR_emblem.png" alt="Logo" class="w-100 h-100"
+                                    style="object-fit: contain; transform: scale(1.15);" />
+                            </div>
+                            <span class="fw-bold small">SWR</span>
+                            <span class="fw-bold small">(GAD Approvals/Permissions)</span>
+                        </a>
+                    </div>
+
+                    <!-- DEFENCE -->
+                    <div class="col">
+                        <a href="javascript:void(0)"
+                            class="p-3 rounded stakeholder-card h-100 w-100 d-flex flex-column align-items-center justify-content-center text-decoration-none text-dark shadow-sm"
+                            style="background: linear-gradient(135deg, #eaf1f5 0%, #c5d5e0 50%, #9ab4c6 100%) !important; border: 1px solid #6f94ad;">
+                            <div class="mb-2 d-flex align-items-center justify-content-center rounded-circle overflow-hidden"
+                                style="width: 72px; height: 72px; background: #ffffff; border: 1.5px solid #2f5d7c;">
+                                <img src="/Defence_emblem.png" alt="Logo" class="w-100 h-100"
+                                    style="object-fit: contain; transform: scale(1.15);" />
+                            </div>
+                            <span class="fw-bold small">DEFENCE</span>
+                            <span class="fw-bold small">(Land/Permissions)</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

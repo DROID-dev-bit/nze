@@ -1,0 +1,5275 @@
+{
+ "meta": {
+  "title": "GTI Report for IOC Rotary Flyover",
+  "source": "Bore Log Details Updated.xlsx",
+  "sheet": "Sheet1",
+  "generated": "2026-12-12 02:41",
+  "crs": "WGS84 / UTM zone 43N (EPSG:32643)",
+  "origin": [
+   786000.0,
+   1438600.0
+  ],
+  "frame": "x = E - origin E, y = N - origin N: the local frame of the utility drawing (utility.json meta.origin)",
+  "boreholes": 90,
+  "rlRange": [
+   903.257,
+   916.345
+  ],
+  "deepest": 36.0,
+  "blankRows": 3
+ },
+ "strata": [
+  {
+   "k": "fill",
+   "name": "Filled up (road materials)",
+   "color": "#8b7d6b"
+  },
+  {
+   "k": "soil",
+   "name": "Soil / clay",
+   "color": "#d59a52"
+  },
+  {
+   "k": "wr",
+   "name": "Weathered rock",
+   "color": "#7c8b3a"
+  },
+  {
+   "k": "hr",
+   "name": "Hard rock",
+   "color": "#3b4552"
+  }
+ ],
+ "boreholes": [
+  {
+   "sl": 1,
+   "row": 4,
+   "name": "PDM5",
+   "id": "PDM5",
+   "date": "2026-09-15",
+   "location": "Towards Old Madras Road",
+   "e": 786118.042,
+   "n": 1438966.721,
+   "x": 118.042,
+   "y": 366.721,
+   "rl": 906.644,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 4.5
+    },
+    {
+     "k": "wr",
+     "top": 4.5,
+     "bot": 12.0
+    },
+    {
+     "k": "hr",
+     "top": 12.0,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [
+    "Hard rock: \"12.00 TO 21.00\" has no unit (read as metres)"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 2,
+   "row": 5,
+   "name": "PDM7",
+   "id": "PDM7",
+   "date": "2026-09-24",
+   "location": "Towards Old Madras Road",
+   "e": 786170.186,
+   "n": 1438939.411,
+   "x": 170.186,
+   "y": 339.411,
+   "rl": 905.706,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 3.0
+    },
+    {
+     "k": "soil",
+     "top": 3.0,
+     "bot": 6.5
+    },
+    {
+     "k": "wr",
+     "top": 6.5,
+     "bot": 33.0
+    },
+    {
+     "k": "hr",
+     "top": 33.0,
+     "bot": 36.0
+    }
+   ],
+   "end": 36.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 3,
+   "row": 6,
+   "name": "PDM8",
+   "id": "PDM8",
+   "date": "2026-09-27",
+   "location": "Towards Old Madras Road",
+   "e": 786198.588,
+   "n": 1438926.462,
+   "x": 198.588,
+   "y": 326.462,
+   "rl": 905.41,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 3.0
+    },
+    {
+     "k": "soil",
+     "top": 3.0,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 34.5
+    },
+    {
+     "k": "hr",
+     "top": 34.5,
+     "bot": 36.0
+    }
+   ],
+   "end": 36.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 4,
+   "row": 7,
+   "name": "PDM9",
+   "id": "PDM9",
+   "date": "2026-10-04",
+   "location": "Towards Old Madras Road",
+   "e": 786222.767,
+   "n": 1438916.526,
+   "x": 222.767,
+   "y": 316.526,
+   "rl": 905.164,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 3.0
+    },
+    {
+     "k": "wr",
+     "top": 3.0,
+     "bot": 33.0
+    },
+    {
+     "k": "hr",
+     "top": 33.0,
+     "bot": 36.0
+    }
+   ],
+   "end": 36.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 5,
+   "row": 8,
+   "name": "PDM10",
+   "id": "PDM10",
+   "date": "2026-07-19",
+   "location": "Towards Old Madras Road",
+   "e": 786232.3,
+   "n": 1438902.821,
+   "x": 232.3,
+   "y": 302.821,
+   "rl": 905.044,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 9.0
+    },
+    {
+     "k": "wr",
+     "top": 9.0,
+     "bot": 16.5
+    },
+    {
+     "k": "hr",
+     "top": 16.5,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 6,
+   "row": 9,
+   "name": "PDM11",
+   "id": "PDM11",
+   "date": "2026-08-08",
+   "location": "Towards Old Madras Road",
+   "e": 786237.162,
+   "n": 1438883.323,
+   "x": 237.162,
+   "y": 283.323,
+   "rl": 904.746,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 15.0
+    },
+    {
+     "k": "wr",
+     "top": 15.0,
+     "bot": 25.5
+    }
+   ],
+   "end": 25.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": false
+  },
+  {
+   "sl": 7,
+   "row": 10,
+   "name": "PDM12",
+   "id": "PDM12",
+   "date": "2026-06-28",
+   "location": "Towards Old Madras Road",
+   "e": 786246.3,
+   "n": 1438851.817,
+   "x": 246.3,
+   "y": 251.817,
+   "rl": 904.264,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 13.5
+    },
+    {
+     "k": "wr",
+     "top": 13.5,
+     "bot": 19.5
+    }
+   ],
+   "end": 19.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": false
+  },
+  {
+   "sl": 8,
+   "row": 11,
+   "name": "PDM13",
+   "id": "PDM13",
+   "date": "2026-07-27",
+   "location": "Towards Old Madras Road",
+   "e": 786258.9,
+   "n": 1438827.187,
+   "x": 258.9,
+   "y": 227.187,
+   "rl": 904.129,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 7.5
+    },
+    {
+     "k": "wr",
+     "top": 7.5,
+     "bot": 18.0
+    }
+   ],
+   "end": 18.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": false
+  },
+  {
+   "sl": 9,
+   "row": 12,
+   "name": "PDM14",
+   "id": "PDM14",
+   "date": "2026-07-01",
+   "location": "Towards Old Madras Road",
+   "e": 786276.4,
+   "n": 1438803.069,
+   "x": 276.4,
+   "y": 203.069,
+   "rl": 904.021,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 1.0
+    },
+    {
+     "k": "soil",
+     "top": 1.0,
+     "bot": 16.5
+    },
+    {
+     "k": "wr",
+     "top": 16.5,
+     "bot": 22.0
+    },
+    {
+     "k": "hr",
+     "top": 22.0,
+     "bot": 25.5
+    }
+   ],
+   "end": 25.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 10,
+   "row": 13,
+   "name": "PDM 15",
+   "id": "PDM15",
+   "date": "2026-07-24",
+   "location": "Towards Old Madras Road",
+   "e": 786295.475,
+   "n": 1438779.853,
+   "x": 295.475,
+   "y": 179.853,
+   "rl": 903.837,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 9.0
+    },
+    {
+     "k": "wr",
+     "top": 9.0,
+     "bot": 10.5
+    },
+    {
+     "k": "hr",
+     "top": 10.5,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 11,
+   "row": 14,
+   "name": "PDM 16",
+   "id": "PDM16",
+   "date": "2026-07-08",
+   "location": "Towards Old Madras Road",
+   "e": 786312.2,
+   "n": 1438754.613,
+   "x": 312.2,
+   "y": 154.613,
+   "rl": 903.793,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 4.5
+    },
+    {
+     "k": "wr",
+     "top": 4.5,
+     "bot": 12.0
+    },
+    {
+     "k": "hr",
+     "top": 12.0,
+     "bot": 27.0
+    }
+   ],
+   "end": 27.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 12,
+   "row": 15,
+   "name": "PDM 17",
+   "id": "PDM17",
+   "date": "2026-07-24",
+   "location": "Towards Old Madras Road",
+   "e": 786329.339,
+   "n": 1438729.441,
+   "x": 329.339,
+   "y": 129.441,
+   "rl": 903.739,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 18.0
+    },
+    {
+     "k": "hr",
+     "top": 18.0,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 13,
+   "row": 16,
+   "name": "PDM 18",
+   "id": "PDM18",
+   "date": "2026-07-11",
+   "location": "Towards Old Madras Road",
+   "e": 786345.3,
+   "n": 1438703.288,
+   "x": 345.3,
+   "y": 103.288,
+   "rl": 903.645,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 9.0
+    },
+    {
+     "k": "wr",
+     "top": 9.0,
+     "bot": 15.0
+    },
+    {
+     "k": "hr",
+     "top": 15.0,
+     "bot": 27.0
+    }
+   ],
+   "end": 27.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 14,
+   "row": 17,
+   "name": "PDM 20",
+   "id": "PDM20",
+   "date": "2026-07-04",
+   "location": "Towards Old Madras Road",
+   "e": 786374.514,
+   "n": 1438651.601,
+   "x": 374.514,
+   "y": 51.601,
+   "rl": 903.257,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 9.0
+    },
+    {
+     "k": "wr",
+     "top": 9.0,
+     "bot": 16.5
+    }
+   ],
+   "end": 16.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": false
+  },
+  {
+   "sl": 15,
+   "row": 18,
+   "name": "PDM 21",
+   "id": "PDM21",
+   "date": "2026-07-24",
+   "location": "Towards Old Madras Road",
+   "e": 786388.934,
+   "n": 1438623.55,
+   "x": 388.934,
+   "y": 23.55,
+   "rl": 903.388,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 9.0
+    },
+    {
+     "k": "wr",
+     "top": 9.0,
+     "bot": 15.0
+    },
+    {
+     "k": "hr",
+     "top": 15.0,
+     "bot": 22.5
+    }
+   ],
+   "end": 22.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 16,
+   "row": 19,
+   "name": "PDM 22",
+   "id": "PDM22",
+   "date": "2026-07-08",
+   "location": "Towards Old Madras Road",
+   "e": 786402.92,
+   "n": 1438598.109,
+   "x": 402.92,
+   "y": -1.891,
+   "rl": 903.556,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 15.0
+    },
+    {
+     "k": "wr",
+     "top": 15.0,
+     "bot": 18.5
+    },
+    {
+     "k": "hr",
+     "top": 18.5,
+     "bot": 25.5
+    }
+   ],
+   "end": 25.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 17,
+   "row": 20,
+   "name": "PDM 23",
+   "id": "PDM23",
+   "date": "2026-07-22",
+   "location": "Towards Old Madras Road",
+   "e": 786417.427,
+   "n": 1438571.725,
+   "x": 417.427,
+   "y": -28.275,
+   "rl": 904.018,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 12.0
+    },
+    {
+     "k": "hr",
+     "top": 12.0,
+     "bot": 13.5
+    }
+   ],
+   "end": 13.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 18,
+   "row": 21,
+   "name": "PDM 24",
+   "id": "PDM24",
+   "date": "2026-07-11",
+   "location": "Towards Old Madras Road",
+   "e": 786430.82,
+   "n": 1438545.001,
+   "x": 430.82,
+   "y": -54.999,
+   "rl": 904.048,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 4.5
+    },
+    {
+     "k": "wr",
+     "top": 4.5,
+     "bot": 9.0
+    },
+    {
+     "k": "hr",
+     "top": 9.0,
+     "bot": 16.5
+    }
+   ],
+   "end": 16.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 19,
+   "row": 22,
+   "name": "PDM 26",
+   "id": "PDM26",
+   "date": "2026-07-10",
+   "location": "Towards Old Madras Road",
+   "e": 786457.513,
+   "n": 1438431.742,
+   "x": 457.513,
+   "y": -168.258,
+   "rl": 904.12,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 4.5
+    },
+    {
+     "k": "wr",
+     "top": 4.5,
+     "bot": 13.5
+    },
+    {
+     "k": "hr",
+     "top": 13.5,
+     "bot": 22.5,
+     "readTop": 4.5
+    }
+   ],
+   "end": 22.5,
+   "doubtful": true,
+   "anomalies": [
+    "Hard rock \"4.50 To 22.50 m\" overlaps the stratum above (to 13.50 m): drawn from 13.50 m",
+    "Northing and top RL identical to PDM 29 (N 1438431.742, RL 904.12): position doubtful, likely copied; not used for the interpolated surfaces"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 20,
+   "row": 23,
+   "name": "PDM 28",
+   "id": "PDM28",
+   "date": "2026-07-13",
+   "location": "Towards Old Madras Road",
+   "e": 786490.168,
+   "n": 1438441.416,
+   "x": 490.168,
+   "y": -158.584,
+   "rl": 904.385,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 3.5
+    },
+    {
+     "k": "wr",
+     "top": 3.5,
+     "bot": 9.0
+    },
+    {
+     "k": "hr",
+     "top": 9.0,
+     "bot": 19.5
+    }
+   ],
+   "end": 19.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 21,
+   "row": 24,
+   "name": "PDM 29",
+   "id": "PDM29",
+   "date": "2026-07-22",
+   "location": "Towards Old Madras Road",
+   "e": 786490.2,
+   "n": 1438431.742,
+   "x": 490.2,
+   "y": -168.258,
+   "rl": 904.12,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 4.5
+    },
+    {
+     "k": "wr",
+     "top": 4.5,
+     "bot": 9.0
+    },
+    {
+     "k": "hr",
+     "top": 9.0,
+     "bot": 15.0
+    }
+   ],
+   "end": 15.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 22,
+   "row": 25,
+   "name": "PDM 30",
+   "id": "PDM30",
+   "date": "2026-07-15",
+   "location": "Towards Old Madras Road",
+   "e": 786521.117,
+   "n": 1438394.043,
+   "x": 521.117,
+   "y": -205.957,
+   "rl": 905.441,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 10.5
+    },
+    {
+     "k": "hr",
+     "top": 10.5,
+     "bot": 15.0
+    }
+   ],
+   "end": 15.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 23,
+   "row": 26,
+   "name": "PDM 31",
+   "id": "PDM31",
+   "date": "2026-07-22",
+   "location": "Towards Old Madras Road",
+   "e": 786543.919,
+   "n": 1438360.014,
+   "x": 543.919,
+   "y": -239.986,
+   "rl": 905.96,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 10.5
+    },
+    {
+     "k": "wr",
+     "top": 10.5,
+     "bot": 18.0
+    },
+    {
+     "k": "hr",
+     "top": 18.0,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 24,
+   "row": 27,
+   "name": "PDM 32",
+   "id": "PDM32",
+   "date": "2026-07-14",
+   "location": "Towards Old Madras Road",
+   "e": 786553.668,
+   "n": 1438339.209,
+   "x": 553.668,
+   "y": -260.791,
+   "rl": 906.169,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 18.0
+    },
+    {
+     "k": "wr",
+     "top": 18.0,
+     "bot": 22.5
+    }
+   ],
+   "end": 22.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": false
+  },
+  {
+   "sl": 25,
+   "row": 28,
+   "name": "PDM 33",
+   "id": "PDM33",
+   "date": "2026-07-20",
+   "location": "Towards Old Madras Road",
+   "e": 786571.23,
+   "n": 1438315.984,
+   "x": 571.23,
+   "y": -284.016,
+   "rl": 906.709,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 19.5
+    },
+    {
+     "k": "wr",
+     "top": 19.5,
+     "bot": 22.5
+    },
+    {
+     "k": "hr",
+     "top": 22.5,
+     "bot": 30.0
+    }
+   ],
+   "end": 30.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 26,
+   "row": 29,
+   "name": "PDM 33A",
+   "id": "PDM33A",
+   "date": "2026-07-20",
+   "location": "Towards Old Madras Road",
+   "e": 786579.05,
+   "n": 1438302.4,
+   "x": 579.05,
+   "y": -297.6,
+   "rl": 906.63,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 19.5
+    },
+    {
+     "k": "wr",
+     "top": 19.5,
+     "bot": 24.0
+    },
+    {
+     "k": "hr",
+     "top": 24.0,
+     "bot": 30.0
+    }
+   ],
+   "end": 30.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 27,
+   "row": 30,
+   "name": "PDM 34",
+   "id": "PDM34",
+   "date": "2026-07-19",
+   "location": "Towards Old Madras Road",
+   "e": 786586.837,
+   "n": 1438290.659,
+   "x": 586.837,
+   "y": -309.341,
+   "rl": 906.55,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 21.0
+    },
+    {
+     "k": "wr",
+     "top": 21.0,
+     "bot": 25.5
+    },
+    {
+     "k": "hr",
+     "top": 25.5,
+     "bot": 31.5
+    }
+   ],
+   "end": 31.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 28,
+   "row": 31,
+   "name": "PDM 35",
+   "id": "PDM35",
+   "date": "2026-07-18",
+   "location": "Towards Old Madras Road",
+   "e": 786605.767,
+   "n": 1438266.468,
+   "x": 605.767,
+   "y": -333.532,
+   "rl": 906.318,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 15.0
+    },
+    {
+     "k": "wr",
+     "top": 15.0,
+     "bot": 21.0
+    },
+    {
+     "k": "hr",
+     "top": 21.0,
+     "bot": 24.0
+    }
+   ],
+   "end": 24.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 29,
+   "row": 32,
+   "name": "PMU 3",
+   "id": "PMU3",
+   "date": "2026-10-25",
+   "location": "SMVT upramp to Rotary",
+   "e": 786058.193,
+   "n": 1438997.418,
+   "x": 58.193,
+   "y": 397.418,
+   "rl": 908.483,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 21.0
+    },
+    {
+     "k": "hr",
+     "top": 21.0,
+     "bot": 25.5
+    }
+   ],
+   "end": 25.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 30,
+   "row": 33,
+   "name": "PMU 4",
+   "id": "PMU4",
+   "date": "2026-09-12",
+   "location": "SMVT upramp to Rotary",
+   "e": 786079.324,
+   "n": 1438986.632,
+   "x": 79.324,
+   "y": 386.632,
+   "rl": 907.743,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 3.0
+    },
+    {
+     "k": "wr",
+     "top": 3.0,
+     "bot": 12.0
+    },
+    {
+     "k": "hr",
+     "top": 12.0,
+     "bot": 15.0
+    }
+   ],
+   "end": 15.0,
+   "doubtful": false,
+   "anomalies": [
+    "Location blank in its own cell; taken from the merged cell above (\"SMVT upramp to Rotary\")"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 31,
+   "row": 34,
+   "name": "PMU 6",
+   "id": "PMU6",
+   "date": "2026-09-17",
+   "location": "SMVT upramp to Rotary",
+   "e": 786135.23,
+   "n": 1438958.341,
+   "x": 135.23,
+   "y": 358.341,
+   "rl": 906.315,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 7.5
+    },
+    {
+     "k": "wr",
+     "top": 7.5,
+     "bot": 16.5
+    },
+    {
+     "k": "hr",
+     "top": 16.5,
+     "bot": 18.0
+    }
+   ],
+   "end": 18.0,
+   "doubtful": false,
+   "anomalies": [
+    "Location blank in its own cell; taken from the merged cell above (\"SMVT upramp to Rotary\")"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 32,
+   "row": 35,
+   "name": "PBA2",
+   "id": "PBA2",
+   "date": "2026-06-11",
+   "location": "Towards Banaswadi",
+   "e": 786055.441,
+   "n": 1439134.755,
+   "x": 55.441,
+   "y": 534.755,
+   "rl": 911.372,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.5
+    },
+    {
+     "k": "soil",
+     "top": 2.5,
+     "bot": 4.5
+    },
+    {
+     "k": "wr",
+     "top": 4.5,
+     "bot": 7.5
+    },
+    {
+     "k": "hr",
+     "top": 7.5,
+     "bot": 16.0
+    }
+   ],
+   "end": 16.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 33,
+   "row": 36,
+   "name": "PBA3",
+   "id": "PBA3",
+   "date": "2026-06-04",
+   "location": "Towards Banaswadi",
+   "e": 786076.455,
+   "n": 1439159.077,
+   "x": 76.455,
+   "y": 559.077,
+   "rl": 911.039,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 3.5
+    },
+    {
+     "k": "wr",
+     "top": 3.5,
+     "bot": 6.0
+    },
+    {
+     "k": "hr",
+     "top": 6.0,
+     "bot": 13.5
+    }
+   ],
+   "end": 13.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 34,
+   "row": 37,
+   "name": "PBA4",
+   "id": "PBA4",
+   "date": "2026-06-08",
+   "location": "Towards Banaswadi",
+   "e": 786087.758,
+   "n": 1439187.636,
+   "x": 87.758,
+   "y": 587.636,
+   "rl": 911.023,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 4.5
+    },
+    {
+     "k": "wr",
+     "top": 4.5,
+     "bot": 10.5
+    },
+    {
+     "k": "hr",
+     "top": 10.5,
+     "bot": 16.5
+    }
+   ],
+   "end": 16.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 35,
+   "row": 38,
+   "name": "PM 2",
+   "id": "PM2",
+   "date": "2026-05-24",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785942.662,
+   "n": 1439032.04,
+   "x": -57.338,
+   "y": 432.04,
+   "rl": 910.993,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 7.5
+    },
+    {
+     "k": "wr",
+     "top": 7.5,
+     "bot": 13.5
+    },
+    {
+     "k": "hr",
+     "top": 13.5,
+     "bot": 19.5
+    }
+   ],
+   "end": 19.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 36,
+   "row": 39,
+   "name": "PM 3",
+   "id": "PM3",
+   "date": "2026-05-29",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785920.107,
+   "n": 1439011.998,
+   "x": -79.893,
+   "y": 411.998,
+   "rl": 911.328,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 13.5
+    },
+    {
+     "k": "hr",
+     "top": 13.5,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 37,
+   "row": 40,
+   "name": "PM7",
+   "id": "PM7",
+   "date": "2026-06-19",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785829.661,
+   "n": 1438932.791,
+   "x": -170.339,
+   "y": 332.791,
+   "rl": 913.043,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 4.5
+    },
+    {
+     "k": "wr",
+     "top": 4.5,
+     "bot": 22.5
+    },
+    {
+     "k": "hr",
+     "top": 22.5,
+     "bot": 25.0
+    }
+   ],
+   "end": 25.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 38,
+   "row": 41,
+   "name": "PM9",
+   "id": "PM9",
+   "date": "2026-06-20",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785781.453,
+   "n": 1438896.357,
+   "x": -218.547,
+   "y": 296.357,
+   "rl": 913.346,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 13.5
+    },
+    {
+     "k": "wr",
+     "top": 13.5,
+     "bot": 24.0
+    },
+    {
+     "k": "hr",
+     "top": 24.0,
+     "bot": 27.0
+    }
+   ],
+   "end": 27.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 39,
+   "row": 42,
+   "name": "PM11",
+   "id": "PM11",
+   "date": "2026-06-19",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785729.964,
+   "n": 1438871.062,
+   "x": -270.036,
+   "y": 271.062,
+   "rl": 912.368,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 12.0
+    },
+    {
+     "k": "wr",
+     "top": 12.0,
+     "bot": 16.5
+    },
+    {
+     "k": "hr",
+     "top": 16.5,
+     "bot": 24.0
+    }
+   ],
+   "end": 24.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 40,
+   "row": 43,
+   "name": "PM12",
+   "id": "PM12",
+   "date": "2026-06-21",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785699.283,
+   "n": 1438860.194,
+   "x": -300.717,
+   "y": 260.194,
+   "rl": 911.882,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 12.0
+    },
+    {
+     "k": "wr",
+     "top": 12.0,
+     "bot": 13.5
+    },
+    {
+     "k": "hr",
+     "top": 13.5,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 41,
+   "row": 44,
+   "name": "PM13",
+   "id": "PM13",
+   "date": "2026-06-18",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785674.449,
+   "n": 1438854.291,
+   "x": -325.551,
+   "y": 254.291,
+   "rl": 911.549,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 12.0
+    },
+    {
+     "k": "wr",
+     "top": 12.0,
+     "bot": 13.5
+    },
+    {
+     "k": "hr",
+     "top": 13.5,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 42,
+   "row": 45,
+   "name": "PM15",
+   "id": "PM15",
+   "date": "2026-06-19",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785613.721,
+   "n": 1438839.386,
+   "x": -386.279,
+   "y": 239.386,
+   "rl": 910.469,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 12.0
+    },
+    {
+     "k": "wr",
+     "top": 12.0,
+     "bot": 15.0
+    },
+    {
+     "k": "hr",
+     "top": 15.0,
+     "bot": 24.0
+    }
+   ],
+   "end": 24.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 43,
+   "row": 46,
+   "name": "PM17",
+   "id": "PM17",
+   "date": "2026-06-23",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785546.569,
+   "n": 1438824.383,
+   "x": -453.431,
+   "y": 224.383,
+   "rl": 909.896,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 12.0
+    },
+    {
+     "k": "wr",
+     "top": 12.0,
+     "bot": 18.0
+    },
+    {
+     "k": "hr",
+     "top": 18.0,
+     "bot": 25.5
+    }
+   ],
+   "end": 25.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 44,
+   "row": 47,
+   "name": "PM19",
+   "id": "PM19",
+   "date": "2026-06-22",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785495.413,
+   "n": 1438814.986,
+   "x": -504.587,
+   "y": 214.986,
+   "rl": 909.729,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 12.0
+    },
+    {
+     "k": "hr",
+     "top": 12.0,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 45,
+   "row": 48,
+   "name": "PM4",
+   "id": "PM4",
+   "date": "2026-05-30",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785899.124,
+   "n": 1438988.486,
+   "x": -100.876,
+   "y": 388.486,
+   "rl": 911.364,
+   "rlEstimated": true,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 13.5
+    },
+    {
+     "k": "hr",
+     "top": 13.5,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [
+    "Bore hole top level (RL) not given: estimated from the nearest boreholes"
+   ],
+   "hrReached": true,
+   "rlFrom": [
+    "PM 3",
+    "PM 2",
+    "PM7",
+    "PMR-1"
+   ]
+  },
+  {
+   "sl": 46,
+   "row": 49,
+   "name": "PM6",
+   "id": "PM6",
+   "date": "2026-06-20",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785854.844,
+   "n": 1438949.068,
+   "x": -145.156,
+   "y": 349.068,
+   "rl": 913.008,
+   "rlEstimated": true,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 4.5
+    },
+    {
+     "k": "wr",
+     "top": 4.5,
+     "bot": 22.5
+    },
+    {
+     "k": "hr",
+     "top": 22.5,
+     "bot": 25.0
+    }
+   ],
+   "end": 25.0,
+   "doubtful": false,
+   "anomalies": [
+    "Bore hole top level (RL) not given: estimated from the nearest boreholes"
+   ],
+   "hrReached": true,
+   "rlFrom": [
+    "PM7",
+    "PM8",
+    "PM9",
+    "PM 3"
+   ]
+  },
+  {
+   "sl": 47,
+   "row": 50,
+   "name": "PM16",
+   "id": "PM16",
+   "date": "2026-06-20",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785582.803,
+   "n": 1438832.481,
+   "x": -417.197,
+   "y": 232.481,
+   "rl": 910.152,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 12.0
+    },
+    {
+     "k": "wr",
+     "top": 12.0,
+     "bot": 15.0
+    },
+    {
+     "k": "hr",
+     "top": 15.0,
+     "bot": 24.0
+    }
+   ],
+   "end": 24.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 48,
+   "row": 51,
+   "name": "PM24",
+   "id": "PM24",
+   "date": "2026-06-22",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785348.312,
+   "n": 1438781.985,
+   "x": -651.688,
+   "y": 181.985,
+   "rl": 910.378,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 13.5
+    },
+    {
+     "k": "wr",
+     "top": 13.5,
+     "bot": 21.0
+    },
+    {
+     "k": "hr",
+     "top": 21.0,
+     "bot": 24.0
+    }
+   ],
+   "end": 24.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 49,
+   "row": 52,
+   "name": "PM28",
+   "id": "PM28",
+   "date": "2026-07-07",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785230.386,
+   "n": 1438759.212,
+   "x": -769.614,
+   "y": 159.212,
+   "rl": 912.14,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 12.0
+    },
+    {
+     "k": "wr",
+     "top": 12.0,
+     "bot": 13.5
+    },
+    {
+     "k": "hr",
+     "top": 13.5,
+     "bot": 18.0
+    }
+   ],
+   "end": 18.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 50,
+   "row": 53,
+   "name": "PM32",
+   "id": "PM32",
+   "date": "2026-07-08",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785111.101,
+   "n": 1438745.233,
+   "x": -888.899,
+   "y": 145.233,
+   "rl": 915.061,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.5
+    },
+    {
+     "k": "soil",
+     "top": 2.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 9.0
+    },
+    {
+     "k": "hr",
+     "top": 9.0,
+     "bot": 18.0
+    }
+   ],
+   "end": 18.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 51,
+   "row": 54,
+   "name": "PM46",
+   "id": "PM46",
+   "date": "2026-07-10",
+   "location": "Towards Maruti Sevanagar",
+   "e": 784750.774,
+   "n": 1438549.849,
+   "x": -1249.226,
+   "y": -50.151,
+   "rl": 914.78,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 13.5
+    }
+   ],
+   "end": 13.5,
+   "doubtful": false,
+   "anomalies": [
+    "Gap 2.00 to 2.50 m between fill and soil (not logged; shown blank)"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 52,
+   "row": 55,
+   "name": "PK3",
+   "id": "PK3",
+   "date": "2026-07-16",
+   "location": "Towards kammanahalli",
+   "e": 785952.6365,
+   "n": 1439150.909,
+   "x": -47.363,
+   "y": 550.909,
+   "rl": 910.935,
+   "rlEstimated": true,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.5
+    },
+    {
+     "k": "soil",
+     "top": 2.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 15.0
+    }
+   ],
+   "end": 15.0,
+   "doubtful": false,
+   "anomalies": [
+    "Bore hole top level (RL) not given: estimated from the nearest boreholes"
+   ],
+   "hrReached": false,
+   "rlFrom": [
+    "PK2",
+    "PK4",
+    "PK1 (R)",
+    "PK1 (L)"
+   ]
+  },
+  {
+   "sl": 53,
+   "row": 56,
+   "name": "PK5",
+   "id": "PK5",
+   "date": "2026-07-11",
+   "location": "Towards kammanahalli",
+   "e": 785947.2878,
+   "n": 1439197.927,
+   "x": -52.712,
+   "y": 597.927,
+   "rl": 910.699,
+   "rlEstimated": true,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.5
+    },
+    {
+     "k": "soil",
+     "top": 2.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 7.5
+    },
+    {
+     "k": "hr",
+     "top": 7.5,
+     "bot": 18.0
+    }
+   ],
+   "end": 18.0,
+   "doubtful": false,
+   "anomalies": [
+    "Bore hole top level (RL) not given: estimated from the nearest boreholes"
+   ],
+   "hrReached": true,
+   "rlFrom": [
+    "PK4",
+    "PK6",
+    "PK2",
+    "PK1 (R)"
+   ]
+  },
+  {
+   "sl": 54,
+   "row": 57,
+   "name": "PBA1 (L)",
+   "id": "PBA1L",
+   "date": "2026-10-13",
+   "location": "Towards Banaswadi",
+   "e": 786027.79,
+   "n": 1439128.36,
+   "x": 27.79,
+   "y": 528.36,
+   "rl": 910.952,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 2.0
+    },
+    {
+     "k": "soil",
+     "top": 2.0,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 18.0
+    },
+    {
+     "k": "hr",
+     "top": 18.0,
+     "bot": 22.5
+    }
+   ],
+   "end": 22.5,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 55,
+   "row": 58,
+   "name": "PK1 (L)",
+   "id": "PK1L",
+   "date": "2026-10-17",
+   "location": "Towards kammanahalli",
+   "e": 785959.7,
+   "n": 1439111.164,
+   "x": -40.3,
+   "y": 511.164,
+   "rl": 912.952,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 3.5
+    },
+    {
+     "k": "wr",
+     "top": 3.5,
+     "bot": 15.0
+    },
+    {
+     "k": "hr",
+     "top": 15.0,
+     "bot": 18.0
+    }
+   ],
+   "end": 18.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 56,
+   "row": 59,
+   "name": "PK1 (R)",
+   "id": "PK1R",
+   "date": "2026-10-09",
+   "location": "Towards kammanahalli",
+   "e": 785973.359,
+   "n": 1439125.057,
+   "x": -26.641,
+   "y": 525.057,
+   "rl": 912.39,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 3.0
+    },
+    {
+     "k": "soil",
+     "top": 3.0,
+     "bot": 7.5
+    },
+    {
+     "k": "wr",
+     "top": 7.5,
+     "bot": 12.0
+    },
+    {
+     "k": "hr",
+     "top": 12.0,
+     "bot": 15.0
+    }
+   ],
+   "end": 15.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 57,
+   "row": 60,
+   "name": "PMR-1",
+   "id": "PMR1",
+   "date": "2026-10-18",
+   "location": "Towards Maruti Sevanagar",
+   "e": 785959.274,
+   "n": 1439057.617,
+   "x": -40.726,
+   "y": 457.617,
+   "rl": 910.712,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 15.0
+    },
+    {
+     "k": "hr",
+     "top": 15.0,
+     "bot": 22.0
+    }
+   ],
+   "end": 22.0,
+   "doubtful": false,
+   "anomalies": [],
+   "hrReached": true
+  },
+  {
+   "sl": 58,
+   "row": 61,
+   "name": "PK6",
+   "id": "PK6",
+   "date": null,
+   "location": "Towards kammanahalli",
+   "e": 785946.212,
+   "n": 1439229.78,
+   "x": -53.788,
+   "y": 629.78,
+   "rl": 910.778,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 7.5
+    },
+    {
+     "k": "hr",
+     "top": 7.5,
+     "bot": 18.0
+    }
+   ],
+   "end": 18.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 59,
+   "row": 62,
+   "name": "PM21",
+   "id": "PM21",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785435.715,
+   "n": 1438801.449,
+   "x": -564.285,
+   "y": 201.449,
+   "rl": 909.9,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 12.0
+    },
+    {
+     "k": "wr",
+     "top": 12.0,
+     "bot": 15.0
+    },
+    {
+     "k": "hr",
+     "top": 15.0,
+     "bot": 28.5
+    }
+   ],
+   "end": 28.5,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 60,
+   "row": 63,
+   "name": "PM23",
+   "id": "PM23",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785373.631,
+   "n": 1438786.33,
+   "x": -626.369,
+   "y": 186.33,
+   "rl": 910.215,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 13.5
+    },
+    {
+     "k": "wr",
+     "top": 13.5,
+     "bot": 21.0
+    },
+    {
+     "k": "hr",
+     "top": 21.0,
+     "bot": 24.0
+    }
+   ],
+   "end": 24.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 61,
+   "row": 64,
+   "name": "PM25",
+   "id": "PM25",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785319.912,
+   "n": 1438776.273,
+   "x": -680.088,
+   "y": 176.273,
+   "rl": 910.727,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 15.0
+    },
+    {
+     "k": "wr",
+     "top": 15.0,
+     "bot": 19.5
+    },
+    {
+     "k": "hr",
+     "top": 19.5,
+     "bot": 27.0
+    }
+   ],
+   "end": 27.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 62,
+   "row": 65,
+   "name": "PM27",
+   "id": "PM27",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785263.256,
+   "n": 1438764.742,
+   "x": -736.744,
+   "y": 164.742,
+   "rl": 911.567,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 16.5
+    },
+    {
+     "k": "wr",
+     "top": 16.5,
+     "bot": 22.5
+    }
+   ],
+   "end": 22.5,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 63,
+   "row": 66,
+   "name": "PM29",
+   "id": "PM29",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785201.426,
+   "n": 1438757.79,
+   "x": -798.574,
+   "y": 157.79,
+   "rl": 912.867,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 12.0
+    },
+    {
+     "k": "wr",
+     "top": 12.0,
+     "bot": 15.0
+    },
+    {
+     "k": "hr",
+     "top": 15.0,
+     "bot": 18.0
+    }
+   ],
+   "end": 18.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 64,
+   "row": 67,
+   "name": "PM31",
+   "id": "PM31",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785140.321,
+   "n": 1438750.574,
+   "x": -859.679,
+   "y": 150.574,
+   "rl": 914.414,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 12.0
+    },
+    {
+     "k": "hr",
+     "top": 12.0,
+     "bot": 18.0
+    }
+   ],
+   "end": 18.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 65,
+   "row": 68,
+   "name": "PM33",
+   "id": "PM33",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785076.75,
+   "n": 1438739.945,
+   "x": -923.25,
+   "y": 139.945,
+   "rl": 915.649,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 2.5
+    },
+    {
+     "k": "wr",
+     "top": 2.5,
+     "bot": 12.0
+    }
+   ],
+   "end": 12.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 66,
+   "row": 69,
+   "name": "PM34",
+   "id": "PM34",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785051.299,
+   "n": 1438734.422,
+   "x": -948.701,
+   "y": 134.422,
+   "rl": 915.889,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 4.0
+    },
+    {
+     "k": "wr",
+     "top": 4.0,
+     "bot": 12.0
+    }
+   ],
+   "end": 12.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 67,
+   "row": 70,
+   "name": "PM35",
+   "id": "PM35",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785022.469,
+   "n": 1438729.92,
+   "x": -977.531,
+   "y": 129.92,
+   "rl": 915.638,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 4.0
+    },
+    {
+     "k": "wr",
+     "top": 4.0,
+     "bot": 12.0
+    }
+   ],
+   "end": 12.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 68,
+   "row": 71,
+   "name": "PM36",
+   "id": "PM36",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784996.654,
+   "n": 1438726.636,
+   "x": -1003.346,
+   "y": 126.636,
+   "rl": 915.665,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 4.0
+    },
+    {
+     "k": "wr",
+     "top": 4.0,
+     "bot": 12.0
+    }
+   ],
+   "end": 12.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 69,
+   "row": 72,
+   "name": "PM37",
+   "id": "PM37",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784960.232,
+   "n": 1438704.505,
+   "x": -1039.768,
+   "y": 104.505,
+   "rl": 915.823,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 2.5
+    },
+    {
+     "k": "wr",
+     "top": 2.5,
+     "bot": 12.0
+    }
+   ],
+   "end": 12.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 70,
+   "row": 73,
+   "name": "PM38",
+   "id": "PM38",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784943.234,
+   "n": 1438692.069,
+   "x": -1056.766,
+   "y": 92.069,
+   "rl": 916.021,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 2.5
+    },
+    {
+     "k": "wr",
+     "top": 2.5,
+     "bot": 12.0
+    }
+   ],
+   "end": 12.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 71,
+   "row": 74,
+   "name": "PM39",
+   "id": "PM39",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784915.192,
+   "n": 1438673.775,
+   "x": -1084.808,
+   "y": 73.775,
+   "rl": 916.151,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 2.5
+    },
+    {
+     "k": "wr",
+     "top": 2.5,
+     "bot": 12.0
+    }
+   ],
+   "end": 12.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 72,
+   "row": 75,
+   "name": "PM41",
+   "id": "PM41",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784871.187,
+   "n": 1438638.166,
+   "x": -1128.813,
+   "y": 38.166,
+   "rl": 916.345,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 5.0
+    },
+    {
+     "k": "wr",
+     "top": 5.0,
+     "bot": 13.5
+    }
+   ],
+   "end": 13.5,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 73,
+   "row": 76,
+   "name": "PM43",
+   "id": "PM43",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784819.139,
+   "n": 1438607.649,
+   "x": -1180.861,
+   "y": 7.649,
+   "rl": 916.088,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 16.5
+    },
+    {
+     "k": "wr",
+     "top": 16.5,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 74,
+   "row": 77,
+   "name": "PM45",
+   "id": "PM45",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784770.479,
+   "n": 1438571.403,
+   "x": -1229.521,
+   "y": -28.597,
+   "rl": 915.327,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 7.0
+    },
+    {
+     "k": "wr",
+     "top": 7.0,
+     "bot": 15.0
+    }
+   ],
+   "end": 15.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 75,
+   "row": 78,
+   "name": "PB2",
+   "id": "PB2",
+   "date": null,
+   "location": "Towards Banaswadi",
+   "e": 786045.795,
+   "n": 1439141.015,
+   "x": 45.795,
+   "y": 541.015,
+   "rl": 910.886,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 4.5
+    },
+    {
+     "k": "wr",
+     "top": 4.5,
+     "bot": 10.5
+    },
+    {
+     "k": "hr",
+     "top": 10.5,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 76,
+   "row": 79,
+   "name": "PK2",
+   "id": "PK2",
+   "date": null,
+   "location": "Towards kammanahalli",
+   "e": 785954.849,
+   "n": 1439134.758,
+   "x": -45.151,
+   "y": 534.758,
+   "rl": 910.638,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 15.0
+    }
+   ],
+   "end": 15.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 77,
+   "row": 80,
+   "name": "PK4",
+   "id": "PK4",
+   "date": null,
+   "location": "Towards kammanahalli",
+   "e": 785949.699,
+   "n": 1439169.545,
+   "x": -50.301,
+   "y": 569.545,
+   "rl": 910.42,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 15.0
+    }
+   ],
+   "end": 15.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 78,
+   "row": 81,
+   "name": "PM8",
+   "id": "PM8",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785807.445,
+   "n": 1438914.535,
+   "x": -192.555,
+   "y": 314.535,
+   "rl": 913.434,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 12.0
+    },
+    {
+     "k": "wr",
+     "top": 12.0,
+     "bot": 15.0
+    },
+    {
+     "k": "hr",
+     "top": 15.0,
+     "bot": 25.5
+    }
+   ],
+   "end": 25.5,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 79,
+   "row": 82,
+   "name": "PM10",
+   "id": "PM10",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785758.509,
+   "n": 1438882.896,
+   "x": -241.491,
+   "y": 282.896,
+   "rl": 912.492,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 15.0
+    },
+    {
+     "k": "wr",
+     "top": 15.0,
+     "bot": 19.0
+    },
+    {
+     "k": "hr",
+     "top": 19.0,
+     "bot": 27.0
+    }
+   ],
+   "end": 27.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 80,
+   "row": 83,
+   "name": "PM14",
+   "id": "PM14",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785639.924,
+   "n": 1438845.128,
+   "x": -360.076,
+   "y": 245.128,
+   "rl": 910.776,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 11.0
+    },
+    {
+     "k": "wr",
+     "top": 11.0,
+     "bot": 16.5
+    }
+   ],
+   "end": 16.5,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 81,
+   "row": 84,
+   "name": "PM18",
+   "id": "PM18",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785523.732,
+   "n": 1438819.424,
+   "x": -476.268,
+   "y": 219.424,
+   "rl": 909.764,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 13.5
+    },
+    {
+     "k": "wr",
+     "top": 13.5,
+     "bot": 19.5
+    }
+   ],
+   "end": 19.5,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 82,
+   "row": 85,
+   "name": "PM20",
+   "id": "PM20",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785458.749,
+   "n": 1438805.56,
+   "x": -541.251,
+   "y": 205.56,
+   "rl": 909.748,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 13.5
+    },
+    {
+     "k": "wr",
+     "top": 13.5,
+     "bot": 25.5
+    }
+   ],
+   "end": 25.5,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 83,
+   "row": 86,
+   "name": "PM22",
+   "id": "PM22",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785405.303,
+   "n": 1438794.03,
+   "x": -594.697,
+   "y": 194.03,
+   "rl": 910.0,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 16.5
+    },
+    {
+     "k": "wr",
+     "top": 16.5,
+     "bot": 18.0
+    },
+    {
+     "k": "hr",
+     "top": 18.0,
+     "bot": 27.0
+    }
+   ],
+   "end": 27.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": true
+  },
+  {
+   "sl": 84,
+   "row": 87,
+   "name": "PM26",
+   "id": "PM26",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785289.971,
+   "n": 1438769.41,
+   "x": -710.029,
+   "y": 169.41,
+   "rl": 911.023,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 26.0
+    },
+    {
+     "k": "wr",
+     "top": 26.0,
+     "bot": 30.0
+    }
+   ],
+   "end": 30.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 85,
+   "row": 88,
+   "name": "PM30",
+   "id": "PM30",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 785170.817,
+   "n": 1438752.848,
+   "x": -829.183,
+   "y": 152.848,
+   "rl": 913.527,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 10.5
+    },
+    {
+     "k": "wr",
+     "top": 10.5,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 86,
+   "row": 89,
+   "name": "PM40",
+   "id": "PM40",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784891.072,
+   "n": 1438653.381,
+   "x": -1108.928,
+   "y": 53.381,
+   "rl": 916.24,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 5.0
+    },
+    {
+     "k": "wr",
+     "top": 5.0,
+     "bot": 12.0
+    }
+   ],
+   "end": 12.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 87,
+   "row": 90,
+   "name": "PM42",
+   "id": "PM42",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784845.659,
+   "n": 1438623.257,
+   "x": -1154.341,
+   "y": 23.257,
+   "rl": 916.249,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 13.5
+    },
+    {
+     "k": "wr",
+     "top": 13.5,
+     "bot": 21.0
+    }
+   ],
+   "end": 21.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 88,
+   "row": 91,
+   "name": "PM44",
+   "id": "PM44",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784793.124,
+   "n": 1438591.603,
+   "x": -1206.876,
+   "y": -8.397,
+   "rl": 915.9,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 11.0
+    },
+    {
+     "k": "wr",
+     "top": 11.0,
+     "bot": 18.0
+    }
+   ],
+   "end": 18.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 89,
+   "row": 92,
+   "name": "PM47",
+   "id": "PM47",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784727.65,
+   "n": 1438528.516,
+   "x": -1272.35,
+   "y": -71.484,
+   "rl": 914.396,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 6.0
+    },
+    {
+     "k": "wr",
+     "top": 6.0,
+     "bot": 13.5
+    }
+   ],
+   "end": 13.5,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  },
+  {
+   "sl": 90,
+   "row": 93,
+   "name": "PM48",
+   "id": "PM48",
+   "date": null,
+   "location": "Towards Maruti Sevanagar",
+   "e": 784707.614,
+   "n": 1438507.549,
+   "x": -1292.386,
+   "y": -92.451,
+   "rl": 914.055,
+   "rlEstimated": false,
+   "layers": [
+    {
+     "k": "fill",
+     "top": 0.0,
+     "bot": 0.5
+    },
+    {
+     "k": "soil",
+     "top": 0.5,
+     "bot": 4.0
+    },
+    {
+     "k": "wr",
+     "top": 4.0,
+     "bot": 15.0
+    }
+   ],
+   "end": 15.0,
+   "doubtful": false,
+   "anomalies": [
+    "Date of completion not given"
+   ],
+   "hrReached": false
+  }
+ ],
+ "anomalies": [
+  {
+   "sl": 1,
+   "id": "PDM5",
+   "text": "Hard rock: \"12.00 TO 21.00\" has no unit (read as metres)"
+  },
+  {
+   "sl": 19,
+   "id": "PDM 26",
+   "text": "Hard rock \"4.50 To 22.50 m\" overlaps the stratum above (to 13.50 m): drawn from 13.50 m"
+  },
+  {
+   "sl": 30,
+   "id": "PMU 4",
+   "text": "Location blank in its own cell; taken from the merged cell above (\"SMVT upramp to Rotary\")"
+  },
+  {
+   "sl": 31,
+   "id": "PMU 6",
+   "text": "Location blank in its own cell; taken from the merged cell above (\"SMVT upramp to Rotary\")"
+  },
+  {
+   "sl": 45,
+   "id": "PM4",
+   "text": "Bore hole top level (RL) not given: estimated from the nearest boreholes"
+  },
+  {
+   "sl": 46,
+   "id": "PM6",
+   "text": "Bore hole top level (RL) not given: estimated from the nearest boreholes"
+  },
+  {
+   "sl": 51,
+   "id": "PM46",
+   "text": "Gap 2.00 to 2.50 m between fill and soil (not logged; shown blank)"
+  },
+  {
+   "sl": 52,
+   "id": "PK3",
+   "text": "Bore hole top level (RL) not given: estimated from the nearest boreholes"
+  },
+  {
+   "sl": 53,
+   "id": "PK5",
+   "text": "Bore hole top level (RL) not given: estimated from the nearest boreholes"
+  },
+  {
+   "sl": 58,
+   "id": "PK6",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 59,
+   "id": "PM21",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 60,
+   "id": "PM23",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 61,
+   "id": "PM25",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 62,
+   "id": "PM27",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 63,
+   "id": "PM29",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 64,
+   "id": "PM31",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 65,
+   "id": "PM33",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 66,
+   "id": "PM34",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 67,
+   "id": "PM35",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 68,
+   "id": "PM36",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 69,
+   "id": "PM37",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 70,
+   "id": "PM38",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 71,
+   "id": "PM39",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 72,
+   "id": "PM41",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 73,
+   "id": "PM43",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 74,
+   "id": "PM45",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 75,
+   "id": "PB2",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 76,
+   "id": "PK2",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 77,
+   "id": "PK4",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 78,
+   "id": "PM8",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 79,
+   "id": "PM10",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 80,
+   "id": "PM14",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 81,
+   "id": "PM18",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 82,
+   "id": "PM20",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 83,
+   "id": "PM22",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 84,
+   "id": "PM26",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 85,
+   "id": "PM30",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 86,
+   "id": "PM40",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 87,
+   "id": "PM42",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 88,
+   "id": "PM44",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 89,
+   "id": "PM47",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 90,
+   "id": "PM48",
+   "text": "Date of completion not given"
+  },
+  {
+   "sl": 19,
+   "id": "PDM 26",
+   "text": "Northing and top RL identical to PDM 29 (N 1438431.742, RL 904.12): position doubtful, likely copied; not used for the interpolated surfaces"
+  }
+ ],
+ "context": {
+  "source": "OpenStreetMap contributors (ODbL)",
+  "roads": [
+   {
+    "name": "Kammanahalli Main Road",
+    "w": 9,
+    "pts": [
+     [
+      -57.03,
+      550.67
+     ],
+     [
+      -53.71,
+      544.76
+     ],
+     [
+      -50.71,
+      542.4
+     ],
+     [
+      -49.16,
+      541.33
+     ],
+     [
+      -45.95,
+      540.85
+     ],
+     [
+      15.33,
+      555.52
+     ],
+     [
+      23.06,
+      556.57
+     ],
+     [
+      46.93,
+      558.79
+     ]
+    ]
+   },
+   {
+    "name": "Kammanahalli Main Road",
+    "w": 9,
+    "pts": [
+     [
+      46.93,
+      558.79
+     ],
+     [
+      56.1,
+      560.64
+     ],
+     [
+      70.95,
+      567.28
+     ],
+     [
+      90.01,
+      589.6
+     ],
+     [
+      97.07,
+      597.97
+     ],
+     [
+      100.38,
+      601.32
+     ],
+     [
+      104.05,
+      603.74
+     ],
+     [
+      130.93,
+      620.41
+     ],
+     [
+      181.78,
+      648.55
+     ]
+    ]
+   },
+   {
+    "name": "Banaswadi Road",
+    "w": 14,
+    "pts": [
+     [
+      -1299.39,
+      -86.34
+     ],
+     [
+      -1259.98,
+      -47.12
+     ],
+     [
+      -1250.59,
+      -37.77
+     ],
+     [
+      -1224.4,
+      -16.17
+     ],
+     [
+      -1219.21,
+      -12.54
+     ],
+     [
+      -1197.62,
+      2.57
+     ],
+     [
+      -1183.24,
+      12.63
+     ],
+     [
+      -1143.35,
+      38.11
+     ],
+     [
+      -1101.38,
+      64.91
+     ],
+     [
+      -1042.59,
+      106.13
+     ],
+     [
+      -1028.25,
+      116.58
+     ],
+     [
+      -1017.92,
+      122.63
+     ],
+     [
+      -1006.13,
+      129.71
+     ],
+     [
+      -949.39,
+      139.6
+     ],
+     [
+      -927.54,
+      143.61
+     ],
+     [
+      -875.78,
+      155.09
+     ],
+     [
+      -849.09,
+      157.43
+     ],
+     [
+      -812.49,
+      160.64
+     ],
+     [
+      -773.18,
+      164.46
+     ],
+     [
+      -738.54,
+      169.14
+     ],
+     [
+      -711.5,
+      174.41
+     ],
+     [
+      -701.78,
+      176.41
+     ],
+     [
+      -664.97,
+      183.95
+     ]
+    ]
+   },
+   {
+    "name": "Kammanahalli Main Road",
+    "w": 9,
+    "pts": [
+     [
+      -55.06,
+      679.11
+     ],
+     [
+      -52.47,
+      660.98
+     ],
+     [
+      -51.79,
+      646.24
+     ],
+     [
+      -52.03,
+      642.86
+     ],
+     [
+      -53.95,
+      614.72
+     ],
+     [
+      -54.5,
+      603.36
+     ],
+     [
+      -55.92,
+      573.91
+     ],
+     [
+      -56.11,
+      569.81
+     ],
+     [
+      -57.03,
+      550.67
+     ]
+    ]
+   },
+   {
+    "name": "Balakrishnaappa Main Road",
+    "w": 9,
+    "pts": [
+     [
+      -57.03,
+      550.67
+     ],
+     [
+      -73.69,
+      548.93
+     ],
+     [
+      -94.57,
+      546.21
+     ],
+     [
+      -115.92,
+      543.52
+     ],
+     [
+      -121.23,
+      542.83
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 7,
+    "pts": [
+     [
+      56.32,
+      548.94
+     ],
+     [
+      52.46,
+      554.43
+     ],
+     [
+      46.93,
+      558.79
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 9,
+    "pts": [
+     [
+      -154.98,
+      356.1
+     ],
+     [
+      -123.19,
+      387.39
+     ]
+    ]
+   },
+   {
+    "name": "Baiyappanahalli Road",
+    "w": 9,
+    "pts": [
+     [
+      381.77,
+      24.89
+     ],
+     [
+      360.01,
+      65.43
+     ],
+     [
+      346.0,
+      91.53
+     ],
+     [
+      340.64,
+      101.16
+     ],
+     [
+      334.02,
+      111.96
+     ],
+     [
+      330.14,
+      118.25
+     ],
+     [
+      288.59,
+      175.37
+     ],
+     [
+      260.4,
+      211.96
+     ],
+     [
+      252.54,
+      222.88
+     ],
+     [
+      247.64,
+      231.01
+     ],
+     [
+      242.92,
+      241.75
+     ],
+     [
+      237.54,
+      253.33
+     ],
+     [
+      231.35,
+      267.93
+     ],
+     [
+      228.65,
+      276.41
+     ],
+     [
+      223.01,
+      294.05
+     ],
+     [
+      221.75,
+      297.99
+     ],
+     [
+      224.53,
+      303.22
+     ]
+    ]
+   },
+   {
+    "name": "Baiyappanahalli Road",
+    "w": 9,
+    "pts": [
+     [
+      224.53,
+      303.22
+     ],
+     [
+      229.47,
+      299.79
+     ],
+     [
+      231.4,
+      295.02
+     ],
+     [
+      236.64,
+      279.28
+     ],
+     [
+      239.81,
+      270.87
+     ],
+     [
+      247.76,
+      251.26
+     ],
+     [
+      253.81,
+      238.83
+     ],
+     [
+      259.18,
+      229.4
+     ],
+     [
+      265.21,
+      220.25
+     ],
+     [
+      294.53,
+      179.72
+     ],
+     [
+      337.06,
+      120.92
+     ],
+     [
+      347.04,
+      104.57
+     ],
+     [
+      388.34,
+      28.41
+     ]
+    ]
+   },
+   {
+    "name": "Banaswadi Road",
+    "w": 14,
+    "pts": [
+     [
+      -152.62,
+      346.42
+     ],
+     [
+      -156.55,
+      342.85
+     ],
+     [
+      -165.75,
+      334.55
+     ],
+     [
+      -181.58,
+      321.03
+     ],
+     [
+      -191.9,
+      312.81
+     ],
+     [
+      -200.88,
+      306.48
+     ],
+     [
+      -213.78,
+      297.4
+     ],
+     [
+      -228.31,
+      288.54
+     ],
+     [
+      -252.32,
+      276.04
+     ],
+     [
+      -266.1,
+      270.39
+     ],
+     [
+      -311.29,
+      254.52
+     ],
+     [
+      -339.41,
+      246.84
+     ],
+     [
+      -378.31,
+      238.42
+     ],
+     [
+      -393.99,
+      235.03
+     ],
+     [
+      -440.11,
+      225.03
+     ],
+     [
+      -527.05,
+      206.01
+     ],
+     [
+      -533.04,
+      204.7
+     ],
+     [
+      -544.79,
+      202.11
+     ],
+     [
+      -631.33,
+      181.98
+     ],
+     [
+      -673.76,
+      173.61
+     ],
+     [
+      -702.25,
+      167.16
+     ],
+     [
+      -707.89,
+      166.1
+     ],
+     [
+      -732.26,
+      161.54
+     ],
+     [
+      -738.47,
+      160.94
+     ],
+     [
+      -771.8,
+      155.55
+     ],
+     [
+      -812.27,
+      151.83
+     ],
+     [
+      -848.68,
+      148.02
+     ],
+     [
+      -875.47,
+      145.22
+     ],
+     [
+      -927.26,
+      135.37
+     ],
+     [
+      -1002.55,
+      123.03
+     ],
+     [
+      -1014.88,
+      116.49
+     ],
+     [
+      -1024.72,
+      111.46
+     ],
+     [
+      -1039.52,
+      101.66
+     ],
+     [
+      -1091.5,
+      65.51
+     ],
+     [
+      -1098.84,
+      60.41
+     ],
+     [
+      -1115.19,
+      49.91
+     ],
+     [
+      -1139.96,
+      33.99
+     ],
+     [
+      -1180.18,
+      8.13
+     ],
+     [
+      -1193.62,
+      -1.27
+     ],
+     [
+      -1215.65,
+      -16.67
+     ],
+     [
+      -1221.09,
+      -20.47
+     ],
+     [
+      -1237.85,
+      -34.3
+     ],
+     [
+      -1245.16,
+      -42.14
+     ],
+     [
+      -1255.14,
+      -51.67
+     ],
+     [
+      -1263.79,
+      -59.9
+     ],
+     [
+      -1295.59,
+      -90.22
+     ],
+     [
+      -1366.12,
+      -156.96
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 9,
+    "pts": [
+     [
+      -123.19,
+      387.39
+     ],
+     [
+      -104.48,
+      401.21
+     ],
+     [
+      -37.0,
+      455.56
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 9,
+    "pts": [
+     [
+      -28.79,
+      447.0
+     ],
+     [
+      -88.4,
+      393.99
+     ],
+     [
+      -92.19,
+      390.71
+     ],
+     [
+      -118.6,
+      367.79
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 6,
+    "pts": [
+     [
+      -104.48,
+      401.21
+     ],
+     [
+      -88.4,
+      393.99
+     ]
+    ]
+   },
+   {
+    "name": "Jeevanahalli Main Road",
+    "w": 9,
+    "pts": [
+     [
+      -761.05,
+      92.52
+     ],
+     [
+      -757.81,
+      99.08
+     ],
+     [
+      -736.06,
+      143.06
+     ],
+     [
+      -733.0,
+      152.76
+     ],
+     [
+      -732.26,
+      161.54
+     ]
+    ]
+   },
+   {
+    "name": "Banaswadi Road",
+    "w": 14,
+    "pts": [
+     [
+      -627.16,
+      192.27
+     ],
+     [
+      -546.32,
+      209.26
+     ],
+     [
+      -534.44,
+      212.04
+     ],
+     [
+      -528.94,
+      213.33
+     ],
+     [
+      -510.98,
+      217.53
+     ],
+     [
+      -469.23,
+      226.38
+     ],
+     [
+      -426.9,
+      237.08
+     ],
+     [
+      -380.02,
+      247.68
+     ]
+    ]
+   },
+   {
+    "name": "Banaswadi Road",
+    "w": 14,
+    "pts": [
+     [
+      -664.97,
+      183.95
+     ],
+     [
+      -627.16,
+      192.27
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 9,
+    "pts": [
+     [
+      -37.0,
+      455.56
+     ],
+     [
+      -28.79,
+      447.0
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 7,
+    "pts": [
+     [
+      56.32,
+      548.94
+     ],
+     [
+      70.95,
+      567.28
+     ]
+    ]
+   },
+   {
+    "name": "Baiyappanahalli Road",
+    "w": 9,
+    "pts": [
+     [
+      434.95,
+      -56.41
+     ],
+     [
+      461.2,
+      -102.01
+     ],
+     [
+      497.05,
+      -162.43
+     ],
+     [
+      527.69,
+      -214.32
+     ],
+     [
+      536.63,
+      -226.8
+     ],
+     [
+      540.05,
+      -231.56
+     ],
+     [
+      562.07,
+      -262.3
+     ],
+     [
+      571.68,
+      -277.94
+     ]
+    ]
+   },
+   {
+    "name": "Baiyappanahalli Road",
+    "w": 9,
+    "pts": [
+     [
+      530.86,
+      -231.55
+     ],
+     [
+      520.58,
+      -216.71
+     ],
+     [
+      486.97,
+      -167.75
+     ],
+     [
+      467.47,
+      -134.95
+     ],
+     [
+      440.92,
+      -88.79
+     ],
+     [
+      426.22,
+      -60.71
+     ],
+     [
+      414.34,
+      -38.0
+     ],
+     [
+      394.59,
+      -0.59
+     ],
+     [
+      381.77,
+      24.89
+     ]
+    ]
+   },
+   {
+    "name": "Banaswadi Road",
+    "w": 14,
+    "pts": [
+     [
+      -184.22,
+      326.78
+     ],
+     [
+      -160.24,
+      347.33
+     ],
+     [
+      -158.32,
+      348.98
+     ]
+    ]
+   },
+   {
+    "name": "Banaswadi Road",
+    "w": 14,
+    "pts": [
+     [
+      -254.21,
+      283.93
+     ],
+     [
+      -215.97,
+      303.92
+     ]
+    ]
+   },
+   {
+    "name": "Banaswadi Road",
+    "w": 14,
+    "pts": [
+     [
+      -215.97,
+      303.92
+     ],
+     [
+      -207.52,
+      309.29
+     ],
+     [
+      -195.05,
+      317.24
+     ],
+     [
+      -184.22,
+      326.78
+     ]
+    ]
+   },
+   {
+    "name": "Banaswadi Road",
+    "w": 14,
+    "pts": [
+     [
+      -335.17,
+      257.77
+     ],
+     [
+      -292.11,
+      269.79
+     ],
+     [
+      -254.21,
+      283.93
+     ]
+    ]
+   },
+   {
+    "name": "Banaswadi Road",
+    "w": 14,
+    "pts": [
+     [
+      -380.02,
+      247.68
+     ],
+     [
+      -335.17,
+      257.77
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 9,
+    "pts": [
+     [
+      -158.32,
+      348.98
+     ],
+     [
+      -157.37,
+      353.17
+     ],
+     [
+      -154.98,
+      356.1
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 6,
+    "pts": [
+     [
+      -118.6,
+      367.79
+     ],
+     [
+      -143.41,
+      347.47
+     ],
+     [
+      -152.62,
+      346.42
+     ]
+    ]
+   },
+   {
+    "name": "Baiyappanahalli Road",
+    "w": 9,
+    "pts": [
+     [
+      388.34,
+      28.41
+     ],
+     [
+      398.52,
+      7.25
+     ],
+     [
+      425.33,
+      -38.46
+     ],
+     [
+      434.95,
+      -56.41
+     ]
+    ]
+   },
+   {
+    "name": "Baiyappanahalli Road",
+    "w": 9,
+    "pts": [
+     [
+      571.68,
+      -277.94
+     ],
+     [
+      577.64,
+      -287.15
+     ],
+     [
+      587.48,
+      -301.96
+     ],
+     [
+      595.56,
+      -316.42
+     ],
+     [
+      632.12,
+      -372.37
+     ],
+     [
+      670.64,
+      -428.25
+     ]
+    ]
+   },
+   {
+    "name": "Baiyappanahalli Road",
+    "w": 9,
+    "pts": [
+     [
+      626.05,
+      -376.48
+     ],
+     [
+      589.53,
+      -321.38
+     ],
+     [
+      580.77,
+      -307.02
+     ],
+     [
+      570.26,
+      -291.1
+     ],
+     [
+      565.51,
+      -283.42
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 6,
+    "pts": [
+     [
+      595.56,
+      -316.42
+     ],
+     [
+      589.53,
+      -321.38
+     ]
+    ]
+   },
+   {
+    "name": "Baiyappanahalli Road",
+    "w": 9,
+    "pts": [
+     [
+      217.16,
+      317.47
+     ],
+     [
+      209.14,
+      319.5
+     ],
+     [
+      202.91,
+      323.83
+     ],
+     [
+      160.11,
+      346.05
+     ],
+     [
+      125.18,
+      364.18
+     ],
+     [
+      88.01,
+      383.48
+     ],
+     [
+      58.41,
+      400.92
+     ],
+     [
+      18.08,
+      422.21
+     ],
+     [
+      -17.87,
+      441.27
+     ],
+     [
+      -28.79,
+      447.0
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 9,
+    "pts": [
+     [
+      217.16,
+      317.47
+     ],
+     [
+      224.53,
+      303.22
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 7,
+    "pts": [
+     [
+      -1028.25,
+      116.58
+     ],
+     [
+      -1024.72,
+      111.46
+     ]
+    ]
+   },
+   {
+    "name": "Flyover",
+    "w": 9,
+    "pts": [
+     [
+      213.12,
+      324.56
+     ],
+     [
+      216.4,
+      321.95
+     ],
+     [
+      217.16,
+      317.47
+     ]
+    ]
+   },
+   {
+    "name": "Banaswadi Road",
+    "w": 14,
+    "pts": [
+     [
+      -1348.56,
+      -132.86
+     ],
+     [
+      -1299.39,
+      -86.34
+     ]
+    ]
+   },
+   {
+    "name": "Baiyappanahalli Road",
+    "w": 9,
+    "pts": [
+     [
+      565.51,
+      -283.42
+     ],
+     [
+      553.98,
+      -264.97
+     ],
+     [
+      530.86,
+      -231.55
+     ]
+    ]
+   },
+   {
+    "name": "",
+    "w": 7,
+    "pts": [
+     [
+      -156.55,
+      342.85
+     ],
+     [
+      -160.24,
+      347.33
+     ]
+    ]
+   }
+  ],
+  "rail": [
+   [
+    [
+     -119.23,
+     468.09
+    ],
+    [
+     -80.69,
+     475.09
+    ],
+    [
+     -49.04,
+     481.42
+    ],
+    [
+     64.64,
+     502.63
+    ],
+    [
+     163.91,
+     523.53
+    ]
+   ],
+   [
+    [
+     -44.01,
+     469.69
+    ],
+    [
+     16.9,
+     477.49
+    ],
+    [
+     39.28,
+     478.37
+    ],
+    [
+     54.69,
+     478.55
+    ],
+    [
+     73.48,
+     478.16
+    ],
+    [
+     98.3,
+     476.11
+    ]
+   ],
+   [
+    [
+     98.3,
+     482.41
+    ],
+    [
+     86.33,
+     482.64
+    ],
+    [
+     71.19,
+     482.35
+    ],
+    [
+     55.56,
+     481.42
+    ],
+    [
+     38.58,
+     479.75
+    ],
+    [
+     16.9,
+     477.49
+    ]
+   ],
+   [
+    [
+     71.19,
+     482.35
+    ],
+    [
+     111.66,
+     485.45
+    ]
+   ],
+   [
+    [
+     33.92,
+     467.94
+    ],
+    [
+     50.6,
+     464.83
+    ],
+    [
+     61.23,
+     462.49
+    ],
+    [
+     73.18,
+     459.5
+    ],
+    [
+     85.35,
+     455.46
+    ],
+    [
+     100.18,
+     449.42
+    ],
+    [
+     117.83,
+     441.22
+    ],
+    [
+     184.22,
+     409.41
+    ]
+   ],
+   [
+    [
+     192.84,
+     405.25
+    ],
+    [
+     208.15,
+     396.82
+    ],
+    [
+     219.7,
+     389.62
+    ],
+    [
+     229.36,
+     382.98
+    ],
+    [
+     239.4,
+     375.21
+    ],
+    [
+     248.42,
+     367.29
+    ],
+    [
+     298.6,
+     321.81
+    ],
+    [
+     308.58,
+     311.87
+    ]
+   ],
+   [
+    [
+     33.92,
+     467.94
+    ],
+    [
+     21.76,
+     468.58
+    ],
+    [
+     12.09,
+     469.51
+    ],
+    [
+     -13.45,
+     470.13
+    ],
+    [
+     -28.57,
+     470.31
+    ],
+    [
+     -44.01,
+     469.69
+    ],
+    [
+     -47.56,
+     469.26
+    ],
+    [
+     -61.39,
+     467.43
+    ],
+    [
+     -102.78,
+     460.08
+    ],
+    [
+     -125.97,
+     456.02
+    ],
+    [
+     -152.13,
+     453.32
+    ]
+   ],
+   [
+    [
+     83.01,
+     462.17
+    ],
+    [
+     33.92,
+     467.94
+    ]
+   ],
+   [
+    [
+     16.62,
+     454.06
+    ],
+    [
+     22.43,
+     453.31
+    ],
+    [
+     50.56,
+     449.67
+    ],
+    [
+     67.66,
+     446.55
+    ],
+    [
+     79.82,
+     443.94
+    ],
+    [
+     91.43,
+     440.77
+    ],
+    [
+     105.14,
+     436.41
+    ],
+    [
+     158.88,
+     419.36
+    ],
+    [
+     170.11,
+     415.32
+    ],
+    [
+     184.22,
+     409.41
+    ]
+   ]
+  ]
+ }
+}

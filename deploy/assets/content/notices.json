@@ -1,0 +1,77 @@
+{
+  "note": "Correspondence of the project, newest first. Every entry is a letter, notification or minutes held in assets/docfiles; from, to, reference and subject are read from the document itself.",
+  "parties": {
+    "B-SMILE": "Bengaluru Smart Infrastructure Limited",
+    "EPC contractor": "M/s. Dineshchandra R Agrawal Infracon Pvt. Ltd.",
+    "K-RIDE": "Rail Infrastructure Development Company (Karnataka) Limited",
+    "SWR": "South Western Railway",
+    "BBMP": "Bruhat Bengaluru Mahanagara Palike (implementing agency before B-SMILE)",
+    "BCCC": "Bengaluru Central City Corporation, Greater Bengaluru Authority",
+    "BNCC": "Bengaluru North City Corporation, Greater Bengaluru Authority",
+    "Ministry of Defence": "Ministry of Defence (NOC portal for Defence land)",
+    "Land owners": "Land owners and interested persons (public notice)",
+    "SWR field units": "Construction and divisional units of South Western Railway, and K-RIDE"
+  },
+  "items": [
+    {
+      "date": "2026-11-20", "from": "BNCC", "to": "Land owners",
+      "subject": "Form-I notification under Section 14-B(4)(i) of the KTCP Act, 1961: land required by B-SMILE for the project, Baiyyappanahalli (North City Corporation schedule)",
+      "doc": "assets/docfiles/Baiyyappanahalli Schedule 20-11-2026 (North).pdf"
+    },
+    {
+      "date": "2026-11-20", "from": "BCCC", "to": "Land owners",
+      "subject": "Form-I notification under Section 14-B(4)(i) of the KTCP Act, 1961: land required by B-SMILE for the project, Baiyyappanahalli (Central City Corporation schedule)",
+      "doc": "assets/docfiles/Baiyyappanahalli Schedule 20-11-2026 (Central).pdf"
+    },
+    {
+      "date": "2026-10-16", "from": "K-RIDE", "to": "B-SMILE", "ref": "GM/P&D/K-RIDE/PLANNING/21/2021/599",
+      "subject": "Minutes of the coordination meeting held on 15-10-2026: proposed GAD of the Sevanagar rotary flyover with the IR doubling and BSRP alignment",
+      "doc": "assets/docfiles/K-RIDE Minutes of Meeting 16-10-2026.pdf"
+    },
+    {
+      "date": "2026-09-25", "from": "SWR", "to": "B-SMILE", "ref": "B/W/352/BBMP/Rotary ROB/MS Nagar/SMVB/BYPL/537A/SA-SBC/171",
+      "subject": "GAD scrutiny of the elevated rotary flyover (rebuilding of ROB No. 537-A) at IOC Junction: observations on the GAD checklist and soil investigation report",
+      "doc": "assets/docfiles/SWR Letter GAD Scrutiny 25-09-2026.pdf"
+    },
+    {
+      "date": "2026-09-04", "from": "SWR", "to": "SWR field units", "ref": "SWR/W.70/Miscellaneous/Bridge Section",
+      "subject": "Checklist for preparation of GADs of bridges: GADs to be submitted with the prescribed checklist, duly certified",
+      "doc": "assets/docfiles/SWR Letter Checklist GAD 04-09-2026.pdf"
+    },
+    {
+      "date": "2026-06-03", "from": "B-SMILE", "to": "EPC contractor", "ref": "BSMILE/CE-2/WO/07/2026-27",
+      "subject": "Notice to proceed with the work: completion period of 24 months from the date of this letter",
+      "doc": "assets/docfiles/Work order 03-06-2026.pdf"
+    },
+    {
+      "date": "2026-04-30", "from": "B-SMILE", "to": "EPC contractor", "ref": "BSMILE/CE-02/LOA/15/2026-27",
+      "subject": "Letter of acceptance of the tender, with the request to furnish the 5% security deposit and sign the contract",
+      "doc": "assets/docfiles/Letter of Acceptannce LOA 03-04-2026.pdf"
+    },
+    {
+      "date": "2024-03-08", "from": "BBMP", "to": "Ministry of Defence", "ref": "Application ID 3720240890",
+      "subject": "Working permission clearance for Defence land, Part 2: 0.445 ha, Sy. Nos. 103, 104, 112, 116, 128, 130 and 131",
+      "doc": "assets/docfiles/Defence Working Permission Clearance Part 2.pdf"
+    },
+    {
+      "date": "2024-03-08", "from": "BBMP", "to": "Ministry of Defence", "ref": "Application ID 3720240889",
+      "subject": "Working permission clearance for Defence land, Part 1: 0.034 ha, Sy. Nos. 189 and 190",
+      "doc": "assets/docfiles/Defence Working Permission Clearance Part 1.pdf"
+    },
+    {
+      "date": "2023-08-28", "from": "K-RIDE", "to": "BBMP",
+      "subject": "NOC drawing of the Baiyyappanahalli rotary, showing the proposed suburban railway (BSRP) infrastructure",
+      "doc": "assets/docfiles/K-RIDE NOC Letter with Rotary Drawing 28-08-2023.pdf"
+    },
+    {
+      "date": "2022-09-14", "from": "SWR", "to": "BBMP",
+      "subject": "In-principle approval for the rotary ROB in lieu of the existing ROB No. 537-A at Maruthi Sevanagar, as per the conceptual plan of 15-06-2021",
+      "doc": "assets/docfiles/SWR NOC Letter 14-09-2022.pdf"
+    },
+    {
+      "date": "2021-11-18", "from": "K-RIDE", "to": "BBMP", "ref": "K-RIDE/Projects/BSRP/2021/BBMP/002",
+      "subject": "Acceptance of the Baiyyappanahalli rotary near Sevanagar BSRP station, with the changed pier locations and the BSRP C-2 alignment",
+      "doc": "assets/docfiles/K-RIDE NOC Letter 18-11-2021.pdf"
+    }
+  ]
+}

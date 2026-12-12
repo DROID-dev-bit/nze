@@ -1,0 +1,79 @@
+<!-- Shell copied from the live site (top bar, sidebar, footer and shared pop-ups). -->
+<a class="skip" href="#main" (click)="skip($event)">Skip to main content</a>
+<nav class="navbar navbar-expand-lg navbar-dark topbar"><div class="container-fluid">
+  <a class="navbar-brand" routerLink="/">SSP Project Monitoring System</a>
+  @if (shell()) {
+    <button class="btn btn-sm btn-outline-light d-lg-none ms-auto me-2" data-bs-toggle="collapse" data-bs-target="#sidebar"><i class="bi bi-list-ul"></i> Activities</button>
+  }
+  <button class="navbar-toggler" [class.ms-auto]="!shell()" data-bs-toggle="collapse" data-bs-target="#topnav" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="topnav">
+    <ul class="navbar-nav me-auto align-items-lg-center gap-lg-1">
+      <li class="nav-item"><a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Progress</a></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Phases</a><ul class="dropdown-menu">
+        @for (p of phases; track p.code) {
+          <li><a class="dropdown-item" routerLink="/group" [queryParams]="{ g: p.code }"><i class="bi me-2" [class]="p.icon"></i>{{ p.code }}. {{ p.name }}</a></li>
+        }</ul></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Project</a><ul class="dropdown-menu">
+        <li><a class="dropdown-item" routerLink="/documents">Documents</a></li><li><a class="dropdown-item" routerLink="/gallery">Photos</a></li><li><a class="dropdown-item" routerLink="/comments">Comments</a></li></ul></li>
+    </ul>
+    <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+      <span class="clock" id="clock" style="color: #fff;">{{ clock() }}</span>
+      @if (auth.user(); as u) {
+        <a class="btn btn-sm btn-light" routerLink="/manage" title="{{ u.role }} · {{ u.organisation }}"><i class="bi bi-person-workspace"></i> {{ u.displayName }}</a>
+        <button class="btn btn-sm btn-outline-light" type="button" (click)="auth.logout()" title="Sign out" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i></button>
+      } @else {
+        <a class="btn btn-sm btn-outline-light" routerLink="/login">Login</a>
+      }
+    </div>
+  </div>
+</div></nav>
+
+@if (shell()) {
+  <div class="page">
+    <aside id="sidebar" class="panel sidebar collapse d-lg-block">
+      <a class="side" routerLink="/about" routerLinkActive="on"><i class="bi bi-info-circle-fill ic-blue"></i><span>About the project</span></a>
+      <a class="side" routerLink="/organisation" routerLinkActive="on"><i class="bi bi-diagram-3-fill ic-blue"></i><span>Organisation chart</span></a>
+      <a class="side" routerLink="/contacts" routerLinkActive="on"><i class="bi bi-person-lines-fill ic-blue"></i><span>Contact information</span></a>
+      <a class="side" routerLink="/authority" routerLinkActive="on"><i class="bi bi-shield-fill ic-blue"></i><span>Authority</span></a>
+      <a class="side" routerLink="/pmc" routerLinkActive="on"><i class="bi bi-briefcase-fill ic-blue"></i><span>Project management consultant</span></a>
+      <a class="side" routerLink="/epc" routerLinkActive="on"><i class="bi bi-buildings-fill ic-blue"></i><span>EPC contractor</span></a>
+      <a class="side" routerLink="/documents" routerLinkActive="on"><i class="bi bi-file-earmark-text-fill ic-blue"></i><span>Contract documents</span></a>
+      <a class="side" routerLink="/milestones" routerLinkActive="on"><i class="bi bi-flag-fill ic-blue"></i><span>Milestones as per contract</span></a>
+      <a class="side" routerLink="/payment-schedule" routerLinkActive="on"><i class="bi bi-calendar-check-fill ic-blue"></i><span>Payment schedule</span></a>
+      <a class="side" routerLink="/drawings" routerLinkActive="on"><i class="bi bi-vector-pen ic-blue"></i><span>Construction drawings</span></a>
+      <a class="side" routerLink="/reports" [queryParams]="{ type: 'milestones' }" routerLinkActive="on"><i class="bi bi-graph-up ic-blue"></i><span>Progress as per milestones</span></a>
+      <a class="side" routerLink="/physical" routerLinkActive="on"><i class="bi bi-hammer ic-blue"></i><span>Physical progress</span></a>
+      <a class="side" routerLink="/financial" routerLinkActive="on"><i class="bi bi-currency-rupee ic-blue"></i><span>Financial progress</span></a>
+      <a class="side" routerLink="/bill_status" routerLinkActive="on"><i class="bi bi-card-list ic-blue"></i><span>Bill status</span></a>
+      <a class="side" routerLink="/as_built" routerLinkActive="on"><i class="bi bi-rulers ic-blue"></i><span>As-built drawings</span></a>
+      <a class="side" routerLink="/day" routerLinkActive="on"><i class="bi bi-clipboard-check ic-blue"></i><span>Daily progress</span></a>
+      <a class="side" routerLink="/group" [queryParams]="{ g: '11' }" routerLinkActive="on"><i class="bi bi-tools ic-blue"></i><span>Maintenance works</span></a>
+    </aside>
+    <main class="content" id="main" tabindex="-1"><router-outlet /></main>
+  </div>
+} @else {
+  <main id="main" tabindex="-1"><router-outlet /></main>
+}
+
+<div class="foot"><span>© 2026 Siddi Shakthi Projects, All Rights Reserved</span>@if (updated()) { <span>Last updated: {{ updated() }}</span> }<span>Siddi Shakthi Projects | Email: ssprj2001&#64;gmail.com</span></div>
+
+<div class="modal fade" id="orgModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Organisation Chart</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body text-center">
+    <div class="org-box d-inline-block">Employer<br>Bengaluru Smart Infrastructure Limited (B-SMILE)</div><div class="org-line"></div>
+    <div class="row g-2 justify-content-center"><div class="col-md-5"><div class="org-box">Project Management Consultant<br>M/s. Siddi Shakthi Projects</div></div><div class="col-md-5"><div class="org-box">EPC Contractor<br>M/s. Dineshchandra R Agrawal Infracon Pvt. Ltd.</div></div></div>
+    <div class="org-line"></div>
+    <div class="d-flex flex-wrap justify-content-center gap-2"><div class="org-box">BWSSB<br><small class="fw-normal">Utility Shifting</small></div><div class="org-box">BESCOM<br><small class="fw-normal">Utility Shifting</small></div><div class="org-box">K-RIDE<br><small class="fw-normal">NOC</small></div><div class="org-box">SWR<br><small class="fw-normal">GAD Approvals/Permissions</small></div><div class="org-box">DEFENCE<br><small class="fw-normal">Land/Permissions</small></div></div>
+  </div></div></div></div>
+<div class="modal fade" id="aboutModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">About Us</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body"><p>The SSP Project Monitoring System gives officials and stakeholders a live view of the progress of the Elevated Rotary Flyover at IOC Junction and the additional 2-lane ROB at Baiyyappanahalli Railway Level Crossing, executed on EPC mode for Bengaluru Smart Infrastructure Limited (B-SMILE).</p><p class="mb-0">Progress is entered daily by the project team and is visible here without login.</p></div></div></div></div>
+<div class="modal fade" id="pdfModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header py-2"><h5 class="modal-title" id="pdfTitle">Document</h5>
+    <span class="badge text-bg-light border ms-auto me-2"><i class="bi bi-shield-lock"></i> View only</span>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body p-0"><iframe id="pdfFrame" title="PDF document" style="width:100%;height:78vh;border:0"></iframe></div>
+</div></div></div>
+<div class="modal fade" id="histModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Entry history</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="histBody"></div></div></div></div>
+<div class="modal fade" id="lbModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content bg-dark text-white">
+  <button class="btn-close btn-close-white position-absolute end-0 m-3" style="z-index:2" data-bs-dismiss="modal"></button>
+  <img id="lbImg" class="img-fluid" alt=""><div class="p-2 small" id="lbCap"></div></div></div></div>
+<div id="toast" class="toast-lite"></div>

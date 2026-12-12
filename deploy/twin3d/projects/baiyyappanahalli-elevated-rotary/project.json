@@ -1,0 +1,164 @@
+{
+ "name": "Baiyyappanahalli Elevated Rotary (concept + at-grade)",
+ "status": "ready",
+ "progress": 100,
+ "stage": "Done",
+ "created": "2026-11-30 18:20",
+ "source": "Plan atgrade.dxf + Concept & Alignment Plan.dxf",
+ "sourceFile": "source.dxf",
+ "sourceFiles": [
+  "source.dxf",
+  "source2.dxf"
+ ],
+ "sourceNames": [
+  "Plan atgrade.dxf (ground)",
+  "Concept & Alignment Plan.dxf (flyovers)"
+ ],
+ "options": {
+  "context": false,
+  "deckHeight": 8.5,
+  "view": {
+   "statusColours": false
+  },
+  "flatGround": true,
+  "liveUrl": "/salem-progress/",
+  "progressUrl": "https://rotary-live-progress-monitoring.vercel.app/"
+ },
+ "error": null,
+ "started": "2026-12-05 12:12",
+ "built": "2026-12-05 12:24",
+ "roles": {
+  "road_edge": [
+   "Asphalt Road",
+   "Cement Road",
+   "Mud Road",
+   "Road"
+  ],
+  "bridge": [
+   "Bridge"
+  ],
+  "building": [
+   "Building",
+   "Church",
+   "Petrol Pump",
+   "Petrole Bunk",
+   "Poilce Chowki",
+   "Temple",
+   "Toilet",
+   "Water tank"
+  ],
+  "bus_shelter": [
+   "Bus Shelter"
+  ],
+  "chain_text": [
+   "Chainage",
+   "Chainage CL",
+   "Chainage-Text"
+  ],
+  "chain_line": [
+   "Chainage-Line"
+  ],
+  "drain": [
+   "Chamber",
+   "Culvert",
+   "Drain"
+  ],
+  "barrier": [
+   "Compound wall",
+   "Fence",
+   "Gate",
+   "Grill Fence",
+   "Railway Boundary",
+   "Retaining Wall"
+  ],
+  "road_fill": [
+   "Designs",
+   "Hatch_Road"
+  ],
+  "dest": [
+   "Destination"
+  ],
+  "row": [
+   "EROW"
+  ],
+  "trafo": [
+   "Electric Box",
+   "Transformer"
+  ],
+  "pole": [
+   "Electric Poles"
+  ],
+  "flyover": [
+   "Fly Over",
+   "Fly Over::fly_ramp",
+   "Designs::flyover",
+   "Designs::fly_ramp"
+  ],
+  "footpath": [
+   "Footpath",
+   "Hatch-Footpath"
+  ],
+  "median": [
+   "Hatch-Island",
+   "Hatch-Median",
+   "Median",
+   "Designs::median",
+   "Hatch_Road::median"
+  ],
+  "rotary": [
+   "Hatch_Rotary",
+   "Rotary"
+  ],
+  "tree": [
+   "Jungle Tree"
+  ],
+  "lamp": [
+   "Lamp Post"
+  ],
+  "lane_lines": [],
+  "park": [
+   "Park"
+  ],
+  "pier_only": [
+   "Pillar"
+  ],
+  "pillar_no": [
+   "Pillar Name"
+  ],
+  "platform": [
+   "Platform"
+  ],
+  "railway": [
+   "Railway Track"
+  ],
+  "skywalk": [
+   "Sky Walker"
+  ],
+  "text_label": [
+   "Text"
+  ],
+  "board": [
+   "Traffic Signal Board"
+  ],
+  "arrows": [
+   "Turn Blocks"
+  ],
+  "annotation": [
+   "Markings"
+  ],
+  "removed": [
+   "Fly Over::removed",
+   "Designs::removed",
+   "Hatch_Road::removed"
+  ],
+  "proposed": [
+   "Designs::prop_ramp",
+   "Designs::proposed"
+  ],
+  "reserved": [
+   "Designs::reserved"
+  ]
+ },
+ "crs": "EPSG:32643",
+ "hasProposed": true
+}

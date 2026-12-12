@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soil profile (bore logs) · 3D · IOC Rotary Flyover</title>
+<link rel="icon" type="image/png" href="/twin3d/web/siddi-mark-64.png">
+<style>
+/* the colour template of the site's 3D pages (/twin3d/web/existing-road-utility.html): dark glass panels, yellow accent */
+:root{--panel:rgba(14,18,24,.8);--line:rgba(255,255,255,.14);--txt:#eef2f6;--mut:#9aa6b2;--acc:#ffd400;--warn:#f59e0b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--txt);
+  background:linear-gradient(#c3d2df 0%,#dde5ec 55%,#e9edf0 100%)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.panel{background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px}
+#title{position:fixed;left:16px;top:14px;pointer-events:none;max-width:calc(100vw - 320px);z-index:3}
+#title h1{margin:0;font-size:15px;letter-spacing:.08em;font-weight:800;color:#0f1a24;text-transform:uppercase}
+#title p{margin:3px 0 0;font-size:12px;color:#33414f}
+#side{position:fixed;right:16px;top:14px;width:258px;padding:12px 12px 10px;font-size:12.5px;max-height:calc(100vh - 28px);overflow:auto;z-index:3}
+#side h3{margin:0 0 6px;font-size:10.5px;letter-spacing:.12em;color:var(--mut);font-weight:700;text-transform:uppercase}
+#side .gap{height:10px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:3px 0;gap:8px}
+.row label{cursor:pointer;display:flex;align-items:center;gap:7px}
+.row label i{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.row.off{opacity:.45}
+.sw{position:relative;width:32px;height:18px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#3a434d;border-radius:20px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--acc)}
+.sw input:checked+span:before{transform:translateX(14px);background:#111}
+.sw input:disabled+span{cursor:not-allowed}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.seg button,.views button{appearance:none;border:0;background:rgba(255,255,255,.08);color:var(--txt);font:600 12px/1.2 inherit;font-family:inherit;padding:7px 4px;border-radius:7px;cursor:pointer}
+.seg button:hover,.views button:hover{background:rgba(255,255,255,.15)}
+.seg button.on,.views button.on{background:var(--acc);color:#111}
+#find{width:100%;background:#1d252e;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 7px;font:inherit;font-size:12px}
+.note{color:var(--mut);font-size:11px;line-height:1.45;margin:6px 0 0}
+details{margin-top:4px}
+details summary{cursor:pointer;color:var(--acc);font-size:11.5px;font-weight:600}
+details ul{margin:6px 0 0;padding-left:16px;color:#d6dde4;font-size:11px;line-height:1.45}
+details li{margin-bottom:3px}
+#legend{position:fixed;left:16px;bottom:14px;padding:10px 12px;font-size:11.5px;z-index:3;min-width:214px}
+#legend h3{margin:0 0 6px;font-size:10.5px;letter-spacing:.12em;color:var(--mut);font-weight:700;text-transform:uppercase}
+#legend .it{display:flex;align-items:center;gap:8px;padding:2px 0}
+#legend .it i{width:14px;height:14px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+#legend .it i.ln{height:4px;border-radius:2px}
+#legend .it i.sf{opacity:.7;border:1px dashed rgba(255,255,255,.6)}
+#legend .u{display:none}#legend.util .u{display:flex}
+#legend .sc{margin-top:6px;color:var(--mut);font-size:11px}
+#card{position:fixed;left:16px;top:66px;width:318px;padding:12px 13px;font-size:12px;z-index:3;display:none;max-height:calc(100vh - 290px);overflow:auto}
+#card.show{display:block}
+#card h4{margin:0;font-size:15px;display:flex;align-items:baseline;gap:8px}
+#card h4 small{color:var(--mut);font-weight:500;font-size:11px}
+#card .x{position:absolute;right:8px;top:6px;background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer;line-height:1}
+#card p{margin:3px 0;color:#cfd7df}
+#card table{width:100%;border-collapse:collapse;margin:7px 0 4px;font-size:11.5px}
+#card th{text-align:left;color:var(--mut);font-weight:600;font-size:10.5px;padding:3px 4px;border-bottom:1px solid var(--line)}
+#card td{padding:4px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+#card td i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#card td.n{text-align:right;font-variant-numeric:tabular-nums}
+#card .ut{margin-top:7px;padding:7px 8px;border-radius:8px;background:rgba(56,120,220,.16);border:1px solid rgba(96,165,250,.3);color:#dbe8ff;line-height:1.45}
+#card .an{margin-top:7px;padding:7px 8px;border-radius:8px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.35);color:#fde7b0;line-height:1.45}
+#tip{position:fixed;pointer-events:none;z-index:5;padding:7px 9px;font-size:11.5px;line-height:1.45;display:none;max-width:280px}
+#tip b{font-size:12.5px}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.lb{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font-size:11px;line-height:1.2;color:#0f1a24;
+  background:rgba(255,255,255,.88);border:1px solid rgba(15,26,36,.18);border-radius:5px;padding:2px 5px;box-shadow:0 1px 3px rgba(0,0,0,.15);display:none}
+.lb b{font-weight:700}.lb i{font-style:normal;color:#475569;margin-left:4px;display:none}.lb.near i{display:inline}
+.lb.est b:after,.lb.bad b:after{content:" !";color:#b45309}
+.lb.sel{background:var(--acc);border-color:#a88a00}
+.lb.tk{background:none;border:0;box-shadow:none;padding:0 3px;font-size:10.5px;color:#0f1a24;font-weight:600;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.lb.sn{font-size:11.5px;font-weight:700}.lb .sw2{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.lb.pn{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+#compass{position:fixed;right:290px;bottom:16px;width:58px;height:58px;z-index:3;padding:0;border-radius:50%}
+#compass svg{width:100%;height:100%;display:block}
+#msg{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:linear-gradient(#c3d2df,#e9edf0);color:#0f1a24;font-size:14px;font-weight:600}
+@media (max-width:760px){#legend,#compass{display:none}#side{width:210px}#card{width:250px}}
+</style>
+<script src="/assets/protect.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0"></canvas>
+<div id="labels"></div>
+<div id="title"><h1>Soil profile · bore logs</h1><p id="sub">Loading the bore logs…</p></div>
+
+<div id="side" class="panel">
+  <h3>Show</h3>
+  <div class="row"><label for="tCol"><i style="background:linear-gradient(#8b7d6b 0 20%,#d59a52 20% 45%,#7c8b3a 45% 75%,#3b4552 75%)"></i>Borehole columns</label><span class="sw"><input type="checkbox" id="tCol" checked><span></span></span></div>
+  <div class="row"><label for="tLab"><i style="background:#fff"></i>Borehole names</label><span class="sw"><input type="checkbox" id="tLab" checked><span></span></span></div>
+  <div class="row"><label for="tGnd"><i style="background:#c9b896"></i>Ground surface</label><span class="sw"><input type="checkbox" id="tGnd" checked><span></span></span></div>
+  <div class="row"><label for="tWr"><i style="background:#7c8b3a"></i>Top of weathered rock</label><span class="sw"><input type="checkbox" id="tWr" checked><span></span></span></div>
+  <div class="row"><label for="tHr"><i style="background:#3b4552"></i>Top of hard rock</label><span class="sw"><input type="checkbox" id="tHr" checked><span></span></span></div>
+  <div class="row"><label for="tFen"><i style="background:linear-gradient(90deg,#4a3626,#9a5530,#c79a3e,#46484d)"></i>Section between boreholes</label><span class="sw"><input type="checkbox" id="tFen" checked><span></span></span></div>
+  <div class="row"><label for="tRd"><i style="background:#9aa3ad"></i>Roads and railway</label><span class="sw"><input type="checkbox" id="tRd" checked><span></span></span></div>
+  <div class="row" id="rUt"><label for="tUt"><i style="background:#1e3a8a"></i>Show utilities</label><span class="sw"><input type="checkbox" id="tUt"><span></span></span></div>
+  <div class="gap"></div>
+  <h3>Vertical scale</h3>
+  <div class="seg" id="vex"><button data-v="1">1×</button><button data-v="2">2×</button><button data-v="3">3×</button><button data-v="5">5×</button></div>
+  <div class="gap"></div>
+  <h3>Views</h3>
+  <div class="views" id="views">
+    <button data-v="Junction">Rotary junction</button><button data-v="East">East arm (PDM)</button>
+    <button data-v="West">West arm (PM)</button><button data-v="Whole">Whole length</button>
+    <button data-v="Section">East arm section</button><button data-v="Top">From above</button>
+  </div>
+  <div class="gap"></div>
+  <h3>Find a borehole</h3>
+  <select id="find"><option value="">Choose…</option></select>
+  <p class="note" id="src"></p>
+  <details id="anom"><summary>Notes on the bore log sheet</summary><ul></ul></details>
+</div>
+
+<div id="card" class="panel" role="dialog" aria-label="Borehole log"><button class="x" id="cardX" aria-label="Close">×</button><div id="cardB"></div></div>
+<div id="tip" class="panel"></div>
+
+<div id="legend" class="panel">
+  <h3>Strata (bore logs)</h3>
+  <div id="legS"></div>
+  <div class="it"><i class="sf" style="background:#c9b896"></i>Ground surface (top RL of the boreholes)</div>
+  <div class="it"><i class="sf" style="background:#7c8b3a"></i>Top of weathered rock, between boreholes</div>
+  <div class="it"><i class="sf" style="background:#3b4552"></i>Top of hard rock, where reached</div>
+  <div class="it u"><i class="ln" style="background:#1e3a8a"></i>BWSSB 300 mm water line (buried)</div>
+  <div class="it u"><i style="background:#55524b"></i>Culvert</div>
+  <div class="it u"><i style="background:#d4a017"></i>Pole (above ground, true height)</div>
+  <div class="it u"><i style="background:#9c3d3d"></i>Transformer</div>
+  <div class="sc" id="legSc"></div>
+</div>
+
+<div id="compass" class="panel" title="North"><svg viewBox="-30 -30 60 60"><g id="nArrow"><polygon points="0,-21 7,4 0,-1 -7,4" fill="#ffd400"/><polygon points="0,21 7,4 0,-1 -7,4" fill="#64748b"/><text x="0" y="-22" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" dy="-1">N</text></g></svg></div>
+<div id="msg">Loading the bore logs…</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = id => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const f2 = v => (+v).toFixed(2);
+const fmtD = d => d ? d.split('-').reverse().join('-') : 'not given';
+
+// ------------------------------------------------------------------ data: the bore logs (tools/soil/borelog_to_json.py) and the utility drawing
+const B = await fetch('/assets/data/soil/borelogs.json', { cache: 'no-cache' }).then(r => r.json());
+const UTIL_STATIC = '/twin3d/projects/utility-shifting-omr/utility.json';
+const getJ = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+let U = Q.get('data') ? await getJ(Q.get('data')) : null;
+if (!U?.meta?.origin) U = await getJ(UTIL_STATIC);
+if (!U?.meta?.origin) U = null;
+
+const ST = Object.fromEntries(B.strata.map(s => [s.k, s]));
+const H = B.boreholes.map(h => {
+  const L = Object.fromEntries(h.layers.map(l => [l.k, l]));
+  return { ...h, L, wrTop: L.wr ? h.rl - L.wr.top : null, hrTop: L.hr ? h.rl - L.hr.top : null, soilTop: L.soil ? h.rl - L.soil.top : null, endRl: h.rl - h.end };
+});
+const GOOD = H.filter(h => !h.doubtful);                    // a doubtful position is drawn but not used between boreholes
+
+// one frame: the utility drawing's local metres (x east, y north, from its UTM origin); RL is height. Scene: X = x, Y = (RL - RL0) * vertical scale, Z = -y
+const RL0 = 905;
+let VEX = [1, 2, 3, 5].includes(+Q.get('vex')) ? +Q.get('vex') : 2;
+const Yv = rl => (rl - RL0) * VEX;
+const V = (x, y, rl) => new THREE.Vector3(x, Yv(rl), -y);
+const US = U ? [U.meta.origin[0] - B.meta.origin[0], U.meta.origin[1] - B.meta.origin[1]] : [0, 0];   // utility drawing -> bore log frame
+const uP = p => [p[0] + US[0], p[1] + US[1]];
+
+// ------------------------------------------------------------------ interpolation between boreholes (inverse distance, nearest 5)
+function idw(x, y, items, k = 5) {
+  const nb = [];
+  for (const it of items) {
+    const d2 = (it.x - x) ** 2 + (it.y - y) ** 2; if (d2 < 0.01) return it.v;
+    if (nb.length < k) { nb.push([d2, it.v]); nb.sort((a, b) => a[0] - b[0]); }
+    else if (d2 < nb[k - 1][0]) { nb[k - 1] = [d2, it.v]; nb.sort((a, b) => a[0] - b[0]); }
+  }
+  let sw = 0, sv = 0; for (const [d2, v] of nb) { const w = 1 / d2; sw += w; sv += w * v; } return sv / sw;
+}
+const gItems = GOOD.map(h => ({ x: h.x, y: h.y, v: h.rl }));
+const wItems = GOOD.filter(h => h.wrTop != null).map(h => ({ x: h.x, y: h.y, v: h.wrTop }));
+const hItems = GOOD.filter(h => h.hrTop != null).map(h => ({ x: h.x, y: h.y, v: h.hrTop }));
+const groundAt = (x, y) => idw(x, y, gItems);
+const nearestHole = (x, y, list = GOOD) => { let b = null, d = 1e18; for (const h of list) { const q = (h.x - x) ** 2 + (h.y - y) ** 2; if (q < d) { d = q; b = h; } } return [b, Math.sqrt(d)]; };
+
+// the corridor the boreholes cover: a minimum spanning tree of the boreholes (links up to 150 m), surfaces drawn 18 m either side of it
+const MST = [];
+{ const n = GOOD.length, inT = new Array(n).fill(false), best = new Array(n).fill(1e18), par = new Array(n).fill(-1); best[0] = 0;
+  for (let it = 0; it < n; it++) { let u = -1; for (let i = 0; i < n; i++) if (!inT[i] && (u < 0 || best[i] < best[u])) u = i; inT[u] = true;
+    if (par[u] >= 0 && best[u] <= 150) MST.push([GOOD[par[u]], GOOD[u]]);
+    for (let i = 0; i < n; i++) if (!inT[i]) { const d = Math.hypot(GOOD[i].x - GOOD[u].x, GOOD[i].y - GOOD[u].y); if (d < best[i]) { best[i] = d; par[i] = u; } } } }
+function segDist(x, y, a, b) { const dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy || 1e-9, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / L)); return Math.hypot(a.x + t * dx - x, a.y + t * dy - y); }
+const HALF = 18, S = 4;
+const xs = H.map(h => h.x), ys = H.map(h => h.y);
+const X0 = Math.floor(Math.min(...xs) - HALF - S), Y0 = Math.floor(Math.min(...ys) - HALF - S);
+const NX = Math.ceil((Math.max(...xs) + HALF + S - X0) / S) + 1, NY = Math.ceil((Math.max(...ys) + HALF + S - Y0) / S) + 1;
+const gA = new Float32Array(NX * NY).fill(NaN), wA = new Float32Array(NX * NY).fill(NaN), hA = new Float32Array(NX * NY).fill(NaN);
+for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+  const x = X0 + i * S, y = Y0 + j * S; let inC = false;
+  for (const [a, b] of MST) if (segDist(x, y, a, b) <= HALF) { inC = true; break; }
+  if (!inC) continue;
+  const k = j * NX + i, g = idw(x, y, gItems); gA[k] = g;
+  const w = Math.min(idw(x, y, wItems), g - 0.3); wA[k] = w;
+  const [nh] = nearestHole(x, y); if (nh.hrTop != null) hA[k] = Math.min(idw(x, y, hItems), w - 0.3);   // hard rock only where the nearest borehole reached it
+}
+
+// ------------------------------------------------------------------ three.js scene
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, alpha: true, logarithmicDepthBuffer: true }); }
+catch (e) { $('msg').textContent = 'This browser cannot show 3D (WebGL is off).'; throw e; }
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 30000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.09; controls.screenSpacePanning = true; controls.maxPolarAngle = Math.PI * 0.62;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a66, 1.25));
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(400, 900, 300); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.5); fill.position.set(-500, 200, -400); scene.add(fill);
+
+const groups = {}; const G = k => groups[k] || (groups[k] = scene.add(new THREE.Group()) && scene.children.at(-1));
+function clearG(k) { const g = G(k); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); g.clear(); return g; }
+const surf = (color, opacity, ro) => new THREE.MeshStandardMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false, roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: ro, polygonOffsetUnits: ro });
+// soil cross-section textures, drawn once: dark fill with gravel, reddish-brown soil, ochre weathered rock with fragments, dark bedrock with cracks
+const LOOK = { fill: '#4a3626', soil: '#9a5530', wr: '#c79a3e', hr: '#46484d' };
+B.strata.forEach(s => { if (LOOK[s.k]) s.color = LOOK[s.k]; });
+function rnd(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ t >>> 15, 1 | t); r ^= r + Math.imul(r ^ r >>> 7, 61 | r); return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
+function soilCanvas(k) {
+  const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), r = rnd(k.length * 977 + k.charCodeAt(0));
+  const base = LOOK[k] || '#888'; x.fillStyle = base; x.fillRect(0, 0, N, N);
+  const blob = (cx, cy, rx, ry, col) => { x.fillStyle = col; x.beginPath(); x.ellipse(cx, cy, rx, ry, r() * Math.PI, 0, 2 * Math.PI); x.fill(); };
+  const wrap = (f) => { for (const dx of [-N, 0, N]) for (const dy of [-N, 0, N]) { x.save(); x.translate(dx, dy); f(); x.restore(); } };
+  const poly = (cx, cy, rad, col, edge) => { const n = 5 + (r() * 3 | 0), pts = []; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI + r() * 0.5, d = rad * (0.6 + r() * 0.5); pts.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.75]); }
+    wrap(() => { x.fillStyle = col; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fill(); if (edge) { x.strokeStyle = edge; x.lineWidth = 1; x.stroke(); } }); };
+  // fine grain everywhere
+  for (let i = 0; i < 2600; i++) { const l = r() < 0.5 ? 'rgba(255,255,255,' : 'rgba(0,0,0,'; x.fillStyle = l + (0.05 + r() * 0.1) + ')'; x.fillRect(r() * N, r() * N, 1 + r() * 2, 1 + r() * 2); }
+  if (k === 'fill') {            // dark made ground: soft clods and road gravel
+    for (let i = 0; i < 70; i++) blob(r() * N, r() * N, 4 + r() * 10, 2 + r() * 5, `rgba(${20 + r() * 30},${14 + r() * 20},${8 + r() * 12},.35)`);
+    for (let i = 0; i < 55; i++) poly(r() * N, r() * N, 2 + r() * 5, ['#8d8a84', '#a39e95', '#6f6a63', '#b8ab92'][r() * 4 | 0], 'rgba(0,0,0,.35)');
+    x.strokeStyle = 'rgba(30,20,12,.5)'; x.lineWidth = 1; for (let i = 0; i < 16; i++) { let a = r() * N, b = r() * N; x.beginPath(); x.moveTo(a, b); for (let j = 0; j < 5; j++) { a += (r() - 0.5) * 22; b += 4 + r() * 10; x.lineTo(a, b); } x.stroke(); }
+  } else if (k === 'soil') {     // reddish-brown soil / clay: mottles and faint layering
+    for (let i = 0; i < 90; i++) blob(r() * N, r() * N, 3 + r() * 12, 2 + r() * 6, r() < 0.5 ? `rgba(120,55,25,.32)` : `rgba(196,128,72,.28)`);
+    for (let y = 0; y < N; y += 18 + r() * 16) { x.strokeStyle = 'rgba(70,32,14,.22)'; x.lineWidth = 1 + r() * 1.5; x.beginPath(); x.moveTo(0, y); for (let a = 0; a <= N; a += 16) x.lineTo(a, y + Math.sin(a / 30 + y) * 2.5); x.stroke(); }
+    for (let i = 0; i < 26; i++) poly(r() * N, r() * N, 1.5 + r() * 3, ['#d9b48a', '#7b4a2c', '#b98b5d'][r() * 3 | 0]);
+  } else if (k === 'wr') {       // ochre weathered rock: angular fragments in a sandy matrix
+    for (let i = 0; i < 60; i++) blob(r() * N, r() * N, 4 + r() * 12, 3 + r() * 6, r() < 0.5 ? 'rgba(170,120,40,.3)' : 'rgba(225,185,95,.3)');
+    for (let i = 0; i < 46; i++) poly(r() * N, r() * N, 5 + r() * 13, ['#8f8a7e', '#a7a091', '#7a6f5d', '#b59a62', '#6d6a63'][r() * 5 | 0], 'rgba(40,30,15,.55)');
+  } else if (k === 'hr') {       // dark bedrock: joints and cracks
+    for (let i = 0; i < 50; i++) blob(r() * N, r() * N, 8 + r() * 20, 4 + r() * 10, r() < 0.5 ? 'rgba(0,0,0,.16)' : 'rgba(255,255,255,.07)');
+    const crack = (a, b, len, w) => { x.strokeStyle = 'rgba(12,12,14,.8)'; x.lineWidth = w; x.beginPath(); x.moveTo(a, b); for (let j = 0; j < len; j++) { a += (r() - 0.5) * 26; b += 6 + r() * 14; x.lineTo(a, b); if (r() < 0.25 && w > 0.8) { x.stroke(); crack(a, b, 3, w * 0.6); x.beginPath(); x.moveTo(a, b); } } x.stroke(); };
+    wrap(() => { for (let i = 0; i < 9; i++) crack(r() * N, r() * N * 0.3, 10, 1.4 + r()); });
+    x.strokeStyle = 'rgba(160,165,172,.25)'; for (let y = 20; y < N; y += 40 + r() * 30) { x.lineWidth = 1; x.beginPath(); x.moveTo(0, y); x.lineTo(N, y + (r() - 0.5) * 10); x.stroke(); }
+  }
+  return c;
+}
+const TEXC = Object.fromEntries(B.strata.map(s => [s.k, soilCanvas(s.k)]));
+const TEX = Object.fromEntries(Object.entries(TEXC).map(([k, c]) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return [k, t]; }));
+const TM = 3;                        // one texture tile = 3 m of real ground
+const MAT = {
+  layer: Object.fromEntries(B.strata.map(s => [s.k, new THREE.MeshStandardMaterial({ map: TEX[s.k], roughness: 0.9, metalness: 0 })])),
+  layerHi: Object.fromEntries(B.strata.map(s => [s.k, new THREE.MeshStandardMaterial({ map: TEX[s.k], roughness: 0.6, metalness: 0, emissive: '#ffd400', emissiveIntensity: 0.1 })])),
+  fence: Object.fromEntries(B.strata.map(s => [s.k, new THREE.MeshStandardMaterial({ map: TEX[s.k], roughness: 0.95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })])),
+  ground: surf('#6b5a44', 0.42, 1), wr: surf(LOOK.wr, 0.5, 2), hr: surf(LOOK.hr, 0.55, 3),
+  collar: new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.5 }), warn: new THREE.MeshBasicMaterial({ color: '#f59e0b' }),
+  road: new THREE.MeshStandardMaterial({ color: '#8e979f', roughness: 1, transparent: true, opacity: 0.6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+  rail: new THREE.MeshStandardMaterial({ color: '#5b4636', roughness: 1, transparent: true, opacity: 0.75, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
+  pipe: new THREE.MeshStandardMaterial({ color: '#1e3a8a', emissive: '#0b1d4a', emissiveIntensity: 0.35, roughness: 0.5, metalness: 0.2 }),
+  tick: new THREE.LineBasicMaterial({ color: '#1e3a8a' }), culvert: new THREE.MeshStandardMaterial({ color: '#55524b', roughness: 0.95 }),
+  pole: new THREE.MeshStandardMaterial({ color: '#d4a017', roughness: 0.7 }), tr: new THREE.MeshStandardMaterial({ color: '#9c3d3d', roughness: 0.7 }),
+  post: new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.7 }), staff: new THREE.MeshBasicMaterial({ color: '#0f1a24' }), staffW: new THREE.MeshBasicMaterial({ color: '#ffffff' }),
+};
+
+function gridMesh(arr, mat, lift = 0) {
+  const pos = new Float32Array(NX * NY * 3), idx = [];
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const k = j * NX + i, v = arr[k]; pos[k * 3] = X0 + i * S; pos[k * 3 + 1] = isNaN(v) ? 0 : Yv(v) + lift; pos[k * 3 + 2] = -(Y0 + j * S); }
+  for (let j = 0; j < NY - 1; j++) for (let i = 0; i < NX - 1; i++) {
+    const a = j * NX + i, b = a + 1, c = a + NX, d = c + 1, ok = k => !isNaN(arr[k]);
+    if (ok(a) && ok(b) && ok(c) && ok(d)) { idx.push(a, c, b, b, c, d); continue; }
+    // three corners in: one triangle, so the edge of the corridor runs diagonally instead of in steps
+    if (ok(a) && ok(b) && ok(c)) idx.push(a, c, b); else if (ok(b) && ok(c) && ok(d)) idx.push(b, c, d);
+    else if (ok(a) && ok(b) && ok(d)) idx.push(a, d, b); else if (ok(a) && ok(c) && ok(d)) idx.push(a, c, d);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return new THREE.Mesh(g, mat);
+}
+function resample(pts, step) { const o = [pts[0]]; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / step)); for (let k = 1; k <= n; k++) o.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } return o; }
+function ribbon(pts, w, lift, mat) {     // a flat strip draped on the interpolated ground
+  const p = resample(pts, 6); if (p.length < 2) return null; const pos = [], idx = [];
+  p.forEach((q, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L * w / 2, ny = dx / L * w / 2, g = groundAt(q[0], q[1]);
+    const l = V(q[0] + nx, q[1] + ny, g), r = V(q[0] - nx, q[1] - ny, g); pos.push(l.x, l.y + lift, l.z, r.x, r.y + lift, r.z);
+    if (i) idx.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return new THREE.Mesh(g, mat);
+}
+
+// ------------------------------------------------------------------ build (again whenever the vertical scale changes)
+const R = 1.7;                       // column radius (drawn 3.4 m wide to be seen; a borehole is ~150 mm)
+const pick = [];                     // column meshes for hover / click
+let PIPE = null;                     // the BWSSB line: cover below ground and its source
+function build() {
+  pick.length = 0;
+  // borehole columns: one cylinder per stratum, top at the borehole RL, white collar, amber ring where the RL or position is doubtful
+  const cg = clearG('cols');
+  for (const h of H) {
+    h.meshes = [];
+    for (const l of h.layers) { const t = l.bot - l.top; if (t <= 0) continue;
+      const cy = new THREE.CylinderGeometry(R, R, t * VEX, 20), uv = cy.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2 * Math.PI * R / TM, (h.rl - l.bot + uv.getY(i) * t) / TM);
+      const m = new THREE.Mesh(cy, MAT.layer[l.k]); m.position.copy(V(h.x, h.y, h.rl - (l.top + l.bot) / 2)); m.userData = { h, k: l.k }; cg.add(m); pick.push(m); h.meshes.push(m); }
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.25, R * 1.25, 0.25, 24), MAT.collar); c.position.copy(V(h.x, h.y, h.rl)); c.position.y += 0.12; c.userData = { h }; cg.add(c); pick.push(c);
+    if (h.rlEstimated || h.doubtful) { const r = new THREE.Mesh(new THREE.TorusGeometry(R * 2.1, 0.32, 8, 32), MAT.warn); r.rotation.x = Math.PI / 2; r.position.copy(V(h.x, h.y, h.rl)); r.position.y += 0.3; cg.add(r); }
+  }
+  // interpolated surfaces
+  clearG('gnd').add(gridMesh(gA, MAT.ground, 0)); clearG('wr').add(gridMesh(wA, MAT.wr)); clearG('hr').add(gridMesh(hA, MAT.hr));
+  G('gnd').renderOrder = 3; G('wr').renderOrder = 2; G('hr').renderOrder = 1; G('rd').renderOrder = 4;
+  // section between neighbouring boreholes: the strata joined in straight lines (a fence diagram)
+  const fg = clearG('fen');
+  { const bands = { fill: [], soil: [], wr: [], hr: [] }, buv = { fill: [], soil: [], wr: [], hr: [] };
+    const bounds = h => { const e = h.endRl, d = (k, nxt) => h.L[k] ? h.rl - h.L[k].top : nxt;
+      const hr = d('hr', e), wr = d('wr', hr), so = d('soil', wr); return [h.rl, so, wr, hr, e]; };
+    for (const [a, b] of MST) { const A = bounds(a), Bn = bounds(b), sl = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(2, Math.ceil(sl / 4));
+      ['fill', 'soil', 'wr', 'hr'].forEach((k, bi) => { const arr = bands[k], uva = buv[k];
+        for (let s = 0; s < n; s++) { const t0 = s / n, t1 = (s + 1) / n, P = t => [a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t], I = (t, q) => A[q] + (Bn[q] - A[q]) * t;
+          const p0 = P(t0), p1 = P(t1), u0 = I(t0, bi), l0 = I(t0, bi + 1), u1 = I(t1, bi), l1 = I(t1, bi + 1); if (u0 - l0 < 0.01 && u1 - l1 < 0.01) continue;
+          const q = [V(p0[0], p0[1], u0), V(p0[0], p0[1], l0), V(p1[0], p1[1], u1), V(p1[0], p1[1], l1)]; arr.push(q[0], q[1], q[2], q[2], q[1], q[3]);
+          const d0 = t0 * sl / TM, d1 = t1 * sl / TM; uva.push(d0, u0 / TM, d0, l0 / TM, d1, u1 / TM, d1, u1 / TM, d0, l0 / TM, d1, l1 / TM); } }); }
+    for (const [k, arr] of Object.entries(bands)) if (arr.length) { const g = new THREE.BufferGeometry().setFromPoints(arr); g.setAttribute('uv', new THREE.Float32BufferAttribute(buv[k], 2)); g.computeVertexNormals(); fg.add(new THREE.Mesh(g, MAT.fence[k])); } }
+  // today's roads and the railway (OpenStreetMap), draped on the ground for orientation
+  const rg = clearG('rd');
+  for (const r of B.context?.roads || []) { const m = ribbon(r.pts, r.w, 0.12, MAT.road); if (m) rg.add(m); }
+  for (const r of B.context?.rail || []) { const m = ribbon(r, 5, 0.16, MAT.rail); if (m) rg.add(m); }
+  buildUtil(); buildStaff();
+}
+
+// utilities of the Utility Details drawing, same frame: the BWSSB line at its depth, culverts, poles and transformers at the ground
+function buildUtil() {
+  const ug = clearG('ut'); if (!U) return;
+  const topRl = +(/RL\s*([\d.]+)/.exec(U.pipeNote?.text || '')?.[1]) || null, at = U.pipeNote?.at ? uP(U.pipeNote.at) : null;
+  const gAt = at ? groundAt(at[0], at[1]) : null;
+  PIPE = topRl && at ? { cover: Math.max(0.3, gAt - topRl), topRl, at, gAt, src: 'drawing' } : { cover: 1.2, topRl: null, at: null, src: 'assumed' };
+  const near = p => nearestHole(p[0], p[1], H)[1] <= 120;
+  const PR = 0.15, DR = 0.45;          // 300 mm pipe; drawn 0.9 m wide to be seen
+  for (const pp of U.pipes || []) {
+    const pts = resample(pp.pts.map(uP), 5).filter(near); if (pts.length < 2) continue;
+    const c = new THREE.CurvePath(), at3 = q => V(q[0], q[1], groundAt(q[0], q[1]) - PIPE.cover - PR);
+    for (let i = 1; i < pts.length; i++) if (Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) < 12) c.add(new THREE.LineCurve3(at3(pts[i - 1]), at3(pts[i])));
+    if (!c.curves.length) continue;
+    ug.add(new THREE.Mesh(new THREE.TubeGeometry(c, c.curves.length * 2, DR, 10, false), MAT.pipe));
+    const tk = []; for (let i = 0; i < pts.length; i += 6) { const q = pts[i], g = groundAt(q[0], q[1]); tk.push(V(q[0], q[1], g), V(q[0], q[1], g - PIPE.cover)); }
+    ug.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(tk), MAT.tick));
+  }
+  for (const l of (U.lines || []).filter(l => l.kind === 'culvert' && l.pts.length >= 4)) {
+    const p = l.pts.map(uP); if (!near(p[0])) continue; const cx = p.reduce((a, q) => a + q[0], 0) / p.length, cy = p.reduce((a, q) => a + q[1], 0) / p.length, g0 = groundAt(cx, cy);
+    const geo = new THREE.ExtrudeGeometry(new THREE.Shape(p.map(q => new THREE.Vector2(q[0], q[1]))), { depth: 2.2 * VEX, bevelEnabled: false }); geo.rotateX(-Math.PI / 2); geo.translate(0, Yv(g0 - 2.4), 0); ug.add(new THREE.Mesh(geo, MAT.culvert));
+  }
+  // above ground: true height (not stretched by the vertical scale)
+  const kinds = { ep: ['pole', 9, 0.16], ep_s: ['pole', 9, 0.16], tp: ['pole', 7, 0.12], stlp: ['pole', 9, 0.1], slp: ['pole', 6, 0.1], cctv: ['pole', 7, 0.1], sb: ['post', 3, 0.06], nb: ['post', 3, 0.06], tr: ['tr', 0, 0] };
+  const byM = {};
+  for (const u of U.util || []) { const kd = kinds[u.k]; if (!kd) continue; const p = uP(u.p); if (!near(p)) continue; (byM[kd[0]] || (byM[kd[0]] = [])).push([p, kd]); }
+  const dm = new THREE.Object3D();
+  for (const [m, list] of Object.entries(byM)) {
+    const geo = m === 'tr' ? new THREE.BoxGeometry(1.6, 1.4, 1.2).translate(0, 2.4, 0) : new THREE.CylinderGeometry(1, 1, 1, 8).translate(0, 0.5, 0);
+    const im = new THREE.InstancedMesh(geo, MAT[m], list.length);
+    list.forEach(([p, kd], i) => { dm.position.copy(V(p[0], p[1], groundAt(p[0], p[1]))); dm.scale.set(m === 'tr' ? 1 : kd[2], m === 'tr' ? 1 : kd[1], m === 'tr' ? 1 : kd[2]); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); });
+    ug.add(im);
+  }
+  if (PIPE.at) { const n = new THREE.Mesh(new THREE.SphereGeometry(0.9, 16, 12), MAT.pipe); n.position.copy(V(PIPE.at[0], PIPE.at[1], PIPE.topRl)); ug.add(n); }
+}
+
+// depth staff beside the chosen borehole: a tick every metre, a label every 5 m
+let SEL = null;
+function buildStaff() {
+  const sg = clearG('staff'); staffLabels.forEach(l => l.el.remove()); staffLabels.length = 0;
+  const h = SEL || H.find(x => x.name === 'PDM5') || H[0]; if (!h) return;
+  if (SEL) { const r = new THREE.Mesh(new THREE.TorusGeometry(R * 2.4, 0.4, 8, 40), new THREE.MeshBasicMaterial({ color: '#ffd400' })); r.rotation.x = Math.PI / 2; r.position.copy(V(h.x, h.y, h.rl)); r.position.y += 0.4; sg.add(r); }
+  const ox = h.x + R * 2.6, oy = h.y, top = h.rl, bot = h.rl - Math.ceil(h.end);
+  for (const l of h.layers) if (l.bot - l.top > 0.4 && ST[l.k]) staffLabels.push(mkLabel(`<span class="sw2" style="background:${ST[l.k].color}"></span>${esc(ST[l.k].name)} <span style="color:#475569;font-weight:500">${f2(l.bot - l.top)} m</span>`, 'tk sn', () => V(h.x - R * 2.6, h.y, h.rl - (l.top + l.bot) / 2), 6));
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(0.35, (top - bot) * VEX, 0.35), MAT.staff); bar.position.copy(V(ox, oy, (top + bot) / 2)); sg.add(bar);
+  for (let d = 0; d <= Math.ceil(h.end); d++) { const big = d % 5 === 0, t = new THREE.Mesh(new THREE.BoxGeometry(big ? 2.2 : 1.1, 0.12, 0.12), d % 2 ? MAT.staffW : MAT.staff); t.position.copy(V(ox + (big ? 1.1 : 0.55), oy, top - d)); sg.add(t);
+    if (big) staffLabels.push(mkLabel(`${d} m <span style="color:#475569;font-weight:500">RL ${f2(top - d)}</span>`, 'tk', () => V(ox + 2.6, oy, top - d), 5)); }
+}
+
+// ------------------------------------------------------------------ labels (HTML, kept apart on screen)
+const LBL = $('labels'), labels = [], staffLabels = [];
+function mkLabel(html, cls, pos, prio = 0) { const el = document.createElement('div'); el.className = 'lb ' + cls; el.innerHTML = html; LBL.appendChild(el); const L = { el, pos, prio, w: 0, h: 0 }; return L; }
+for (const h of H) { const L = mkLabel(`<b>${esc(h.name)}</b><i>RL ${f2(h.rl)}${h.rlEstimated ? ' est.' : ''}</i>`, h.rlEstimated ? 'est' : h.doubtful ? 'bad' : '', () => V(h.x, h.y, h.rl).add(new THREE.Vector3(0, 2.2, 0)), 1); L.h = h; h.label = L; labels.push(L); }
+let pipeLabel = null;
+const v3 = new THREE.Vector3();
+function placeLabels() {
+  // the panels are obstacles: names are not drawn under them
+  const placed = ['title', 'card', 'side', 'legend', 'compass'].map(id => $(id)).filter(e => e && getComputedStyle(e).visibility !== 'hidden').map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
+  const W = innerWidth, Hh = innerHeight, showN = $('tLab').checked, all = [...staffLabels, ...(pipeLabel && $('tUt').checked ? [pipeLabel] : []), ...(showN ? labels : [])];
+  const camPos = camera.position;
+  for (const L of all) { L._p = L.pos(); L._d = L._p.distanceTo(camPos); }
+  all.sort((a, b) => (b.prio - a.prio) || (a._d - b._d));
+  for (const L of labels) if (!showN) L.el.style.display = 'none';
+  if (!(pipeLabel && $('tUt').checked) && pipeLabel) pipeLabel.el.style.display = 'none';
+  for (const L of all) {
+    v3.copy(L._p).project(camera);
+    if (v3.z > 1 || v3.z < -1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05) { L.el.style.display = 'none'; continue; }
+    if (L.h) L.el.classList.toggle('near', L._d < 260 || L.h === SEL);
+    if (L.el.style.display !== 'block') { L.el.style.display = 'block'; }
+    L.w = L.el.offsetWidth; L.hgt = L.el.offsetHeight;
+    const x = (v3.x + 1) / 2 * W - (L.el.classList.contains('sn') ? L.w : L.el.classList.contains('tk') ? 0 : L.w / 2), y = (1 - v3.y) / 2 * Hh - L.hgt - (L.el.classList.contains('tk') ? -L.hgt / 2 : 2);
+    const r = [x - 2, y - 1, x + L.w + 2, y + L.hgt + 1];
+    if (L.prio < 5 && placed.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) { L.el.style.display = 'none'; continue; }
+    placed.push(r); L.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+  }
+}
+
+// ------------------------------------------------------------------ panels
+const nEst = H.filter(h => h.rlEstimated).length, nBad = H.filter(h => h.doubtful).length;
+const rlR = B.meta.rlRange;
+$('sub').textContent = `${B.meta.title} · ${H.length} boreholes · top RL ${f2(rlR[0])} to ${f2(rlR[1])} m · deepest ${B.meta.deepest} m`;
+$('legS').innerHTML = B.strata.map(s => `<div class="it"><i style="background:${s.color} url(${TEXC[s.k].toDataURL()}) 0 0/48px"></i>${esc(s.name)}</div>`).join('');
+$('src').innerHTML = `From <b>${esc(B.meta.source)}</b> (${esc(B.meta.sheet)}), UTM 43N, in the frame of the Utility Details drawing.${nEst ? ` ${nEst} boreholes have no top RL in the sheet: estimated from their neighbours (amber ring).` : ''}${nBad ? ` ${nBad} position doubtful (amber ring).` : ''} Between boreholes the layers are interpolated: a guide, not a survey.`;
+{ const noDate = B.anomalies.filter(a => /Date of completion/.test(a.text)), other = B.anomalies.filter(a => !/Date of completion/.test(a.text));
+  $('anom').querySelector('ul').innerHTML = other.map(a => `<li><b>${esc(a.id)}</b> (Sl ${esc(a.sl)}): ${esc(a.text)}</li>`).join('') + (noDate.length ? `<li>${noDate.length} boreholes have no completion date (${esc(noDate.map(a => a.id).join(', '))}).</li>` : '');
+  $('anom').querySelector('summary').textContent = `Notes on the bore log sheet (${other.length + (noDate.length ? 1 : 0)})`; }
+const sorted = [...H].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+$('find').innerHTML += sorted.map(h => `<option value="${esc(h.id)}">${esc(h.name)} · RL ${f2(h.rl)}${h.rlEstimated ? ' (est.)' : ''}</option>`).join('');
+$('find').onchange = e => { const h = H.find(x => x.id === e.target.value); if (h) select(h, true); };
+if (!U) { $('rUt').classList.add('off'); $('tUt').disabled = true; $('rUt').title = 'The utility drawing is not available'; }
+else if (Q.get('util') === '1') $('tUt').checked = true;
+const setScaleNote = () => { $('legSc').textContent = `Vertical scale ×${VEX}${VEX > 1 ? ' (depths stretched to be read)' : ' (true scale)'} · columns drawn 3.4 m wide`; document.querySelectorAll('#vex button').forEach(b => b.classList.toggle('on', +b.dataset.v === VEX)); };
+
+const vis = () => {
+  G('cols').visible = $('tCol').checked; G('gnd').visible = $('tGnd').checked; G('wr').visible = $('tWr').checked; G('hr').visible = $('tHr').checked;
+  G('fen').visible = $('tFen').checked; G('rd').visible = $('tRd').checked; G('ut').visible = !!U && $('tUt').checked; $('legend').classList.toggle('util', G('ut').visible);
+};
+['tCol', 'tLab', 'tGnd', 'tWr', 'tHr', 'tFen', 'tRd', 'tUt'].forEach(id => $(id).addEventListener('change', () => { vis(); if (SEL) showCard(SEL); }));
+document.querySelectorAll('#vex button').forEach(b => b.onclick = () => {
+  const old = VEX; VEX = +b.dataset.v; if (old === VEX) return;
+  const t = controls.target.clone(), off = camera.position.clone().sub(t), rl = t.y / old + RL0; t.y = Yv(rl); camera.position.copy(t).add(off); controls.target.copy(t);
+  build(); vis(); setScaleNote(); if (SEL) highlight(SEL); });
+
+// ------------------------------------------------------------------ the borehole card
+function utilAt(h) {
+  if (!U || !PIPE) return '';
+  let best = null, bd = 1e9; for (const pp of U.pipes || []) { const p = pp.pts.map(uP); for (let i = 1; i < p.length; i++) { const d = segDist(h.x, h.y, { x: p[i - 1][0], y: p[i - 1][1] }, { x: p[i][0], y: p[i][1] }); if (d < bd) { bd = d; best = true; } } }
+  if (!best || bd > 120) return '';
+  const d = PIPE.cover, inL = h.layers.find(l => d >= l.top && d < l.bot) || h.layers.find(l => d + 0.3 > l.top && d + 0.3 <= l.bot);
+  const pipeRl = h.rl - d;
+  return `<div class="ut"><b>BWSSB 300 mm water line</b> ${bd < 1 ? 'passes this borehole' : `is ${bd.toFixed(1)} m away`}. ${PIPE.src === 'drawing'
+    ? `Pipe top about ${d.toFixed(2)} m below ground here (≈ RL ${f2(pipeRl)}), ${inL ? `in the <b>${esc(ST[inL.k].name.toLowerCase())}</b> layer` : 'outside the logged strata'}. The drawing gives one level, pipe top RL ${f2(PIPE.topRl)}, where the ground is RL ${f2(PIPE.gAt)} from the boreholes: that cover is kept along the line.`
+    : `Its depth is not given: ${d} m cover assumed.`}</div>`;
+}
+function showCard(h) {
+  const rows = h.layers.map(l => `<tr><td><i style="background:${ST[l.k].color}"></i>${esc(ST[l.k].name)}</td><td class="n">${f2(l.top)} – ${f2(l.bot)}</td><td class="n">${(l.bot - l.top).toFixed(2)}</td><td class="n">${f2(h.rl - l.top)} – ${f2(h.rl - l.bot)}</td></tr>`).join('');
+  const endIn = h.layers.at(-1);
+  $('cardB').innerHTML = `<h4>${esc(h.name)} <small>Sl ${esc(h.sl)}</small></h4>
+    <p>${esc(h.location || 'Location not given')} · completed ${esc(fmtD(h.date))}</p>
+    <p>E ${h.e.toFixed(3)} · N ${h.n.toFixed(3)} (UTM 43N)</p>
+    <p>Top RL <b>${f2(h.rl)} m</b>${h.rlEstimated ? ` <span style="color:#fbbf24">estimated from ${esc((h.rlFrom || []).join(', '))}</span>` : ''}</p>
+    <table><tr><th>Stratum</th><th class="n">Depth (m)</th><th class="n">Thk</th><th class="n">RL (m)</th></tr>${rows}</table>
+    <p>Bore ended at <b>${f2(h.end)} m</b> (RL ${f2(h.endRl)}), ${endIn ? `in ${esc(ST[endIn.k].name.toLowerCase())}` : ''}${h.hrReached ? '' : ': hard rock not reached'}.</p>
+    ${$('tUt').checked ? utilAt(h) : ''}
+    ${h.anomalies.filter(a => !/Date of completion/.test(a)).length ? `<div class="an">${h.anomalies.filter(a => !/Date of completion/.test(a)).map(esc).join('<br>')}</div>` : ''}`;
+  $('card').classList.add('show');
+}
+function highlight(h) { for (const x of H) (x.meshes || []).forEach(m => m.material = x === h ? MAT.layerHi[m.userData.k] : MAT.layer[m.userData.k]); labels.forEach(L => L.el.classList.toggle('sel', L.h === h)); }
+function select(h, fly) {
+  SEL = h; showCard(h); highlight(h); buildStaff(); $('find').value = h ? h.id : '';
+  if (fly && h) { const t = V(h.x, h.y, h.rl - h.end / 2), off = camera.position.clone().sub(controls.target).setLength(Math.max(70, h.end * VEX * 2.6)); flyTo(t, t.clone().add(off)); }
+}
+$('cardX').onclick = () => { SEL = null; $('card').classList.remove('show'); highlight(null); buildStaff(); $('find').value = ''; };
+
+// ------------------------------------------------------------------ hover and click
+const ray = new THREE.Raycaster(), mp = new THREE.Vector2(); let hov = null, downAt = null;
+function hit(e) { const r = renderer.domElement.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mp, camera); if (!G('cols').visible) return null; const i = ray.intersectObjects(pick, false)[0]; return i ? i.object.userData : null; }
+renderer.domElement.addEventListener('pointermove', e => {
+  const u = hit(e), tip = $('tip');
+  if (!u) { tip.style.display = 'none'; renderer.domElement.style.cursor = ''; hov = null; return; }
+  const h = u.h; renderer.domElement.style.cursor = 'pointer';
+  if (hov !== u) { hov = u; tip.innerHTML = `<b>${esc(h.name)}</b> · top RL ${f2(h.rl)} m${h.rlEstimated ? ' (est.)' : ''}<br>` + h.layers.map(l => `<span style="color:${l.k === 'hr' ? '#a5b4c8' : ST[l.k].color}">■</span> ${esc(ST[l.k].name)} ${f2(l.top)} – ${f2(l.bot)} m`).join('<br>') + `<br><span style="color:#9aa6b2">Ends ${f2(h.end)} m (RL ${f2(h.endRl)}) · click for the log</span>`; }
+  tip.style.display = 'block'; const w = tip.offsetWidth, hh = tip.offsetHeight;
+  tip.style.left = Math.min(innerWidth - w - 8, e.clientX + 14) + 'px'; tip.style.top = Math.min(innerHeight - hh - 8, e.clientY + 14) + 'px';
+});
+renderer.domElement.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
+renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return; const u = hit(e); if (u) select(u.h, false); });
+
+// ------------------------------------------------------------------ views
+let fly = null;
+function flyTo(t, p, ms = 700) { fly = { t0: performance.now(), ms, ft: controls.target.clone(), fp: camera.position.clone(), t, p }; }
+function frameHoles(list, az, el, pad = 1.15) {
+  const pts = list.flatMap(h => [V(h.x, h.y, h.rl), V(h.x, h.y, h.endRl)]), box = new THREE.Box3().setFromPoints(pts), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const dir = new THREE.Vector3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
+  const rad = 0.5 * Math.hypot(s.x, s.y, s.z), fov = camera.fov * Math.PI / 180, dist = rad / Math.sin(Math.min(fov, fov * camera.aspect) / 2) * pad * 0.62;
+  return [c, c.clone().add(dir.multiplyScalar(dist))];
+}
+const ROT = U?.rotary?.c ? uP(U.rotary.c) : [0, 480];
+const VIEWS = {
+  Junction: () => frameHoles(H.filter(h => Math.hypot(h.x - ROT[0], h.y - ROT[1]) < 190), -0.45, 0.5, 0.95),
+  East: () => frameHoles(H.filter(h => /^PDM/.test(h.name)), 2.3, 0.4, 0.95),
+  West: () => frameHoles(H.filter(h => /^PM\s?\d/.test(h.name)), 3.4, 0.38, 0.9),
+  Whole: () => frameHoles(H, 3.0, 0.62, 0.95),
+  Section: () => { const L = H.filter(h => /^PDM/.test(h.name) && !h.doubtful), a = L[0], b = L.at(-1), along = Math.atan2(b.x - a.x, -(b.y - a.y)); return frameHoles(L, along + Math.PI / 2, 0.06, 0.8); },
+  Top: () => { const [c] = frameHoles(H.filter(h => Math.hypot(h.x - ROT[0], h.y - ROT[1]) < 420), 0, 1.5); return [c, c.clone().add(new THREE.Vector3(0, 900, 0.01))]; },
+};
+function view(k, instant) { if (k === 'Section' && !$('tFen').checked) { $('tFen').checked = true; vis(); } const [t, p] = VIEWS[k](); document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.v === k)); if (instant) { controls.target.copy(t); camera.position.copy(p); controls.update(); } else flyTo(t, p); }
+document.querySelectorAll('#views button').forEach(b => b.onclick = () => view(b.dataset.v));
+controls.addEventListener('start', () => { fly = null; document.querySelectorAll('#views button').forEach(b => b.classList.remove('on')); });
+
+// ------------------------------------------------------------------ go
+// the scene is centred in the space left of the side panel
+function resize() { const w = innerWidth, h = innerHeight, sp = w > 760 ? 280 : 0; renderer.setSize(w, h, false); camera.aspect = (w + sp) / h; if (sp) camera.setViewOffset(w + sp, h, sp, 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+build(); vis(); setScaleNote();
+if (U && PIPE?.at) pipeLabel = mkLabel(`BWSSB 300 mm · pipe top RL ${f2(PIPE.topRl)} (drawing) · ${PIPE.cover.toFixed(2)} m below ground`, 'pn', () => V(PIPE.at[0], PIPE.at[1], PIPE.topRl).add(new THREE.Vector3(0, -2.5, 0)), 4);
+view(VIEWS[Q.get('view')] ? Q.get('view') : 'Junction', true);
+const qh = Q.get('bh') && H.find(h => h.id === Q.get('bh') || h.name === Q.get('bh')); if (qh) select(qh, true);
+const arrow = $('nArrow'), a0 = new THREE.Vector3(), a1 = new THREE.Vector3();
+renderer.setAnimationLoop(() => {
+  if (fly) { const k = Math.min(1, (performance.now() - fly.t0) / fly.ms), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; controls.target.lerpVectors(fly.ft, fly.t, e); camera.position.lerpVectors(fly.fp, fly.p, e); if (k >= 1) fly = null; }
+  controls.update(); renderer.render(scene, camera); placeLabels();
+  a0.copy(controls.target).project(camera); a1.copy(controls.target).add(new THREE.Vector3(0, 0, -20)).project(camera);
+  const dx = a1.x - a0.x, dy = (a1.y - a0.y) / camera.aspect; if (Math.hypot(dx, dy) > 1e-6) arrow.setAttribute('transform', `rotate(${(Math.atan2(dx, dy) * 180 / Math.PI).toFixed(1)})`);
+});
+$('msg').remove();
+window.__soil = { H, B, U, PIPE, view, select, THREE, scene, camera, controls };
+</script>
+</body>
+</html>

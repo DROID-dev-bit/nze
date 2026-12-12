@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/twin3d/web/static-shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Existing Road 3D · Siddi Shakthi Projects</title>
+<link rel="icon" type="image/png" href="/twin3d/web/siddi-mark-64.png">
+<style>
+/* colour template of the 3D twin viewer (/viewer?p=baiyyappanahalli-elevated-rotary): dark glass panels, yellow accent */
+:root{--y:#ffd400;--ink:#141414;--panel:rgba(14,18,24,.78);--line:rgba(255,255,255,.14);--txt:#eef2f6;--mut:#9aa6b2;--acc:#ffd400}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#dfe7ee;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--txt)}
+#twinFrame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#dfe6ec}
+.panel{background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px}
+#title{position:fixed;left:16px;top:14px;pointer-events:none;max-width:calc(100vw - 300px);z-index:2}
+#title .co{display:flex;align-items:center;gap:7px;font:800 11px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);margin-bottom:4px}
+#title .co img{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+#title h1{margin:0;font-size:15px;letter-spacing:.08em;font-weight:800;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);text-transform:uppercase}
+#title p{margin:3px 0 0;font-size:12px;color:#dfe6ee;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+#side{position:fixed;right:16px;top:14px;width:250px;padding:12px 12px 10px;font-size:12.5px;max-height:calc(100vh - 110px);overflow:auto;z-index:2}
+#side h3{margin:0 0 8px;font-size:11px;letter-spacing:.12em;color:var(--mut);font-weight:700;text-transform:uppercase}
+#side h3+*{margin-top:0}#side .gap{height:12px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;gap:8px}
+.row label{cursor:pointer}
+.sw{position:relative;width:34px;height:19px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#3a434d;border-radius:20px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:15px;height:15px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--acc)}
+.sw input:checked+span:before{transform:translateX(15px);background:#111}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.views button,.sbtn{appearance:none;border:0;background:rgba(255,255,255,.07);color:var(--txt);font:600 12px/1.2 inherit;font-family:inherit;padding:8px 6px;border-radius:7px;cursor:pointer;text-align:center}
+.views button:hover,.sbtn:hover{background:rgba(255,255,255,.14)}
+.sbtn.pri{background:var(--acc);color:#111}.sbtn.pri:hover{background:#ffe04d}
+#side select,#side .search{width:100%;background:#1d252e;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 7px;font:inherit;font-size:12px}
+#side .search::placeholder{color:var(--mut)}
+.drv{display:flex;align-items:center;gap:8px;margin-top:7px}.drv .sbtn{flex:none;padding:8px 12px}.drv span{color:var(--mut);font-size:11px;white-space:nowrap;min-width:52px;text-align:right}
+.res{margin-top:6px;max-height:150px;overflow:auto;border-radius:6px}
+.res div{padding:5px 7px;border-top:1px solid var(--line);cursor:pointer;display:flex;gap:8px}.res div:first-child{border-top:0}
+.res div:hover{background:rgba(255,212,0,.14)}.res small{margin-left:auto;color:var(--mut)}
+.note{color:var(--mut);font-size:11px;line-height:1.45;margin:0}.note b{color:#dfe6ee;font-weight:600}
+#modes{position:fixed;left:50%;bottom:21px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;z-index:2}
+#modes button{appearance:none;border:0;background:transparent;color:var(--txt);font:600 13px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:8px;cursor:pointer;display:flex;gap:7px;align-items:center;white-space:nowrap}
+#modes button:hover{background:rgba(255,255,255,.08)}
+#modes button.on{background:var(--acc);color:#111}
+#modes svg{width:16px;height:16px}
+#devcredit{position:fixed;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:5px;font:600 10.5px/1 system-ui,sans-serif;color:#0B3FD6;background:rgba(255,255,255,.94);padding:2px 10px;border-radius:6px 6px 0 0;z-index:2;white-space:nowrap}
+#devcredit img{width:13px;height:13px;object-fit:contain}#devcredit b{font-weight:800;letter-spacing:.02em;color:#0B3FD6}
+#help{position:fixed;left:16px;bottom:16px;padding:10px 12px;font-size:12px;line-height:1.65;max-width:300px;z-index:2}
+#help b{color:var(--acc);font-weight:700}
+#help .k{display:inline-block;min-width:18px;padding:0 5px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.06);text-align:center;font-size:11px;margin-right:2px}
+#help .x{position:absolute;right:8px;top:6px;cursor:pointer;color:var(--mut)}
+#hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:7px 13px;font-size:12px;z-index:2;pointer-events:none}
+#coord{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);padding:5px 11px;font:12px/1.4 ui-monospace,Consolas,monospace;color:#dfe8f0;white-space:nowrap;pointer-events:none;z-index:2}
+#coord small{color:var(--mut);font-family:"Segoe UI",system-ui,sans-serif}
+#card{position:fixed;left:16px;top:84px;width:300px;padding:12px 14px;font-size:12.5px;display:none;max-height:calc(100vh - 200px);overflow:auto;z-index:3}
+#card.show{display:block}
+#card .hd{display:flex;align-items:flex-start;margin-bottom:6px}#card .hd b{font-size:14px;color:#fff;margin-right:24px}
+#card .hd button{position:absolute;right:10px;top:8px;border:0;background:none;cursor:pointer;color:var(--mut);font-size:16px}
+#card dl{margin:0;display:grid;grid-template-columns:42% 1fr}
+#card dt,#card dd{margin:0;padding:3px 0;border-top:1px solid var(--line)}
+#card dt{color:var(--mut);padding-right:8px}#card dd{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+#card a{color:var(--acc)}
+#tip{position:fixed;pointer-events:none;padding:5px 9px;font-size:12px;display:none;white-space:nowrap;z-index:4;border-radius:8px}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#eef2f6;z-index:10;font-size:13px;color:#3b5b7c;letter-spacing:.08em;transition:opacity .6s;text-transform:uppercase}
+#loading .sp{width:38px;height:38px;border:3px solid #c9d6e3;border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite}
+#loading.out{opacity:0;pointer-events:none}#loading.err{color:#b22}#loading.err .sp{display:none}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (max-width:760px){#side{display:none}#help{display:none}#modes button span{display:none}#title h1{font-size:12px}#title p{display:none}}
+</style>
+<style>#devcredit{display:none!important}</style>
+</head>
+<body>
+<script src="/assets/protect.js"></script>
+<iframe id="twinFrame" title="Existing road 3D" allow="fullscreen"></iframe>
+<div id="title"><h1 id="ttl">3D view · Existing road</h1><p id="meta"></p></div>
+<div id="side" class="panel">
+  <h3>View</h3>
+  <div id="layers"></div>
+  <div class="gap"></div>
+  <h3>Go to</h3>
+  <div class="views" id="views"></div>
+  <div class="gap"></div>
+  <h3>Drive along</h3>
+  <select id="routeSel"></select>
+  <div class="drv"><button class="sbtn pri" id="driveBtn">▶ Drive</button><input type="range" id="spd" min="5" max="40" value="14"><span id="spdV">50 km/h</span></div>
+  <div class="gap"></div>
+  <h3>Find electric pole</h3>
+  <input class="search" id="q" placeholder="DXF handle or stretch">
+  <div class="res" id="res"></div>
+  <div class="gap"></div>
+  <h3>Basis</h3>
+  <p class="note" id="basis"></p>
+</div>
+<div id="modes" class="panel">
+  <button id="orbitBtn" class="on" title="Orbit (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4"/><circle cx="12" cy="12" r="2"/></svg><span>Orbit</span></button>
+  <button id="walkBtn" title="Walk at eye height on the road (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13" cy="4" r="2"/><path d="M9 22l3-7 3 3v4M7 12l3-4h4l3 4M12 8v6"/></svg><span>Walk</span></button>
+  <button id="driveMode" title="Drive along a route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17l1.5-6h9L18 17M8 17v2M16 17v2"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg><span>Drive</span></button>
+  <button id="fitBtn" title="Whole structure (Home)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Fit</span></button>
+  <button id="topBtn" title="Top view, north up (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M9 11l3-3 3 3"/></svg><span>Top</span></button>
+</div>
+<div id="help" class="panel"><span class="x" onclick="this.parentNode.style.display='none'">✕</span><div id="keys"></div></div>
+<div id="hint" class="panel" hidden></div>
+<div id="coord" class="panel"><small>Point at the model for lat / lon</small></div>
+<div id="card" class="panel"></div>
+<div id="tip" class="panel"></div>
+<div id="loading"><div class="sp"></div><div id="loadMsg">Loading the 3D model…</div></div>
+<script>window.__loadErr=m=>{const o=document.getElementById("loading"),l=document.getElementById("loadMsg");if(o){o.classList.remove("out");o.classList.add("err");o.style.display="";}if(l)l.textContent="Could not load the 3D view: "+m;};addEventListener("error",e=>__loadErr(e.message||e));addEventListener("unhandledrejection",e=>__loadErr(e.reason&&e.reason.message||e.reason));</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pid = new URLSearchParams(location.search).get('p') || 'existing-road-3d';
+const step = async (t, p) => { $('loadMsg').textContent = t; await new Promise(r => { let done = false; const go = () => { if (!done) { done = true; setTimeout(r, 0); } }; requestAnimationFrame(go); setTimeout(go, 40); }); };
+const D = await (await fetch(`/twin3d/projects/${encodeURIComponent(pid)}/existing_road.json`, { cache: 'no-store' })).json();
+
+// ------------------------------------------------------------------ 3D: the Baiyyappanahalli twin (/viewer) is the scene; the existing flyover
+// and its dismantling are added into it (same origin, so the twin's THREE, scene, camera and controls are used directly)
+const TWIN_PID = new URLSearchParams(location.search).get('ground') || 'existing-road-atgrade';   // today's ground: Plan atgrade only
+await step('Loading the Baiyyappanahalli 3D twin…', 8);
+const frame = $('twinFrame');
+frame.src = `/twin3d/twin/index.html?p=${TWIN_PID}#skip`;
+const TW = await new Promise((res, rej) => {
+  const pi = setInterval(() => { const t = frame.contentWindow && frame.contentWindow.__twin; if (t) { clearInterval(pi); res(t); } }, 500);
+  setTimeout(() => { clearInterval(pi); rej(new Error('the Baiyyappanahalli 3D twin did not load')); }, 300000);
+});
+const THREE = TW.THREE, mergeGeometries = TW.mergeGeometries, FW = frame.contentWindow, FD = frame.contentDocument;
+// the viewer's own panels are covered by this page's controls; the 3D itself is left exactly as the viewer shows it
+FD.head.insertAdjacentHTML('beforeend', '<style>#title,#side,#mini,#modes,#help,#joy,#zoomctl,#build,#infobox,#coord,#card,#wxchip,#devcredit,#prog,#updform,#lightbox{display:none!important}</style>');
+// drawing coordinates -> twin coordinates: both are UTM 43N, only the local origins differ
+{ const TO = TW.D.meta.utmOrigin || TW.D.meta.origin, SX = D.meta.origin[0] - TO[0], SY = D.meta.origin[1] - TO[1];
+  const sp = p => { p[0] += SX; p[1] += SY; }, sl = a => (a || []).forEach(sp), sr = r => (r || []).forEach(sl);
+  delete D.roads;    // built between the drawing's pink "Proposed ROW" lines = construction barricades, not road: never used
+  for (const r of D.tail || []) { sl(r.outer); sr(r.holes); }
+  for (const m of [...(D.elevated || []), ...(D.soffit || []), ...(D.boxSlab || [])]) sl(m.v);
+  sr(D.walls); sl(D.deck); sr(D.ribs); sr(D.boxWalls); sr(D.rails); sl(D.loopInner); sl(D.feet);
+  for (const p of [...(D.piers || []), ...(D.box || [])]) sl(p.poly);
+  for (const h of D.hammer || []) sp(h.p); if (D.abut) sp(D.abut.p); for (const ab of D.abuts || []) sp(ab.p);
+  for (const e of D.elements || []) { (e.poly || []).forEach(sl); if (e.c) sp(e.c); }
+  for (const k in D.routes || {}) sl(D.routes[k]);
+  for (const p of D.poles || []) sp(p.p);
+  if (D.meta.rotary) sp(D.meta.rotary);
+  D.meta.origin = [TO[0], TO[1]]; }
+const A = D.meta.assumptions, DECK = A.deckLevel, OX = D.meta.origin[0], OY = D.meta.origin[1];
+$('ttl').textContent = '3D view · ' + D.meta.name.replace(/^Existing Road 3D\s*[–-]\s*/, 'Existing road – '); document.title = D.meta.name + ' · 3D';
+$('meta').textContent = `From ${D.meta.source} · UTM 43N`;
+$('basis').innerHTML = `<b>From the drawing:</b> ramp and loop walls, loop tail and box underpass, rail over-bridge deck, arch ribs, bridge piers and abutments, electric poles.<br><b>From OpenStreetMap:</b> today's at-grade roads round the junction (kept off the railway) and the railway.<br><b>Assumed</b> (the drawing has no levels): deck ${DECK} m above ground; each ramp grades evenly to its drawn end (SW ${A.rampLengths[0]} m, SE ${A.rampLengths[1]} m, NE ${A.rampLengths[2]} m, loop ${A.rampLengths[3] ?? '–'} m).<br><b>Finishes</b> from site photos.`;
+
+await step('Building roads & flyover…', 20);
+// ------------------------------------------------------------------ helpers
+const W = (p, h = 0) => new THREE.Vector3(p[0], h, -p[1]);
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const inPoly = (p, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
+const offsetLine = (pts, d) => pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; const vx = b[0] - a[0], vy = b[1] - a[1], n = Math.hypot(vx, vy) || 1; return [p[0] - vy / n * d, p[1] + vx / n * d, ...p.slice(2)]; });
+function tex(draw, w = 256, h = 64) { const c = FD.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
+const noise = (g, w, h, base, n, a = 0.08) => { if (base) { g.fillStyle = base; g.fillRect(0, 0, w, h); } for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${Math.random() * a})`; const s = 1 + Math.random() * 3; g.fillRect(Math.random() * w, Math.random() * h, s, s); } };
+const stripes = (g, w, h, n, c1, c2, wear = .12) => { for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? c2 : c1; g.fillRect(i * w / n, 0, w / n + 1, h); } noise(g, w, h, null, 2500, wear); };
+const T = {
+  asphalt: tex((g, w, h) => noise(g, w, h, '#5f5e5a', 5000), 256, 256),
+  ground: tex((g, w, h) => { noise(g, w, h, '#b9ab8c', 9000, .1); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(110,130,70,${Math.random() * .25})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 4 + Math.random() * 14, 0, 7); g.fill(); } }, 512, 512),
+  debris: tex((g, w, h) => { noise(g, w, h, '#a89377', 6000, .15); for (let i = 0; i < 300; i++) { g.fillStyle = ['#d8d2c4', '#8a7b66', '#c96f3b', '#6f8a4a', '#e9e5dc', '#5f7d3c'][i % 6]; g.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 6, 2 + Math.random() * 5); } }, 512, 512),
+  blueWhite: tex((g, w, h) => stripes(g, w, h, 8, '#6a9bd8', '#e8eaf0'), 256, 128),       // walls, piers, fascia, arches (photos)
+  wallLow: tex((g, w, h) => { stripes(g, w, h, 8, '#8ea7c9', '#dfe3ea'); g.fillStyle = 'rgba(70,70,70,.35)'; g.fillRect(0, h * .6, w, h * .4); }, 256, 128),
+  barrier: tex((g, w, h) => { g.fillStyle = '#262626'; g.fillRect(0, 0, w / 2, h); g.fillStyle = '#e4e4e0'; g.fillRect(w / 2, 0, w / 2, h);
+    for (let i = 0; i < 500; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(200,200,195,.6)' : 'rgba(40,40,40,.5)'; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 5, 1 + Math.random() * 4); } }, 128, 64),
+  fence: tex((g, w, h) => { g.strokeStyle = 'rgba(55,50,45,.95)'; g.lineWidth = 1.4; for (let i = -h; i < w; i += 10) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + h, h); g.stroke(); g.beginPath(); g.moveTo(i + h, 0); g.lineTo(i, h); g.stroke(); } g.fillStyle = '#3a342e'; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 3, h); }, 128, 128),
+  fascia: tex((g, w, h) => stripes(g, w, h, 12, '#86b4e0', '#e6ebf0', .16), 256, 128),     // bridge girder: wide pale-blue / white stripes (Street View)
+  pier: tex((g, w, h) => stripes(g, w, h, 6, '#79a9db', '#e3e8ee', .14), 128, 128),
+  pierWhite: tex((g, w, h) => { noise(g, w, h, '#e6e9ee', 3000, .12); g.fillStyle = '#6f9fd8'; g.fillRect(0, 0, w * .09, h); g.fillRect(w * .91, 0, w * .09, h); for (let i = 0; i < 20; i++) { g.fillStyle = `rgba(90,85,75,${Math.random() * .15})`; g.fillRect(Math.random() * w, Math.random() * h * .5, 2, 10 + Math.random() * 40); } }, 128, 128),   // Street View 24-26: white piers with blue edge trim
+  arch: tex((g, w, h) => { noise(g, w, h, '#a3cdf2', 3000, .08); for (let i = 0; i < 6; i++) { g.fillStyle = `rgba(255,255,255,${.08 + Math.random() * .12})`; g.fillRect(Math.random() * w, 0, 6 + Math.random() * 30, h); } }, 256, 64),
+  panel: tex((g, w, h) => { noise(g, w, h, '#a9a69e', 3000, .1); g.fillStyle = 'rgba(60,55,50,.75)'; g.fillRect(0, 0, 3, h); g.fillStyle = 'rgba(95,90,82,.5)'; g.fillRect(0, h - 6, w, 6);
+    g.fillStyle = '#8ab6e0'; g.fillRect(0, h * .86, w, h * .14); for (let i = 0; i < 25; i++) { g.fillStyle = `rgba(70,60,50,${Math.random() * .25})`; g.fillRect(Math.random() * w, Math.random() * h * .8, 2, 6 + Math.random() * 20); } }, 128, 128),
+  ballast: tex((g, w, h) => noise(g, w, h, '#8b8378', 6000, .2), 128, 128),
+  concrete: tex((g, w, h) => noise(g, w, h, '#c4c1b8', 4000, .07), 256, 256),
+};
+const mat = o => new THREE.MeshStandardMaterial({ roughness: .92, metalness: 0, ...o });
+const M = {
+  asphalt: mat({ map: T.asphalt, side: THREE.DoubleSide }), asphaltG: mat({ map: T.asphalt, polygonOffset: true, polygonOffsetFactor: -1 }),
+  bw: mat({ map: T.blueWhite, side: THREE.DoubleSide }), wall: mat({ map: T.wallLow, side: THREE.DoubleSide }), barrier: mat({ map: T.barrier, side: THREE.DoubleSide }),
+  fascia: mat({ map: T.fascia, side: THREE.DoubleSide }), pier: mat({ map: T.pier }), pierW: mat({ map: T.pierWhite }), pipe: mat({ color: '#d9d6cf', roughness: .6 }), kerb: mat({ color: '#b8b4aa' }), arch: mat({ color: '#5f9ee0', roughness: .85 }), archW: mat({ color: '#eef1f5', roughness: .85 }), panel: mat({ map: T.panel, side: THREE.DoubleSide }), hanger: mat({ color: '#e9ecef', roughness: .8 }),
+  conc: mat({ map: T.concrete, side: THREE.DoubleSide }), blue: mat({ color: '#5f93d6', roughness: .8 }), white: mat({ color: '#eef0f5', roughness: .8 }),
+  fence: new THREE.MeshStandardMaterial({ map: T.fence, transparent: true, alphaTest: .25, side: THREE.DoubleSide, roughness: .8, metalness: .3 }),
+  steel: mat({ color: '#3a342e', metalness: .4, roughness: .6 }), line: new THREE.MeshBasicMaterial({ color: '#f2f0e8', polygonOffset: true, polygonOffsetFactor: -4 }), yline: new THREE.MeshBasicMaterial({ color: '#e8b923', polygonOffset: true, polygonOffsetFactor: -4 }),
+};
+
+// ------------------------------------------------------------------ renderer / scene
+// the twin renders, lights and shades the scene (sky, sun, shadows, ground, roads, buildings, railway, trees)
+const scene = TW.scene, camera = TW.camera, controls = TW.controls, UPD0 = controls.update;
+const renderer = { domElement: FD.getElementById('c') };
+const dc = [D.deck.reduce((s, p) => s + p[0], 0) / D.deck.length, D.deck.reduce((s, p) => s + p[1], 0) / D.deck.length];
+const bc = W(dc);
+
+const ROOT = new THREE.Group(); ROOT.name = 'existingFlyover'; scene.add(ROOT);
+const groups = {}; const G = k => groups[k] || (groups[k] = (() => { const g = new THREE.Group(); ROOT.add(g); return g; })());
+const tg = (o, id) => { o.traverse(x => x.userData.el = id); return o; };
+const shadow = (m, c = true, r = true) => { m.castShadow = c; m.receiveShadow = r; return m; };
+
+// flat polygon (with holes) at a level function
+function polyMesh(outer, holes, lvl, m, uvScale = 8) {
+  const ok = r => r && r.length >= 3;
+  const tri = THREE.ShapeUtils.triangulateShape(outer.map(p => new THREE.Vector2(p[0], p[1])), (holes || []).filter(ok).map(h => h.map(p => new THREE.Vector2(p[0], p[1]))));
+  const all = [...outer, ...(holes || []).filter(ok).flat()], pos = [], uv = [];
+  for (const p of all) { pos.push(p[0], lvl(p), -p[1]); uv.push(p[0] / uvScale, p[1] / uvScale); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(tri.flat()); g.computeVertexNormals(); return shadow(new THREE.Mesh(g, m), false);
+}
+// triangle mesh from the builder ({v:[[x,y,z]], i}), z offset
+function triMesh(m, material, dz = 0, uvScale = 8) {
+  const pos = [], uv = []; for (const [x, y, z] of m.v) { pos.push(x, z + dz, -y); uv.push(x / uvScale, y / uvScale); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(m.i); g.computeVertexNormals(); return shadow(new THREE.Mesh(g, material));
+}
+// vertical strip along [x,y,...] points between lo(p) and hi(p)
+function strip(pts, lo, hi, m, uLen) {
+  const pos = [], uv = [], idx = []; let s = 0;
+  pts.forEach((p, i) => { if (i) s += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]);
+    pos.push(p[0], lo(p), -p[1], p[0], hi(p), -p[1]); uv.push(s / uLen, 0, s / uLen, 1);
+    if (i) { const k = i * 2; idx.push(k - 2, k, k - 1, k - 1, k, k + 1); } });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  return shadow(new THREE.Mesh(g, m));
+}
+// horizontal ribbon along a polyline (z from 3rd coordinate or constant)
+function ribbon(pts, w, y, m, uvLen = 4) {
+  const L = offsetLine(pts, w / 2), R = offsetLine(pts, -w / 2), pos = [], uv = [], idx = []; let s = 0;
+  pts.forEach((p, i) => { if (i) s += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); const z = typeof y === 'function' ? y(p) : y;
+    pos.push(L[i][0], z, -L[i][1], R[i][0], z, -R[i][1]); uv.push(0, s / uvLen, 1, s / uvLen);
+    if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  return shadow(new THREE.Mesh(g, m), false);
+}
+// extrude a plan polygon from z0 to z1
+function prism(poly, z0, z1, m) {
+  const sh = new THREE.Shape(poly.map(p => new THREE.Vector2(p[0], p[1])));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, z0, 0);
+  return shadow(new THREE.Mesh(g, m));
+}
+
+// at-grade roads, buildings and railway come from the twin
+
+// ------------------------------------------------------------------ flyover: ramps, loop, junctions (one surface with levels)
+// loop tail: at grade from the loop foot, through the box underpass under the junction deck (box top D.boxTop) to its far end
+const BOXTOP = D.boxTop || 4.5, TAIL = (D.tail || []).map(t => t.outer).filter(r => r && r.length > 2);
+const segDist = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)); return Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]); };
+const nearTail = (p, d = 1.2) => TAIL.some(r => inPoly(p, r) || r.some((a, i) => segDist(p, a, r[(i + 1) % r.length]) < d));
+// the box underpass is only where the drawing has it: under the loop branch, between its two Span walls (D.box / D.boxWalls). The
+// converter filled the whole fork between the loop branch and the NE ramp with one deck over the tail; the drawing has two separate
+// flyovers there (the ROB carrying on as the NE ramp, and the loop branch), with the tail road open to the sky between them.
+const BOXHULL = (() => { const P = [...(D.box || []).flatMap(b => b.poly), ...(D.boxWalls || []).flat()].map(p => [p[0], p[1]]); if (P.length < 3) return null;
+  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+  for (const p of P) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (const p of P.slice().reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1)); })();
+const inBox = (p, d = 1.0) => !!BOXHULL && (inPoly(p, BOXHULL) || BOXHULL.some((a, i) => segDist(p, a, BOXHULL[(i + 1) % BOXHULL.length]) < d));
+const inTail = p => TAIL.some(r => inPoly(p, r));
+const openSky = p => inTail(p) && !inBox(p, 3.0);   // the builder already opens the tail; this only catches leftovers
+const deckEdges = [];        // edges of the deck left open by that cut: they get the deck's edge girder and parapet
+function cutOverTail(m) {
+  return m;   // the builder (tools/build_existing_road.py) opens the tail exactly; cutting triangles here left stray parapets
+  const I = [], cnt = new Map(), key = (a, b) => a < b ? a + ',' + b : b + ',' + a, kept = [];
+  for (let k = 0; k < m.i.length; k += 3) { const t = [m.i[k], m.i[k + 1], m.i[k + 2]], c = [0, 1].map(j => (m.v[t[0]][j] + m.v[t[1]][j] + m.v[t[2]][j]) / 3);
+    const drop = openSky(c); for (let e = 0; e < 3; e++) { const kk = key(t[e], t[(e + 1) % 3]); const v = cnt.get(kk) || [0, 0]; v[drop ? 1 : 0]++; cnt.set(kk, v); }
+    if (!drop) { I.push(...t); kept.push(t); } }
+  if (I.length === m.i.length) return m;
+  for (const t of kept) for (let e = 0; e < 3; e++) { const a = t[e], b = t[(e + 1) % 3], v = cnt.get(key(a, b)); if (v[1] > 0 && v[0] === 1) deckEdges.push([m.v[a], m.v[b]]); }
+  return { v: m.v, i: I };
+}
+for (const m of D.elevated) G('flyover').add(triMesh(cutOverTail(m), M.asphalt, 0));
+const nEdge = deckEdges.length;
+for (const m of D.soffit) G('flyover').add(triMesh(cutOverTail(m), M.conc, 0));
+deckEdges.length = nEdge;
+for (const [a, b] of deckEdges) { if (Math.min(a[2], b[2]) < BOXTOP) continue;
+  G('flyover').add(strip([a, b], p => p[2] - 1.1, p => p[2] + 0.05, M.fascia, 3.5)); G('flyover').add(strip([a, b], p => p[2] + 0.05, p => p[2] + A.parapet, M.barrier, 3.0)); }
+if (D.loopInner) { const t = T.debris.clone(); t.needsUpdate = true;
+  G('flyover').add(polyMesh(D.loopInner, [], p => 0.4 + 0.7 * Math.sin(p[0] * .21) * Math.cos(p[1] * .17), mat({ map: t }), 12)); }
+// the loop route stays at road level all the way through the box (its levels there were sampled off the deck above it) and runs on
+// to the tail's far end, so traffic drives through the underpass instead of climbing into the deck
+{ const k = Object.keys(D.routes).find(k => /^Loop/.test(k)), r = k && D.routes[k];
+  if (r && TAIL.length) { const i0 = r.findIndex(p => p[2] <= 0.01);
+    if (i0 >= 0) { for (let i = i0; i < r.length; i++) if (nearTail(r[i], 3)) r[i][2] = 0;
+      const a = r[i0], b = r[r.length - 1], n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / n, uy = (b[1] - a[1]) / n;
+      const pr = p => (p[0] - a[0]) * ux + (p[1] - a[1]) * uy, all = TAIL.flat(), pmax = Math.max(...all.map(pr));
+      const endPts = all.filter(p => pr(p) > pmax - 1.5), end = [endPts.reduce((s, p) => s + p[0], 0) / endPts.length, endPts.reduce((s, p) => s + p[1], 0) / endPts.length];
+      const back = [end[0] - ux * 2, end[1] - uy * 2, 0];
+      if (pr(back) > pr(r[r.length - 1]) + 1) r.push(back); } } }
+for (const w of D.walls) {
+  // wall face (striped retaining wall, or a striped fascia where the road passes over something), then crash-barrier parapet
+  // split into runs: on embankment (retaining wall + black/white barrier) vs. open below (viaduct: one deep striped edge girder, Street View)
+  // vs. a box-underpass portal (the wall stands on the box top over the loop tail, so the tail road passes through)
+  const runs = []; let cur = null;
+  const kind = p => p[2] > 1.0 && openSky(p) ? 'skip' : nearTail(p) && inBox(p, 2.5) && p[2] > BOXTOP + 0.3 ? 'portal' : p[3] > .5 ? 'open' : 'wall';
+  w.forEach((p, i) => { const k = kind(p); if (!cur || cur.k !== k) { cur = { k, open: k === 'open', pts: cur ? [w[i - 1]] : [] }; runs.push(cur); } cur.pts.push(p); });
+  for (const r of runs) { if (r.pts.length < 2 || r.k === 'skip') continue;
+    if (r.k === 'portal') { G('flyover').add(strip(r.pts, () => BOXTOP, p => p[2] + 0.05, M.bw, 3.2)); G('flyover').add(strip(r.pts, p => p[2] + 0.05, p => p[2] + A.parapet, M.barrier, 3.0)); continue; }
+    if (r.open) { G('flyover').add(strip(r.pts, p => p[2] - 1.1, p => p[2] + 0.05, M.fascia, 3.5));   // edge girder (open below)
+      G('flyover').add(strip(r.pts, p => p[2] + 0.05, p => p[2] + Math.max(A.parapet, 1.1), M.barrier, 3.0)); continue; }   // crash barrier >= 1.1 m (IRC:SP:90)
+    G('flyover').add(strip(r.pts, p => p[3], p => p[2] + 0.05, M.wall, 3.2));
+    G('flyover').add(strip(r.pts, p => p[2] + 0.05, p => p[2] + A.parapet, M.barrier, 3.0)); }
+}
+// box underpass: where the tail runs under the loop branch it gets a ceiling at the box top and striped side walls (photo 36)
+if (TAIL.length) {
+  const rc = new THREE.Raycaster(), DN = new THREE.Vector3(0, -1, 0), top = G('flyover').children.filter(m => m.isMesh);
+  const covered = (x, y) => { if (!inBox([x, y], 1.5)) return false;   // only the drawn box (Span walls), not where a ramp edge overhangs the tail end
+    rc.set(new THREE.Vector3(x, 40, -y), DN); rc.far = 60; const h = rc.intersectObjects(top, false).find(h => h.point.y > BOXTOP + 0.4); return !!h; };
+  const ceil = [], side = [], S = 1.0;
+  for (const r of TAIL) {
+    const xs = r.map(p => p[0]), ys = r.map(p => p[1]);
+    for (let x = Math.min(...xs); x < Math.max(...xs); x += S) for (let y = Math.min(...ys); y < Math.max(...ys); y += S) {
+      const c = [x + S / 2, y + S / 2]; if (!inPoly(c, r) || !covered(c[0], c[1])) continue;
+      ceil.push(x, BOXTOP, -y, x + S, BOXTOP, -y, x + S, BOXTOP, -(y + S), x, BOXTOP, -y, x + S, BOXTOP, -(y + S), x, BOXTOP, -(y + S)); }
+    for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / S));
+      for (let k = 0; k < n; k++) { const p = lerp(a, b, k / n), q = lerp(a, b, (k + 1) / n); if (!covered(...lerp(p, q, .5))) continue;
+        side.push([p, q]); } }
+  }
+  if (ceil.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ceil, 3)); g.computeVertexNormals(); G('piers').add(tg(shadow(new THREE.Mesh(g, M.conc)), 'box')); }
+  if (side.length) G('piers').add(tg(new THREE.Group().add(...side.map(([p, q]) => strip([p, q], () => 0, () => BOXTOP, M.bw, 3.2))), 'box'));
+  console.log('box underpass: ceiling', ceil.length / 18, 'm2, side wall', side.length, 'm');
+}
+// road markings: double solid yellow centre line + solid white edge lines
+{
+  const dashes = [], yel = [], deckPoly = D.deck;
+  for (const [name, r] of Object.entries(D.routes)) {
+    let s = 0; for (let i = 1; i < r.length; i++) {
+      const a = r[i - 1], b = r[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (let d = 0; d < L; d += 2) { const t0 = d / L, t1 = Math.min(1, (d + 2.05) / L), p0 = lerp(a, b, t0), p1 = lerp(a, b, t1);
+        if (!name.startsWith('SW') && inPoly(p0, deckPoly)) continue;
+        const z0 = a[2] + (b[2] - a[2]) * t0 + 0.09, z1 = a[2] + (b[2] - a[2]) * t1 + 0.09; if (Math.abs(z1 - z0) > .6) continue;
+        for (const o of [-0.17, 0.17]) { const q = offsetLine([[...p0], [...p1]], o);
+          yel.push(ribbon(q, 0.12, p => (Math.hypot(p[0] - q[0][0], p[1] - q[0][1]) < .01 ? z0 : z1), M.yline).geometry); } }
+      s += L;
+    }
+  }
+  // no yellow centre lines on the flyover (user, 06-12-2026: "remove those yellow lines")
+  // solid white edge lines, 0.5 m in from each kerb/wall, on the road side
+  const cl = Object.values(D.routes).flat(), near = q => Math.min(...cl.map(c => Math.hypot(c[0] - q[0], c[1] - q[1])));
+  for (const w of D.walls) { if (w.length < 2) continue; const m = Math.floor(w.length / 2);
+    const A2 = offsetLine(w, 0.5), B2 = offsetLine(w, -0.5), pts = near(A2[m]) < near(B2[m]) ? A2 : B2;
+    for (let i = 1; i < pts.length; i++) { if (Math.abs(w[i][2] - w[i - 1][2]) > 1.5) continue; const za = w[i - 1][2] + .09, zb = w[i][2] + .09, q = [pts[i - 1], pts[i]];
+      dashes.push(ribbon(q, 0.15, p => (p === q[0] ? za : zb), M.line).geometry); } }
+  if (dashes.length) G('flyover').add(new THREE.Mesh(mergeGeometries(dashes), M.line));
+}
+
+await step('Building bridge & arches…', 45);
+// ------------------------------------------------------------------ rail over-bridge: deck, piers, arches (drawing + photos)
+{
+  const deck = D.deck, SOF = DECK - 1.8;
+  G('bridge').add(polyMesh(deck, [], () => SOF, M.conc));
+  for (let i = 0; i < deck.length; i++) G('bridge').add(strip([deck[i], deck[(i + 1) % deck.length]], () => SOF, () => DECK + 0.04, M.fascia, 3.5));
+  const [rA, rB] = D.ribs;
+  for (const r of [rA, rB]) {           // parapet: precast grey concrete panels on a blue kerb beam (Street View)
+    G('bridge').add(strip(r, () => DECK, () => DECK + 1.6, M.panel, 2.4));
+    // road side (photos 44-56): low black/white kerb ~0.6 m with a brown-framed chain-link fence ~1.5 m on top
+    G('bridge').add(strip(offsetLine(r, .25), () => DECK, () => DECK + .6, M.barrier, 1.6));
+    G('bridge').add(strip(offsetLine(r, .25), () => DECK + .6, () => DECK + 2.1, M.fence, 2.4));
+    G('bridge').add(ribbon(offsetLine(r, .25), .08, DECK + 2.1, M.steel));
+    const n = Math.round(Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]) / 2.4), posts = [];
+    for (let i = 0; i <= n; i++) posts.push(new THREE.BoxGeometry(.12, 2.2, .12).translate(...W(lerp(...offsetLine(r, .25).slice(0, 2), i / n), DECK + 1.1).toArray()));
+    G('bridge').add(shadow(new THREE.Mesh(mergeGeometries(posts), M.steel)));
+  }
+  const mid = [lerp(rA[0], rB[0], .5), lerp(rA[1], rB[1], .5)];
+  G('bridge').add(strip(offsetLine(mid, .3), () => DECK, () => DECK + .6, M.barrier, 1.2));
+  G('bridge').add(strip(offsetLine(mid, -.3), () => DECK, () => DECK + .6, M.barrier, 1.2));
+  // arches: each rib carries two spans (split at the centre pier), blue / white blocks, hangers, cross beam at each crown
+  const RISE = A.archRise, SEG = 48, crowns = [[], []];
+  [rA, rB].forEach((r, k) => {
+    const ts = D.ribT[k];
+    for (let s = 0; s < ts.length - 1; s++) {
+      const P = t => W(lerp(r[0], r[1], ts[s] + (ts[s + 1] - ts[s]) * t), DECK + 0.9 + RISE * 4 * t * (1 - t));
+      for (let i = 0; i < SEG; i++) { const p = P(i / SEG), q = P((i + 1) / SEG), m = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.5, p.distanceTo(q) + .02), (i >> 1) % 2 ? M.archW : M.arch)); m.position.copy(p).lerp(q, .5); m.lookAt(q); G('bridge').add(tg(m, `arch-R${k + 1}-S${s + 1}`)); }
+      for (let j = 1; j < 8; j++) { const t = j / 8, top = P(t), h = top.y - DECK - .7; if (h < .8) continue; const m = shadow(new THREE.Mesh(new THREE.BoxGeometry(.6, h, .6), j % 2 ? M.hanger : M.arch)); m.position.set(top.x, DECK + h / 2, top.z); G('bridge').add(tg(m, `hang-S${s + 1}`)); }
+      crowns[k].push(P(.5));
+    }
+  });
+  // diagonal portal braces between the two ribs either side of each crown (Street View)
+  for (let s = 0; s < D.ribT[0].length - 1; s++) for (const [t1, t2] of [[.3, .42], [.7, .58]]) {
+    const Pk = (k, t) => { const r = k ? rB : rA, ts = D.ribT[k]; return W(lerp(r[0], r[1], ts[s] + (ts[s + 1] - ts[s]) * t), DECK + 0.9 + RISE * 4 * t * (1 - t)); };
+    for (const [a, b] of [[Pk(0, t1), Pk(1, t2)], [Pk(1, t1), Pk(0, t2)]]) { const m = shadow(new THREE.Mesh(new THREE.BoxGeometry(.5, .7, a.distanceTo(b)), M.fascia)); m.position.copy(a).lerp(b, .5); m.lookAt(b); G('bridge').add(tg(m, `hang-S${s + 1}`)); }
+  }
+  crowns[0].forEach((p, s) => { const q = crowns[1][s]; if (!q) return; const len = p.distanceTo(q), g = new THREE.Group(), n = 12;
+    for (let i = 0; i < n; i++) { const m = shadow(new THREE.Mesh(new THREE.BoxGeometry(.6, .9, len / n + .02), M.fascia)); m.position.z = -len / 2 + (i + .5) * len / n; g.add(m); }
+    g.position.copy(p).lerp(q, .5); g.position.y += .3; g.lookAt(q.x, q.y + .3, q.z); G('bridge').add(tg(g, `hang-S${s + 1}`)); });
+  // bridge piers / abutments from the drawing (Culvert / Concrete Structure strips)
+  D.piers.forEach((pr, pi) => { const pid_ = `bpier-${pi + 1}`;
+    if (pr.kind === 'abutment') { G('piers').add(tg(prism(pr.poly, 0, SOF, M.pier), pid_)); return; }
+    G('piers').add(tg(prism(pr.poly, SOF - 1.0, SOF, M.conc), pid_));                           // pier cap
+    const pts = pr.poly; let best = [0, 1], bl = 0;                                     // long axis of the strip
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const l = Math.hypot(pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]); if (l > bl) { bl = l; best = [i, j]; } }
+    const a = pts[best[0]], b = pts[best[1]], c = [pr.poly.reduce((s, p) => s + p[0], 0) / pts.length, pr.poly.reduce((s, p) => s + p[1], 0) / pts.length];
+    const ux = (b[0] - a[0]) / bl, uy = (b[1] - a[1]) / bl, n = Math.max(2, Math.round(bl / 9));
+    for (let i = 0; i < n; i++) { const t = (i + .5) / n - .5, p = [c[0] + ux * bl * t * .92, c[1] + uy * bl * t * .92];
+      const col = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.7, SOF - 1.0, 1.7), M.pier)); col.position.copy(W(p, (SOF - 1.0) / 2)); G('piers').add(tg(col, pid_)); }
+  });
+}
+// box underpass walls (Span layer) where the loop tail passes under the junction
+for (const m of D.boxSlab || []) G('piers').add(tg(triMesh(m, M.conc, 0), 'box'));
+for (const w of D.boxWalls || []) G('piers').add(tg(strip(w, () => 0, () => D.boxTop || 4, M.bw, 3.2), 'box'));   // box underpass side walls (photo 36)
+
+// SE ramp viaduct: hammerhead piers (site photos), abutment where it meets the retaining-wall part
+function hammerPier(h, white) {
+  // Street View: a wide flat wall-column (blue / white stripes), short chamfered cap arms, bearing plinths, deck slab overhangs beyond the cap
+  const g = new THREE.Group(), deckD = 1.0, capD = 1.0, colH = Math.max(1, h.top - deckD - .25 - capD), w = h.w, cw = Math.max(3.2, w * .55), capW = Math.min(w - 1.6, cw + 1.8), t = 1.3;
+  const col = shadow(new THREE.Mesh(new THREE.BoxGeometry(cw, colH, t), white ? M.pierW : M.pier)); col.position.y = colH / 2; g.add(col);
+  const sh = new THREE.Shape([[-cw / 2, 0], [cw / 2, 0], [capW / 2, capD * .55], [capW / 2, capD], [-capW / 2, capD], [-capW / 2, capD * .55]].map(([x, y]) => new THREE.Vector2(x, y)));
+  const cg = new THREE.ExtrudeGeometry(sh, { depth: t + .3, bevelEnabled: false }); cg.translate(0, colH, -(t + .3) / 2);
+  g.add(shadow(new THREE.Mesh(cg, white ? M.pierW : M.pier)));
+  // drain down-pipe on the column face, plus a pipe along the cap (Street View 21-23)
+  const dp = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, colH + capD, 8), M.pipe); dp.position.set(cw / 2 - .35, (colH + capD) / 2, t / 2 + .12); g.add(dp);
+  const cp = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, capW, 8), M.pipe); cp.rotation.z = Math.PI / 2; cp.position.set(0, colH + capD - .2, t / 2 + .3); g.add(cp);
+  const nb = Math.max(2, Math.round(capW / 1.8)); for (let i = 0; i < nb; i++) { const bear = shadow(new THREE.Mesh(new THREE.BoxGeometry(.9, .25, .9), M.conc)); bear.position.set(-capW / 2 + .6 + i * (capW - 1.2) / (nb - 1), colH + capD + .125, 0); g.add(bear); }
+  g.position.copy(W(h.p)); g.rotation.y = h.a + Math.PI / 2; return g;
+}
+D.hammer.forEach((h, i) => G('piers').add(tg(hammerPier(h, i % 3 === 1), `vpier-${i + 1}`)));
+if (D.abut) { const a = D.abut, m = shadow(new THREE.Mesh(new THREE.BoxGeometry(a.w, a.top, .8), M.wall)); m.position.copy(W(a.p, a.top / 2)); m.rotation.y = a.a + Math.PI / 2; G('piers').add(tg(m, 'vabut')); }
+(D.abuts || []).forEach((a, i_) => { const m = shadow(new THREE.Mesh(new THREE.BoxGeometry(a.w, a.top, .8), M.wall)); m.position.copy(W(a.p, a.top / 2)); m.rotation.y = a.a + Math.PI / 2; G('piers').add(tg(m, `vabut-${i_ + 1}`)); });
+
+// ------------------------------------------------------------------ CLEARANCE: no tree stands under the flyover, within 4 m of its edges (deck
+// overhang, crash-barrier and pier zone), or inside the loop (bare ground, Google Maps). The twin's surveyed trees there are taken out.
+{
+  const C = 1.0, occ = new Set(), key = (i, j) => i * 100003 + j;
+  const markPoly = r => { const xs = r.map(q => q[0]), ys = r.map(q => q[1]);
+    for (let x = Math.floor(Math.min(...xs)); x <= Math.ceil(Math.max(...xs)); x++) for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++)
+      if (inPoly([x + .5, y + .5], r)) occ.add(key(x, y)); };
+  for (const m of D.elevated || []) for (let k = 0; k < m.i.length; k += 3) markPoly([m.v[m.i[k]], m.v[m.i[k + 1]], m.v[m.i[k + 2]]]);
+  for (const r of [D.deck, D.loopInner]) if (r && r.length > 2) markPoly(r);
+  const near = (x, y, R = 4) => { const i0 = Math.floor(x / C), j0 = Math.floor(y / C); for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) if (occ.has(key(i0 + i, j0 + j))) return true; return false; };
+  const M4 = new THREE.Matrix4(), P = new THREE.Vector3(), Z = new THREE.Matrix4().makeScale(0, 0, 0);
+  const clearTrees = () => { let n = 0; (TW.groups && TW.groups.trees || TW.scene).traverse(o => { if (!o.isInstancedMesh) return; let ch = false;
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); if (M4.elements[0] === 0 && M4.elements[5] === 0 && M4.elements[10] === 0) continue;
+        P.setFromMatrixPosition(M4); if (near(P.x, -P.z)) { o.setMatrixAt(i, Z); ch = true; n++; } }
+      if (ch) o.instanceMatrix.needsUpdate = true; }); return n; };
+  let nT = clearTrees(); setTimeout(() => { nT += clearTrees(); console.log('trees cleared from under / beside the flyover:', nT); }, 4000);
+}
+
+// ------------------------------------------------------------------ TODAY'S SITE: two drawings fused. The ground (roads, medians, footpaths,
+// buildings, trees, railway) is the twin built from "Plan atgrade" alone (projects/existing-road-atgrade, tools/build_twin.py
+// --existing-only: no proposed deck, piers or reserved alignments); the existing ROB, ramps, loop, box underpass and poles on it
+// come from "Utility Details". (1) any proposed layer the viewer remembers is kept off; (2) the loop tail (at grade, through the
+// box) is drawn from Utility Details with white edge lines; (3) twin vehicles never drive under today's ramps and loop;
+// (4) traffic on today's flyover follows the drawing's three drive routes at their drawn levels, keeping left.
+{
+  const keepOff = () => { const tp = FD.getElementById('tProp'); if (tp && tp.checked) { tp.checked = false; tp.dispatchEvent(new FW.Event('change')); } };
+  keepOff(); setInterval(keepOff, 1000);
+  // vehicles stand still on this page (user, 06-12-2026: "make vehicles not move"): the twin's traffic engine is frozen once it exists
+  const freeze = () => { const t = FW.__traffic; if (t && !t.__frozen) { t.__frozen = true; setTimeout(() => { t.update = () => {}; }, 2500); } return !!(t && t.__frozen); };   // after a first placement
+  if (!freeze()) { const fi = setInterval(() => { if (freeze()) clearInterval(fi); }, 500); }
+  // (2) loop tail road surface + edge lines 0.3 m in (the twin's edge rule)
+  { const polys = (D.tail || []).filter(r => r.outer && r.outer.length > 2);
+    const gs = polys.map(r => { const sh = new THREE.Shape(r.outer.map(p => new THREE.Vector2(p[0], p[1]))); for (const h of r.holes || []) sh.holes.push(new THREE.Path(h.map(p => new THREE.Vector2(p[0], p[1]))));
+      const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); g.translate(0, 0.08, 0); const P = g.attributes.position, uv = [];
+      for (let i = 0; i < P.count; i++) uv.push(P.getX(i) / 8, P.getZ(i) / 8); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return g.index ? g.toNonIndexed() : g; });
+    if (gs.length) { const m = shadow(new THREE.Mesh(mergeGeometries(gs), new THREE.MeshStandardMaterial({ map: T.asphalt, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -3 })), false, true); m.name = 'loopTail'; G('today').add(m); }
+    const v = [], area = r => { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
+    for (const r of polys) { const s = Math.sign(area(r.outer));
+      for (let i = 0; i < r.outer.length; i++) { const a = r.outer[i], b = r.outer[(i + 1) % r.outer.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 0.5) continue;
+        const dx = (b[0] - a[0]) / L, dy = (b[1] - a[1]) / L, nx = -dy * s, ny = dx * s, y = 0.1;
+        const A1 = [a[0] + nx * 0.3, a[1] + ny * 0.3], A2 = [a[0] + nx * 0.45, a[1] + ny * 0.45], B1 = [b[0] + nx * 0.3, b[1] + ny * 0.3], B2 = [b[0] + nx * 0.45, b[1] + ny * 0.45];
+        v.push(A1[0], y, -A1[1], A2[0], y, -A2[1], B1[0], y, -B1[1], A2[0], y, -A2[1], B2[0], y, -B2[1], B1[0], y, -B1[1]); } }
+    if (v.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
+      G('today').add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#f2f0e8', side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -5 }))); } }
+
+  // (3) twin vehicles: none on a proposed deck or under today's ramps and loop
+  const ring3 = (r, u) => { const o = []; for (let i = 0; i + 1 < r.length; i += 3) o.push([r[i] / u, r[i + 1] / u]); return o; };
+  const TO = TW.D.meta.utmOrigin || TW.D.meta.origin;   // twin-local metres = this page's coordinates (shifted above)
+  const deckPolys = (TW.D.structures || []).filter(s => s.name === 'proposed').flatMap(s => s.polys.map(p => ring3(p[0], s.u || 10)));
+  const oldDecks = (TW.D.structures || []).filter(s => s.name === 'flyover').flatMap(s => s.polys.map(p => ring3(p[0], s.u || 10)));
+  const bbOf = r => r.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [1e9, 1e9, -1e9, -1e9]);
+  const withBB = L => L.map(r => ({ r, b: bbOf(r) })), inAny = (L, x, y) => L.some(({ r, b }) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && inPoly([x, y], r));
+  const PD = withBB(deckPolys), OD = withBB(oldDecks);
+  const FOOT = withBB([...(D.elements || []).filter(e => e.poly && ['ramp', 'loop', 'vdeck', 'box'].includes(e.type)).flatMap(e => e.poly), ...(D.loopInner ? [D.loopInner] : [])]);
+  const blocked = (x, y, h) => h > 1.2 ? (inAny(PD, x, y) && !inAny(OD, x, y)) : inAny(FOOT, x, y);
+  const Z0 = new THREE.Matrix4().makeScale(0, 0, 0), m4 = new THREE.Matrix4(), pv = new THREE.Vector3();
+  const vehMeshes = () => { const out = []; for (const f of FW.__fleets || []) (f.group || f).traverse?.(o => { if (o.isInstancedMesh) out.push(o); }); return out; };
+
+  // (4) traffic on today's flyover: the drawing's drive routes [x, y, level], both directions, 30 m apart, keeping left (1.75 m)
+  const routes = Object.values(D.routes || {}).filter(r => r.length > 1).map(r => { const c = [0]; for (let i = 1; i < r.length; i++) c.push(c[i - 1] + Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1])); return { r, c, L: c[c.length - 1] }; });
+  const cars = [];   // no vehicles on the flyovers (user, 06-12-2026); the drive routes stay for the Drive view   // parked: vehicles do not move on this page (user, 06-12-2026)
+  const carGeo = mergeGeometries([new THREE.BoxGeometry(4.2, 0.9, 1.75).translate(0, 0.65, 0), new THREE.BoxGeometry(2.2, 0.7, 1.55).translate(-0.2, 1.45, 0)].map(g => { g.deleteAttribute('uv'); return g.toNonIndexed(); }));
+  const carIM = new THREE.InstancedMesh(carGeo, new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.35 }), Math.max(1, cars.length));
+  const CC = ['#e8e8e8', '#202326', '#9aa3ad', '#b3261e', '#1f4e8c', '#f2f2ee', '#5b6770', '#e0b400'], cc = new THREE.Color();
+  cars.forEach((c, i) => carIM.setColorAt(i, cc.set(CC[i % CC.length]))); carIM.castShadow = true; carIM.frustumCulled = false; carIM.count = cars.length; carIM.visible = false; G('today').add(carIM);
+  const at = (R, s) => { s = Math.max(0, Math.min(R.L - 0.01, s)); let i = 1; while (i < R.c.length - 1 && R.c[i] < s) i++; const a = R.r[i - 1], b = R.r[i], u = (s - R.c[i - 1]) / ((R.c[i] - R.c[i - 1]) || 1);
+    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, (a[2] || 0) + ((b[2] || 0) - (a[2] || 0)) * u, Math.atan2(b[1] - a[1], b[0] - a[0])]; };
+  const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1); let tPrev = performance.now();
+  const prevBR = scene.onBeforeRender;
+  scene.onBeforeRender = function (...a) {
+    if (prevBR) prevBR.apply(this, a);
+    const now = performance.now(), dt = Math.min(0.1, (now - tPrev) / 1000); tPrev = now;
+    for (const im of vehMeshes()) { let ch = false;
+      for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); if (m4.elements[0] === 0 && m4.elements[5] === 0) continue; pv.setFromMatrixPosition(m4);
+        if (blocked(pv.x, -pv.z, pv.y)) { im.setMatrixAt(i, Z0); ch = true; } }
+      if (ch) im.instanceMatrix.needsUpdate = true; }
+    cars.forEach((c, i) => { c.s += c.v * dt; if (c.s > c.R.L) c.s -= c.R.L;
+      const s = c.dir > 0 ? c.s : c.R.L - c.s, p = at(c.R, s), yaw = p[3] + (c.dir > 0 ? 0 : Math.PI), ox = -Math.sin(yaw) * 1.75, oy = Math.cos(yaw) * 1.75;   // left of travel
+      m4.compose(pv.set(p[0] + ox, p[2] + 0.05, -(p[1] + oy)), q.setFromAxisAngle(up, yaw), one); carIM.setMatrixAt(i, m4); });
+    carIM.instanceMatrix.needsUpdate = true;
+  };
+  console.log('site of today: ground from Plan atgrade, flyover from Utility Details, flyover cars', cars.length);
+}
+
+// ------------------------------------------------------------------ electric poles
+{
+  const shaft = new THREE.CylinderGeometry(.11, .17, 9, 8).translate(0, 4.5, 0);
+  const arm = new THREE.BoxGeometry(1.8, .12, .12).translate(0, 8.4, 0);
+  const ins = mergeGeometries([-.8, 0, .8].map(x => new THREE.CylinderGeometry(.05, .07, .3, 6).translate(x, 8.62, 0)));
+  const dummy = new THREE.Object3D();
+  for (const [g, m] of [[shaft, mat({ color: '#c9c6bd' })], [arm, mat({ color: '#5a5a58', metalness: .4 })], [ins, mat({ color: '#e8e0cc' })]]) {
+    const im = new THREE.InstancedMesh(g, m, D.poles.length); im.castShadow = true;
+    D.poles.forEach((p, i) => { dummy.position.copy(W(p.p, p.z)); dummy.rotation.y = (i * .7) % Math.PI; dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+    G('poles').add(im);
+  }
+  const wpos = [];
+  D.poles.forEach((p, i) => { const q = D.poles[i + 1]; if (!q) return; const d = Math.hypot(q.p[0] - p.p[0], q.p[1] - p.p[1]); if (d > 60 || d < 3) return;
+    for (const off of [-.8, .8]) { let prev = null; for (let k = 0; k <= 8; k++) { const t = k / 8, sag = Math.sin(Math.PI * t) * d * .012; const v = W(lerp(p.p, q.p, t), p.z + (q.z - p.z) * t + 8.6 - sag); v.x += off * .2; if (prev) wpos.push(prev.x, prev.y, prev.z, v.x, v.y, v.z); prev = v; } } });
+  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wpos, 3));
+  G('poles').add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: '#2b2b2b' })));
+  const pick = new THREE.InstancedMesh(new THREE.CylinderGeometry(.8, .8, 9.5, 6).translate(0, 4.75, 0), new THREE.MeshBasicMaterial({ visible: false }), D.poles.length);
+  D.poles.forEach((p, i) => { dummy.position.copy(W(p.p, p.z)); dummy.rotation.set(0, 0, 0); dummy.updateMatrix(); pick.setMatrixAt(i, dummy.matrix); });
+  pick.name = 'pick'; G('poles').add(pick);
+}
+
+// ------------------------------------------------------------------ UI: KPIs, layers
+const LAY = [['flyover', 'Ramps, loop & walls', '#8ea7c9', 1], ['bridge', 'Rail over-bridge & arches', '#7fa3d0', 1], ['piers', 'Piers & box underpass', '#e3e5ec', 1],
+  ['poles', 'Electric poles', '#c9c6bd', 1]];
+$('layers').innerHTML = LAY.map(([k, n, c, on]) => `<div class="row"><label for="ly-${k}">${n}</label><label class="sw"><input type="checkbox" id="ly-${k}" ${on ? 'checked' : ''} data-k="${k}"><span></span></label></div>`).join('');
+$('layers').onchange = e => { const k = e.target.dataset.k; if (k) groups[k].visible = e.target.checked; };
+for (const [k, , , on] of LAY) if (groups[k]) groups[k].visible = !!on;
+
+function resize() {}   // the twin sizes its own canvas
+addEventListener('resize', resize); resize();
+
+// ------------------------------------------------------------------ camera moves
+let fly = null, mode = 'orbit', drive = null;
+function goTo(pos, tgt, ms = 1100) { setMode('orbit'); fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), ms }; }
+const [rA, rB] = D.ribs;
+const axis = new THREE.Vector3().subVectors(W(lerp(rA[1], rB[1], .5)), W(lerp(rA[0], rB[0], .5))).normalize();
+const side = new THREE.Vector3(axis.z, 0, -axis.x);
+const loopC = D.loopInner ? W([D.loopInner.reduce((s, p) => s + p[0], 0) / D.loopInner.length, D.loopInner.reduce((s, p) => s + p[1], 0) / D.loopInner.length]) : bc;
+const hm = D.hammer[Math.floor(D.hammer.length / 2)];
+const hp = hm ? W(hm.p) : bc, hdir = hm ? new THREE.Vector3(Math.cos(hm.a), 0, -Math.sin(hm.a)) : axis, hperp = new THREE.Vector3(hdir.z, 0, -hdir.x);
+const loopR = Object.entries(D.routes).find(([k]) => k.startsWith('Loop'))?.[1];
+const VIEWS = {
+  'Bird view': () => goTo(bc.clone().add(new THREE.Vector3(-150, 120, 150)), bc.clone()),
+  'Arches': () => goTo(bc.clone().add(side.clone().multiplyScalar(48)).setY(13), bc.clone().setY(DECK + 3)),
+  'Bridge deck': () => goTo(W(lerp(rA[0], rB[0], .5), DECK + 1.7).add(axis.clone().multiplyScalar(-10)), W(lerp(rA[1], rB[1], .5), DECK + 4)),
+  'Loop & box': () => goTo(loopC.clone().add(new THREE.Vector3(-55, 32, 48)), loopC.clone().setY(3)),
+  'Under the bridge': () => goTo(bc.clone().add(side.clone().multiplyScalar(-40)).setY(1.7), bc.clone().setY(DECK - 1)),
+  'SE viaduct': () => goTo(hp.clone().add(hperp.clone().multiplyScalar(-24)).add(hdir.clone().multiplyScalar(-14)).setY(1.8), hp.clone().add(hdir.clone().multiplyScalar(6)).setY(4)),
+  'Box underpass': () => { if (!loopR) return; const a = loopR[loopR.length - 14], b = loopR[loopR.length - 1]; goTo(W(a, 2.2), W(b, 2.5)); },
+  'Top': () => goTo(bc.clone().setY(480).add(new THREE.Vector3(0, 0, .01)), bc.clone()),
+  'Whole corridor': () => goTo(bc.clone().add(new THREE.Vector3(-130, 1500, 1133)), bc.clone().add(new THREE.Vector3(-30, 0, 283))),
+};
+if (!D.loopInner) { delete VIEWS['Loop & box']; delete VIEWS['Box underpass']; }   // flyover from OSM: no loop, no box underpass
+$('views').innerHTML = Object.keys(VIEWS).map(k => `<button data-v="${k}">${k}</button>`).join('');
+$('views').onclick = e => { const v = e.target.dataset.v; if (v) { stopDrive(); VIEWS[v](); } };
+$('fitBtn').onclick = () => { stopDrive(); VIEWS['Bird view'](); };
+$('topBtn').onclick = () => { stopDrive(); VIEWS['Top'](); };
+
+// ------------------------------------------------------------------ walk mode (eye height on the road surface)
+const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
+const surfaces = () => [...G('flyover').children.filter(m => m.isMesh), ...G('bridge').children.filter(m => m.isMesh)];
+function levelAt(x, z, fromY = 60) { ray.set(new THREE.Vector3(x, fromY, z), down); ray.far = 200; const h = ray.intersectObjects(surfaces(), false)[0]; return h ? h.point.y : 0; }
+let yaw = 0, pitch = 0, eye = 1.6;
+function setMode(m) {
+  mode = m; controls.enabled = m === 'orbit'; controls.update = m === 'orbit' ? UPD0 : () => false;
+  $('orbitBtn').classList.toggle('on', m === 'orbit'); $('walkBtn').classList.toggle('on', m === 'walk'); $('driveMode').classList.toggle('on', m === 'drive');
+  $('hint').hidden = m === 'orbit'; $('hint').textContent = m === 'walk' ? 'Walk mode – drag to look, arrows / WASD to walk, Shift to run, Esc to exit' : m === 'drive' ? 'Driving – Esc or Space to stop' : '';
+  $('keys').innerHTML = m === 'orbit'
+    ? `<b>Mouse</b> — left-drag rotate · right-drag pan · wheel zoom · double-click fly to point · click anywhere for lat/lon &amp; Google Maps<br><b>Keys</b> <span class="k">←↑↓→</span>/<span class="k">WASD</span> move · <span class="k">Q</span><span class="k">E</span> rotate · <span class="k">R</span><span class="k">F</span> tilt · <span class="k">+</span><span class="k">−</span> zoom · <span class="k">PgUp</span><span class="k">PgDn</span> up/down · <span class="k">T</span> top · <span class="k">Home</span> fit · <span class="k">V</span> walk · <span class="k">G</span> Google Maps · <span class="k">Shift</span>+<span class="k">G</span> Street View`
+    : `<b>Mouse</b> — drag to look around · wheel to change eye height<br><b>Keys</b> <span class="k">↑</span><span class="k">↓</span>/<span class="k">W</span><span class="k">S</span> walk · <span class="k">←</span><span class="k">→</span>/<span class="k">A</span><span class="k">D</span> turn · <span class="k">Q</span><span class="k">E</span> sidestep · <span class="k">Shift</span> run · <span class="k">Esc</span>/<span class="k">O</span> orbit · <span class="k">G</span> Google Maps`;
+}
+function enterWalk(at) {
+  stopDrive(); fly = null;
+  const p = at || controls.target.clone(); const dir = new THREE.Vector3(); camera.getWorldDirection(dir); yaw = Math.atan2(-dir.x, -dir.z); pitch = 0;
+  camera.position.set(p.x, levelAt(p.x, p.z) + eye, p.z); setMode('walk'); renderer.domElement.focus();
+}
+$('walkBtn').onclick = () => enterWalk();
+$('orbitBtn').onclick = () => { stopDrive(); exitWalk(); };
+function exitWalk() { if (mode === 'orbit') return; const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize(); controls.target.copy(camera.position).add(f.multiplyScalar(20)).setY(Math.max(0, camera.position.y - 2)); camera.up.set(0, 1, 0); setMode('orbit'); }
+
+// ------------------------------------------------------------------ keyboard
+const keys = new Set();
+const onKeyDown = e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const k = e.key.toLowerCase();
+  if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'pageup', 'pagedown'].includes(k)) e.preventDefault();
+  if (k === 'escape') { stopDrive(); exitWalk(); return; }
+  if (k === ' ' && drive) { stopDrive(); return; }
+  if (k === 'v') { mode === 'walk' ? exitWalk() : enterWalk(); return; }
+  if (k === 'o') { stopDrive(); exitWalk(); return; }
+  if (k === 'g') { const p = geoLast || (mode === 'orbit' ? controls.target : camera.position); const [la, lo] = llOf(p); open(e.shiftKey ? gsv(la, lo, camHeading()) : gmaps(la, lo), '_blank', 'noopener'); return; }
+  if (mode === 'orbit') { if (k === 't') return VIEWS['Top'](); if (k === 'home') return VIEWS['Bird view'](); }
+  keys.add(k);
+};
+addEventListener('keydown', onKeyDown);
+FW.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; onKeyDown(e); e.stopImmediatePropagation(); }, true);
+for (const w of [window, FW]) { w.addEventListener('keyup', e => { keys.delete(e.key.toLowerCase()); if (w === FW) e.stopImmediatePropagation(); }, true); w.addEventListener('blur', () => keys.clear()); }
+const has = (...ks) => ks.some(k => keys.has(k));
+function keyMove(dt) {
+  if (!keys.size) return;
+  const run = keys.has('shift') ? 3 : 1;
+  if (mode === 'orbit') {
+    const off = new THREE.Vector3().subVectors(camera.position, controls.target), dist = off.length();
+    const fwd = new THREE.Vector3(-off.x, 0, -off.z).normalize(), right = new THREE.Vector3(-fwd.z, 0, fwd.x), sp = Math.max(8, dist * .9) * dt * run, mv = new THREE.Vector3();
+    if (has('arrowup', 'w')) mv.add(fwd); if (has('arrowdown', 's')) mv.sub(fwd); if (has('arrowright', 'd')) mv.add(right); if (has('arrowleft', 'a')) mv.sub(right);
+    if (mv.lengthSq()) { mv.normalize().multiplyScalar(sp); camera.position.add(mv); controls.target.add(mv); }
+    const sph = new THREE.Spherical().setFromVector3(off);
+    if (has('q')) sph.theta += 1.2 * dt; if (has('e')) sph.theta -= 1.2 * dt;
+    if (has('r')) sph.phi = Math.max(.05, sph.phi - .8 * dt); if (has('f')) sph.phi = Math.min(Math.PI * .495, sph.phi + .8 * dt);
+    if (has('+', '=')) sph.radius = Math.max(2, sph.radius * (1 - 1.5 * dt)); if (has('-', '_')) sph.radius = Math.min(4000, sph.radius * (1 + 1.5 * dt));
+    if (has('pageup')) { camera.position.y += sp; controls.target.y += sp; } if (has('pagedown')) { const d = Math.min(sp, controls.target.y); camera.position.y -= d; controls.target.y -= d; }
+    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));
+  } else if (mode === 'walk') {
+    const sp = 6 * dt * run, f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), r = new THREE.Vector3(-f.z, 0, f.x);
+    if (has('arrowleft', 'a')) yaw += 1.6 * dt; if (has('arrowright', 'd')) yaw -= 1.6 * dt;
+    const mv = new THREE.Vector3(); if (has('arrowup', 'w')) mv.add(f); if (has('arrowdown', 's')) mv.sub(f); if (has('e')) mv.add(r); if (has('q')) mv.sub(r);
+    if (mv.lengthSq()) { mv.normalize().multiplyScalar(sp); camera.position.x += mv.x; camera.position.z += mv.z; }
+    if (has('r')) pitch = Math.min(1.2, pitch + dt); if (has('f')) pitch = Math.max(-1.2, pitch - dt);
+  }
+}
+// walk mode mouse look + wheel eye height
+let drag = null;
+renderer.domElement.addEventListener('pointerdown', e => { if (mode === 'walk') { drag = [e.clientX, e.clientY]; renderer.domElement.setPointerCapture(e.pointerId); } });
+renderer.domElement.addEventListener('pointermove', e => { if (mode === 'walk' && drag) { yaw -= (e.clientX - drag[0]) * .004; pitch = Math.max(-1.3, Math.min(1.3, pitch - (e.clientY - drag[1]) * .004)); drag = [e.clientX, e.clientY]; } });
+renderer.domElement.addEventListener('pointerup', () => drag = null);
+renderer.domElement.addEventListener('wheel', e => { if (mode === 'walk') { e.preventDefault(); eye = Math.max(1.2, Math.min(40, eye * (e.deltaY > 0 ? 1.1 : 0.9))); } }, { passive: false });
+// double-click: fly to the clicked point (orbit) / jump there (walk)
+renderer.domElement.addEventListener('dblclick', e => { e.stopImmediatePropagation();
+  const r = renderer.domElement.getBoundingClientRect(), m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(m, camera); ray.far = Infinity; const h = ray.intersectObjects([ROOT], true).find(x => x.object.visible && x.object.name !== 'pick') || (() => { const p = new THREE.Vector3(); return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) ? { point: p } : null; })();
+  if (!h) return; if (mode === 'walk') { camera.position.set(h.point.x, levelAt(h.point.x, h.point.z) + eye, h.point.z); return; }
+  const off = new THREE.Vector3().subVectors(camera.position, controls.target).multiplyScalar(.45); goTo(h.point.clone().add(off), h.point.clone(), 700);
+}, true);
+
+// ------------------------------------------------------------------ drive along a route (eye 1.5 m above the road)
+$('routeSel').innerHTML = Object.keys(D.routes).map(k => `<option>${esc(k)}</option>`).join('');
+$('spd').oninput = () => $('spdV').textContent = Math.round($('spd').value * 3.6) + ' km/h'; $('spd').oninput();
+function stopDrive() { if (!drive) return; drive = null; $('driveBtn').textContent = '▶ Drive'; exitWalk(); }
+$('driveBtn').onclick = () => {
+  if (drive) return stopDrive();
+  const r = D.routes[$('routeSel').value], L = [0]; for (let i = 1; i < r.length; i++) L.push(L[i - 1] + Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]));
+  drive = { r, L, d: 0 }; fly = null; setMode('drive'); $('driveBtn').textContent = '■ Stop';
+};
+const along = (dv, d) => { const { r, L } = dv; d = Math.max(0, Math.min(L.at(-1), d)); let i = 1; while (i < L.length - 1 && L[i] < d) i++; const t = (d - L[i - 1]) / ((L[i] - L[i - 1]) || 1), a = r[i - 1], b = r[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+
+// ------------------------------------------------------------------ geo coordinates (UTM 43N -> WGS84) + Google Maps
+function utmToLatLon(E, N, zone = 43) {
+  const a = 6378137, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+  const x = E - 500000, M = N / k0;
+  const mu = M / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256));
+  const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+  const p1 = mu + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + (21 * e1 * e1 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu) + (151 * e1 ** 3 / 96) * Math.sin(6 * mu) + (1097 * e1 ** 4 / 512) * Math.sin(8 * mu);
+  const C1 = ep2 * Math.cos(p1) ** 2, T1 = Math.tan(p1) ** 2, N1 = a / Math.sqrt(1 - e2 * Math.sin(p1) ** 2), R1 = a * (1 - e2) / (1 - e2 * Math.sin(p1) ** 2) ** 1.5, Dd = x / (N1 * k0);
+  const lat = p1 - (N1 * Math.tan(p1) / R1) * (Dd * Dd / 2 - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * Dd ** 4 / 24 + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * Dd ** 6 / 720);
+  const lon = (Dd - (1 + 2 * T1 + C1) * Dd ** 3 / 6 + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * Dd ** 5 / 120) / Math.cos(p1);
+  return [lat * 180 / Math.PI, (zone - 1) * 6 - 180 + 3 + lon * 180 / Math.PI];
+}
+const GS = D.meta.geoShift || [0, 0];                               // geo correction (m) from project geoAnchor
+const llOf = v => utmToLatLon(v.x + OX + GS[0], -v.z + OY + GS[1]);                 // three.js point -> [lat, lon]
+const gmaps = (lat, lon) => `https://www.google.com/maps?q=${lat.toFixed(7)},${lon.toFixed(7)}`;
+const gsv = (lat, lon, hd = 0) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat.toFixed(7)},${lon.toFixed(7)}&heading=${Math.round(hd)}`;
+const camHeading = () => { const d = new THREE.Vector3(); camera.getWorldDirection(d); return (Math.atan2(d.x, -d.z) * 180 / Math.PI + 360) % 360; };
+function geoRows(lat, lon, E, N, extra = '') {
+  return `<dt>Lat / Lon</dt><dd class="num">${lat.toFixed(7)}, ${lon.toFixed(7)}</dd><dt>Easting / Northing</dt><dd class="num">${E.toFixed(2)} / ${N.toFixed(2)}</dd>${extra}
+  <dt>Google</dt><dd><a href="${gmaps(lat, lon)}" target="_blank" rel="noopener">Maps ↗</a> · <a href="${gsv(lat, lon, camHeading())}" target="_blank" rel="noopener">Street View ↗</a> · <a href="#" data-copy="${lat.toFixed(7)}, ${lon.toFixed(7)}">Copy</a></dd>`;
+}
+$('card').addEventListener('click', e => { const c = e.target.closest('[data-copy]'); if (!c) return; e.preventDefault(); navigator.clipboard?.writeText(c.dataset.copy); c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy', 1200); });
+function hitAt(e) { const r = renderer.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera); ray.far = Infinity;
+  return ray.intersectObjects([ROOT], true).find(x => x.object.visible && x.object.name !== 'pick') || null; }
+function hitGround(e) { const h = hitAt(e); if (h) return h.point; const p = new THREE.Vector3(); return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) ? p : null; }
+let geoLast = null;
+function showPoint(p) {
+  const [lat, lon] = llOf(p), E = p.x + OX + GS[0], N = -p.z + OY + GS[1];
+  $('card').innerHTML = `<div class="hd"><b>Location</b><button onclick="this.closest('#card').classList.remove('show')">×</button></div><dl>${geoRows(lat, lon, E, N, `<dt>Level</dt><dd>${p.y.toFixed(1)} m above ground</dd>`)}</dl>`;
+  $('card').classList.add('show');
+}
+renderer.domElement.addEventListener('pointermove', e => { if (e.buttons) return; const p = hitGround(e); if (!p) return; geoLast = p; const [lat, lon] = llOf(p);
+  $('coord').innerHTML = `${lat.toFixed(6)}, ${lon.toFixed(6)} <small>· ${p.y.toFixed(1)} m above ground · G opens Google Maps</small>`; });
+
+// ------------------------------------------------------------------ poles: search, hover, click
+const zn = z => String(z || '').replace(/\s*\(.*?\)/g, '');
+const label = p => `${p.k === 'ep_s' ? 'Electric pole (survey block)' : 'Electric pole'} · ${p.h}`;
+function showPole(i, focus) {
+  const p = D.poles[i];
+  $('card').innerHTML = `<div class="hd"><b>${esc(label(p))}</b><button onclick="this.closest('#card').classList.remove('show')">×</button></div><dl>
+  ${geoRows(...utmToLatLon(p.p[0] + OX + GS[0], p.p[1] + OY + GS[1]), p.p[0] + OX + GS[0], p.p[1] + OY + GS[1])}<dt>Stretch</dt><dd>${esc(zn(p.zone))}</dd>
+  <dt>Standing on</dt><dd>${p.z > .2 ? `Ramp, ${p.z.toFixed(1)} m up` : 'Ground'}</dd><dt>DXF handle</dt><dd>${esc(p.h)}</dd></dl>`;
+  $('card').classList.add('show');
+  if (focus) { const v = W(p.p, p.z + 4); goTo(v.clone().add(new THREE.Vector3(18, 12, 18)), v); }
+}
+$('q').oninput = () => { const q = $('q').value.trim().toLowerCase();
+  const hits = D.poles.map((p, i) => [p, i]).filter(([p]) => !q || `${p.h} ${zn(p.zone)}`.toLowerCase().includes(q)).slice(0, 80);
+  $('res').innerHTML = hits.map(([p, i]) => `<div data-i="${i}">${esc(p.h)}<small>${esc(zn(p.zone))}</small></div>`).join(''); };
+$('res').onclick = e => { const d = e.target.closest('[data-i]'); if (d) { stopDrive(); showPole(+d.dataset.i, true); } };
+$('q').oninput();
+const mouse = new THREE.Vector2();
+const hitPole = e => { const r = renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera); ray.far = Infinity;
+  const h = ray.intersectObject(ROOT.getObjectByName('pick'))[0]; return h ? h.instanceId : null; };
+let pdown = null;
+renderer.domElement.addEventListener('pointerdown', e => pdown = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => { if (mode === 'orbit' && pdown && Math.hypot(e.clientX - pdown[0], e.clientY - pdown[1]) < 4 && true) { const i = groups.poles.visible ? hitPole(e) : null; if (i != null) showPole(i); else { const p = hitGround(e); if (p) showPoint(p); } } });
+renderer.domElement.addEventListener('pointermove', e => { const t = $('tip'); if (e.buttons || mode !== 'orbit' || !groups.poles.visible) { t.style.display = 'none'; return; } const i = hitPole(e);
+  if (i == null) { t.style.display = 'none'; renderer.domElement.style.cursor = ''; return; }
+  t.textContent = label(D.poles[i]); t.style.display = 'block'; t.style.left = e.clientX + 12 + 'px'; t.style.top = e.clientY + 12 + 'px'; renderer.domElement.style.cursor = 'pointer'; });
+
+
+// ------------------------------------------------------------------ start + loop
+$('driveMode').onclick = () => $('driveBtn').click();
+const start = new URLSearchParams(location.search).get('view');
+camera.position.copy(bc.clone().add(new THREE.Vector3(-150, 120, 150))); controls.target.copy(bc); controls.update();
+setMode('orbit');
+if (start && VIEWS[start]) { VIEWS[start](); fly && (fly.ms = 1); }
+const cq = new URLSearchParams(location.search).get('cam');   // cam=x,y,z,tx,ty,tz (local metres, y up)
+if (cq) { const c = cq.split(',').map(Number); camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); controls.update(); }
+await step('Preparing view…', 95);
+let frames = 0, last = performance.now();
+const tickLoop = now => { requestAnimationFrame(tickLoop);
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (fly) { const t = Math.min(1, (now - fly.s) / fly.ms), k = t * t * (3 - 2 * t); camera.position.lerpVectors(fly.p0, fly.p1, k); controls.target.lerpVectors(fly.t0, fly.t1, k); if (t >= 1) fly = null; }
+  keyMove(dt);
+  if (mode === 'drive' && drive) {
+    drive.d += dt * +$('spd').value; if (drive.d >= drive.L.at(-1)) stopDrive();
+    else { const p = along(drive, drive.d), q = along(drive, drive.d + 10); camera.position.copy(W(p, p[2] + 1.5)); controls.target.copy(W(q, q[2] + 1.3)); camera.lookAt(controls.target); }
+  } else if (mode === 'walk') {
+    const gy = levelAt(camera.position.x, camera.position.z, camera.position.y + 1.0); camera.position.y += (gy + eye - camera.position.y) * Math.min(1, dt * 10);
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+  }
+  if (frames >= 0 && ++frames >= 3) { frames = -1; const o = $('loading'); o.classList.add('out'); setTimeout(() => o.remove(), 700); console.log('loaded in', Math.round(performance.now()), 'ms'); }
+};
+requestAnimationFrame(tickLoop);
+</script>
+</body>
+</html>

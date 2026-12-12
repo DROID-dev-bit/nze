@@ -1,0 +1,32 @@
+@if (isOpen()) {
+<div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="helpModalLabel"
+    style="background: rgba(15, 23, 42, 0.55);" (click)="onClose()">
+    <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+        <div class="modal-content border-0 shadow-lg rounded-3">
+            <div class="modal-header bg-info text-white py-2 px-3 d-flex align-items-center">
+                <h6 class="modal-title fw-semibold mb-0 lh-sm" id="helpModalLabel">
+                    Help Information
+                </h6>
+                <button type="button" class="btn-close btn-close-white ms-auto p-1" aria-label="Close"
+                    (click)="onClose()"></button>
+            </div>
+
+            <div class="modal-body">
+                <p><strong>Department Management - Help</strong></p>
+                <ul>
+                    <li>Select serial number and input the department and click add department button.</li>
+                    <li>Select serial number and click the view button to view the departmetn name.</li>
+                    <li>Select serial and click edit button to change the department name</li>
+                    <li>Select serial number and click the delete button to delete the department name.</li>
+                </ul>
+            </div>
+
+            <div class="modal-footer py-2">
+                <button type="button" class="btn btn-secondary btn-sm" (click)="onClose()">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+}

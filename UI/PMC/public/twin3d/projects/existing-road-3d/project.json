@@ -1,0 +1,24 @@
+{
+ "name": "Existing Road 3D \u2013 Baiyappanahalli ROB & Loop",
+ "kind": "existing_road",
+ "status": "ready",
+ "progress": 100,
+ "stage": "Done",
+ "created": "2026-12-05 22:00",
+ "source": "Utility Details 04-12-2026.dxf",
+ "crs": "UTM 43N",
+ "utilityProject": "utility-shifting-omr",
+ "railProject": "baiyyappanahalli-elevated-rotary",
+ "options": {
+  "deckLevel": 7.0,
+  "viaductMinHeight": 3.0,
+  "viaductArm": "SE",
+  "geoAnchor": {
+   "feature": "bridge centre",
+   "lat": 13.003818,
+   "lon": 77.636391
+  },
+  "viaduct": "all",
+  "flyover": "osm+loop"
+ }
+}

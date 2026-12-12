@@ -1,0 +1,121 @@
+<m-view-tabs />
+<section class="mcard">
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    <h1 class="me-auto">Site diary · {{ auth.user()?.organisation || 'EPC' }}</h1>
+    <input type="date" class="form-control form-control-sm w-auto" [max]="todayIso" [value]="date()" (change)="go($any($event.target).value)" aria-label="Diary date">
+    @if (existing(); as e) { <span class="pill" [class.verified]="e.state === 'Verified'" [class.draft]="e.state === 'Draft'" [class.rejected]="e.state === 'Rejected'">{{ e.state }}</span> }
+    @if (auth.canEnter()) {
+      <label class="btn btn-sm btn-primary mb-0" [class.disabled]="busy()" title="Fill this diary from the site's DPR workbook">Import DPR (Excel)
+        <input type="file" accept=".xlsx,.xlsm" hidden (change)="importDpr($event)"></label>
+    }
+    <button class="btn btn-sm btn-outline-secondary" type="button" (click)="copyPrevious()" [disabled]="locked()">Copy previous day</button>
+    <a class="btn btn-sm btn-outline-primary" [routerLink]="['/day', date()]">View day</a>
+  </div>
+  @if (existing()?.rejectReason) { <div class="err mt-2">Rejected: {{ existing()!.rejectReason }} — correct and save again.</div> }
+  @if (dpr(); as r) {
+    <div class="dpr-read mt-2">
+      <b>Read from {{ r.file }}:</b> {{ r.found.join(' · ') }}.
+      @if (r.skipped.length) { <div class="text-muted">Not in the workbook: {{ r.skipped.join(' · ') }}.</div> }
+      <div>Check every figure below, attach the DPR PDF and photos, then <b>Save diary (draft)</b>. Nothing is saved until you do.</div>
+    </div>
+  }
+  @if (msg() && !dpr()) { <div class="alert alert-info py-2 small mt-2 mb-0">{{ msg() }}</div> }
+  @if (locked()) { <div class="small text-muted mt-2">This diary is verified and can no longer be changed.</div> }
+</section>
+
+<form (ngSubmit)="save()">
+  <fieldset [disabled]="locked()" class="mon-page">
+    <div class="mgrid c2">
+      <section class="mcard">
+        <h2>Weather and working time</h2>
+        <div class="mform">
+          <div><label for="w">Weather</label><select id="w" class="form-select form-select-sm" name="w" [(ngModel)]="f.weather">
+            <option>Sunny</option><option>Cloudy</option><option>Light rain</option><option>Heavy rain</option><option>Windy</option></select></div>
+          <div><label for="rm">Rain (mm)</label><input id="rm" type="number" min="0" step="0.1" class="form-control form-control-sm" name="rm" [(ngModel)]="f.rainMm"></div>
+          <div><label for="tc">Max temperature (°C)</label><input id="tc" type="number" step="0.1" class="form-control form-control-sm" name="tc" [(ngModel)]="f.tempMaxC"></div>
+          <div><label for="sh">Shift</label><select id="sh" class="form-select form-select-sm" name="sh" [(ngModel)]="f.shift"><option>Day</option><option>Night</option><option>Day + night</option></select></div>
+          <div><label for="wh">Hours worked</label><input id="wh" type="number" min="0" max="24" step="0.5" class="form-control form-control-sm" name="wh" [(ngModel)]="f.workingHours"></div>
+          <div><label for="hl">Hours lost</label><input id="hl" type="number" min="0" max="24" step="0.5" class="form-control form-control-sm" name="hl" [(ngModel)]="f.hoursLost"></div>
+          <div class="wide"><label for="lr">Why hours were lost</label><input id="lr" class="form-control form-control-sm" name="lr" [(ngModel)]="f.lostReason" placeholder="rain, power cut, stoppage by police, material shortage…"></div>
+        </div>
+      </section>
+      <section class="mcard">
+        <h2>Safety and quality</h2>
+        <div class="mform">
+          <div><label for="si">Incidents (injury / damage)</label><input id="si" type="number" min="0" class="form-control form-control-sm" name="si" [(ngModel)]="f.safetyIncidents"></div>
+          <div><label for="nm">Near misses</label><input id="nm" type="number" min="0" class="form-control form-control-sm" name="nm" [(ngModel)]="f.nearMisses"></div>
+          <div class="align-self-center"><div class="form-check"><input id="tb" type="checkbox" class="form-check-input" name="tb" [(ngModel)]="f.toolboxTalk"><label for="tb" class="form-check-label" style="text-transform:none">Toolbox talk held</label></div></div>
+          <div class="wide"><label for="sn">Safety notes</label><input id="sn" class="form-control form-control-sm" name="sn" [(ngModel)]="f.safetyNotes" placeholder="PPE, barricading, traffic marshals, incident details…"></div>
+          <div class="wide"><label for="qt">Quality tests done</label><input id="qt" class="form-control form-control-sm" name="qt" [(ngModel)]="f.qualityTests" placeholder="cube samples, slump, pile integrity test, steel test…"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mgrid c2">
+      <section class="mcard">
+        <h2>Manpower <span class="hint">total {{ crew }}</span></h2>
+        @for (m of f.manpower; track $index; let i = $index) {
+          <div class="d-flex gap-2 mb-1">
+            <input class="form-control form-control-sm" list="trades" [name]="'t' + i" [(ngModel)]="m.trade" placeholder="Trade" aria-label="Trade">
+            <input type="number" min="0" class="form-control form-control-sm" style="width:100px" [name]="'c' + i" [(ngModel)]="m.count" aria-label="Workers">
+            <button type="button" class="btn btn-sm btn-link text-danger" (click)="drop(f.manpower, i)" aria-label="Remove"><i class="bi bi-x-lg"></i></button>
+          </div>
+        }
+        <button type="button" class="btn btn-sm btn-outline-primary" (click)="addCrew()">Trade</button>
+      </section>
+      <section class="mcard">
+        <h2>Machinery <span class="hint">total {{ machines }}</span></h2>
+        <div class="d-flex gap-2 small text-muted mb-1"><span class="flex-grow-1">Machine</span><span style="width:70px">No.</span><span style="width:80px">Hours</span><span style="width:80px">Idle h</span><span style="width:32px"></span></div>
+        @for (m of f.machinery; track $index; let i = $index) {
+          <div class="d-flex gap-2 mb-1">
+            <input class="form-control form-control-sm" list="machines" [name]="'m' + i" [(ngModel)]="m.type" placeholder="Machine" aria-label="Machine">
+            <input type="number" min="0" class="form-control form-control-sm" style="width:70px" [name]="'mc' + i" [(ngModel)]="m.count" aria-label="Number">
+            <input type="number" min="0" step="0.5" class="form-control form-control-sm" style="width:80px" [name]="'mh' + i" [(ngModel)]="m.hours" aria-label="Hours">
+            <input type="number" min="0" step="0.5" class="form-control form-control-sm" style="width:80px" [name]="'mi' + i" [(ngModel)]="m.idleHours" aria-label="Idle hours">
+            <button type="button" class="btn btn-sm btn-link text-danger" (click)="drop(f.machinery, i)" aria-label="Remove"><i class="bi bi-x-lg"></i></button>
+          </div>
+        }
+        <button type="button" class="btn btn-sm btn-outline-primary" (click)="addMachine()">Machine</button>
+      </section>
+    </div>
+
+    <section class="mcard">
+      <h2>Materials received</h2>
+      @for (m of f.materials; track $index; let i = $index) {
+        <div class="d-flex flex-wrap gap-2 mb-1">
+          <input class="form-control form-control-sm" style="flex:2 1 180px" list="materials" [name]="'ma' + i" [(ngModel)]="m.material" (change)="fillUnit(m)" placeholder="Material" aria-label="Material">
+          <input type="number" min="0" step="any" class="form-control form-control-sm" style="width:110px" [name]="'mq' + i" [(ngModel)]="m.qty" aria-label="Quantity">
+          <input class="form-control form-control-sm" style="width:90px" [name]="'mu' + i" [(ngModel)]="m.unit" placeholder="Unit" aria-label="Unit">
+          <input class="form-control form-control-sm" style="flex:1 1 140px" [name]="'ms' + i" [(ngModel)]="m.supplier" placeholder="Supplier / challan no." aria-label="Supplier">
+          <button type="button" class="btn btn-sm btn-link text-danger" (click)="drop(f.materials, i)" aria-label="Remove"><i class="bi bi-x-lg"></i></button>
+        </div>
+      }
+      <button type="button" class="btn btn-sm btn-outline-primary" (click)="addMaterial()">Material</button>
+    </section>
+
+    <section class="mcard">
+      <h2>The day in words</h2>
+      <div class="mform">
+        <div class="wide"><label for="ws">Work done today (location, chainage, pier numbers…)</label><textarea id="ws" rows="3" class="form-control form-control-sm" name="ws" [(ngModel)]="f.workSummary"></textarea>
+          <small class="text-muted">Quantities go in each activity's page ("Record today's progress") so they count in the progress figures.</small></div>
+        <div class="wide"><label for="hi">Hindrances</label><textarea id="hi" rows="2" class="form-control form-control-sm" name="hi" [(ngModel)]="f.hindrances"></textarea></div>
+        <div><label for="vi">Visitors / inspections</label><input id="vi" class="form-control form-control-sm" name="vi" [(ngModel)]="f.visitors"></div>
+        <div><label for="in">Instructions received</label><input id="in" class="form-control form-control-sm" name="in" [(ngModel)]="f.instructions"></div>
+        <div class="wide"><label for="pt">Plan for tomorrow</label><input id="pt" class="form-control form-control-sm" name="pt" [(ngModel)]="f.planTomorrow"></div>
+        <div><label for="ph">DPR PDF and photos</label><input id="ph" type="file" multiple accept="image/*,application/pdf" class="form-control form-control-sm" (change)="pick($event)">
+          @if (photos.length) { <small class="text-muted">{{ photos.length }} file{{ photos.length > 1 ? 's' : '' }} will be attached on save</small> }</div>
+        <div><label for="pc">Caption</label><input id="pc" class="form-control form-control-sm" name="pc" [(ngModel)]="caption"></div>
+        <div class="align-self-center"><div class="form-check"><input id="pg" type="checkbox" class="form-check-input" name="pg" [(ngModel)]="geo"><label for="pg" class="form-check-label" style="text-transform:none">Attach my location</label></div></div>
+      </div>
+    </section>
+
+    <div class="d-flex gap-2 align-items-center">
+      <button class="btn btn-primary" [disabled]="busy() || !auth.canEnter()">Save diary (draft)</button>
+      @if (msg()) { <span class="small">{{ msg() }}</span> }
+    </div>
+  </fieldset>
+</form>
+
+<datalist id="trades">@for (t of TRADES; track t) { <option [value]="t"></option> }</datalist>
+<datalist id="machines">@for (t of MACHINES; track t) { <option [value]="t"></option> }</datalist>
+<datalist id="materials">@for (t of MATERIALS; track t[0]) { <option [value]="t[0]"></option> }</datalist>

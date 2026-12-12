@@ -1,0 +1,1163 @@
+{
+ "project": "existing-road-3d",
+ "start": "2027-03-27",
+ "end": "2027-04-26",
+ "days": 30,
+ "activity": "Dismantling of Existing IOC Flyover",
+ "source": "Shedule of Rotary project 4-12-26.xlsx, Sl. 33",
+ "quantitySqm": 6545,
+ "modelSqm": 10414,
+ "preWorks": [
+  {
+   "item": "Utility shifting (BESCOM transformers, RCC electric poles, lamp posts, 11 kV line)",
+   "sl": 29,
+   "start": "2026-12-01",
+   "end": "2026-12-30",
+   "status": "completed"
+  },
+  {
+   "item": "Water & sewage line shifting",
+   "sl": "30/31",
+   "start": "2026-12-01",
+   "end": "2026-12-30",
+   "status": "completed"
+  },
+  {
+   "item": "Traffic diversion plan",
+   "sl": 5,
+   "start": "2026-06-12",
+   "end": "2026-06-19",
+   "status": "completed"
+  }
+ ],
+ "units": "days from start (0 = start of day 1, 30 = end of day 30)",
+ "phases": [
+  {
+   "name": "Site setup, barricading & traffic diversion",
+   "start": 0,
+   "end": 2
+  },
+  {
+   "name": "Barriers, fences & parapets",
+   "start": 1.5,
+   "end": 5
+  },
+  {
+   "name": "Arch hangers, cross-beams & ribs (railway night blocks)",
+   "start": 4,
+   "end": 11
+  },
+  {
+   "name": "Bridge deck spans cut & lifted",
+   "start": 10,
+   "end": 16
+  },
+  {
+   "name": "SE viaduct deck spans & hammer piers",
+   "start": 11,
+   "end": 22
+  },
+  {
+   "name": "Bridge piers & abutments",
+   "start": 14,
+   "end": 19
+  },
+  {
+   "name": "Loop, NE / SW / SE ramps, walls & fill",
+   "start": 15,
+   "end": 26
+  },
+  {
+   "name": "Box underpass",
+   "start": 25,
+   "end": 28
+  },
+  {
+   "name": "Debris clearance & site restoration",
+   "start": 28,
+   "end": 30
+  }
+ ],
+ "elements": [
+  {
+   "id": "deck-S1",
+   "type": "deck",
+   "label": "Bridge deck span 1",
+   "plan": {
+    "start": 10.0,
+    "end": 13.6
+   }
+  },
+  {
+   "id": "par-S1",
+   "type": "barrier",
+   "label": "Bridge fence & median, span 1",
+   "plan": {
+    "start": 1.5,
+    "end": 1.69
+   }
+  },
+  {
+   "id": "hang-S1",
+   "type": "hanger",
+   "label": "Arch hangers, cross-beam & struts, span 1",
+   "plan": {
+    "start": 4.0,
+    "end": 5.87
+   }
+  },
+  {
+   "id": "arch-R1-S1",
+   "type": "arch",
+   "label": "Arch rib 1, span 1",
+   "plan": {
+    "start": 5.17,
+    "end": 7.03
+   }
+  },
+  {
+   "id": "arch-R2-S1",
+   "type": "arch",
+   "label": "Arch rib 2, span 1",
+   "plan": {
+    "start": 6.33,
+    "end": 7.5
+   }
+  },
+  {
+   "id": "deck-S2",
+   "type": "deck",
+   "label": "Bridge deck span 2",
+   "plan": {
+    "start": 13.0,
+    "end": 16.0
+   }
+  },
+  {
+   "id": "par-S2",
+   "type": "barrier",
+   "label": "Bridge fence & median, span 2",
+   "plan": {
+    "start": 1.58,
+    "end": 1.77
+   }
+  },
+  {
+   "id": "hang-S2",
+   "type": "hanger",
+   "label": "Arch hangers, cross-beam & struts, span 2",
+   "plan": {
+    "start": 7.5,
+    "end": 9.37
+   }
+  },
+  {
+   "id": "arch-R1-S2",
+   "type": "arch",
+   "label": "Arch rib 1, span 2",
+   "plan": {
+    "start": 8.67,
+    "end": 10.53
+   }
+  },
+  {
+   "id": "arch-R2-S2",
+   "type": "arch",
+   "label": "Arch rib 2, span 2",
+   "plan": {
+    "start": 9.83,
+    "end": 11.0
+   }
+  },
+  {
+   "id": "bpier-1",
+   "type": "abutment",
+   "label": "Bridge abutment 1",
+   "plan": {
+    "start": 14.0,
+    "end": 15.75
+   }
+  },
+  {
+   "id": "bpier-2",
+   "type": "pier",
+   "label": "Bridge pier 2",
+   "plan": {
+    "start": 15.25,
+    "end": 17.0
+   }
+  },
+  {
+   "id": "bpier-3",
+   "type": "pier",
+   "label": "Bridge pier 3",
+   "plan": {
+    "start": 16.5,
+    "end": 18.25
+   }
+  },
+  {
+   "id": "bpier-4",
+   "type": "abutment",
+   "label": "Bridge abutment 4",
+   "plan": {
+    "start": 17.75,
+    "end": 19.0
+   }
+  },
+  {
+   "id": "vpier-1",
+   "type": "vpier",
+   "label": "SE viaduct hammer pier 1",
+   "plan": {
+    "start": 21.39,
+    "end": 21.82
+   }
+  },
+  {
+   "id": "vpier-2",
+   "type": "vpier",
+   "label": "SE viaduct hammer pier 2",
+   "plan": {
+    "start": 21.08,
+    "end": 21.51
+   }
+  },
+  {
+   "id": "vpier-3",
+   "type": "vpier",
+   "label": "SE viaduct hammer pier 3",
+   "plan": {
+    "start": 20.78,
+    "end": 21.21
+   }
+  },
+  {
+   "id": "vpier-4",
+   "type": "vpier",
+   "label": "SE viaduct hammer pier 4",
+   "plan": {
+    "start": 20.47,
+    "end": 20.9
+   }
+  },
+  {
+   "id": "vpier-5",
+   "type": "vpier",
+   "label": "SE viaduct hammer pier 5",
+   "plan": {
+    "start": 20.17,
+    "end": 20.59
+   }
+  },
+  {
+   "id": "vabut",
+   "type": "abutment",
+   "label": "SE viaduct abutment",
+   "plan": {
+    "start": 21.69,
+    "end": 22.0
+   }
+  },
+  {
+   "id": "vpier-6",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 1",
+   "plan": {
+    "start": 19.86,
+    "end": 20.29
+   }
+  },
+  {
+   "id": "vpier-7",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 2",
+   "plan": {
+    "start": 19.56,
+    "end": 19.98
+   }
+  },
+  {
+   "id": "vpier-8",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 3",
+   "plan": {
+    "start": 19.25,
+    "end": 19.68
+   }
+  },
+  {
+   "id": "vpier-9",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 4",
+   "plan": {
+    "start": 18.94,
+    "end": 19.37
+   }
+  },
+  {
+   "id": "vpier-10",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 5",
+   "plan": {
+    "start": 18.64,
+    "end": 19.07
+   }
+  },
+  {
+   "id": "vpier-11",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 6",
+   "plan": {
+    "start": 18.33,
+    "end": 18.76
+   }
+  },
+  {
+   "id": "vpier-12",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 7",
+   "plan": {
+    "start": 18.03,
+    "end": 18.46
+   }
+  },
+  {
+   "id": "vpier-13",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 8",
+   "plan": {
+    "start": 17.72,
+    "end": 18.15
+   }
+  },
+  {
+   "id": "vpier-14",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 9",
+   "plan": {
+    "start": 17.42,
+    "end": 17.84
+   }
+  },
+  {
+   "id": "vpier-15",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 10",
+   "plan": {
+    "start": 17.11,
+    "end": 17.54
+   }
+  },
+  {
+   "id": "vpier-16",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 11",
+   "plan": {
+    "start": 16.81,
+    "end": 17.23
+   }
+  },
+  {
+   "id": "vpier-17",
+   "type": "vpier",
+   "label": "Ramp / loop pillar 12",
+   "plan": {
+    "start": 16.5,
+    "end": 16.93
+   }
+  },
+  {
+   "id": "sw-01",
+   "type": "ramp",
+   "label": "SW ramp chunk 1",
+   "plan": {
+    "start": 21.0,
+    "end": 21.6
+   }
+  },
+  {
+   "id": "bar-sw-01",
+   "type": "barrier",
+   "label": "Barriers / parapet, sw ramp chunk 1",
+   "plan": {
+    "start": 1.65,
+    "end": 1.84
+   }
+  },
+  {
+   "id": "se-06",
+   "type": "ramp",
+   "label": "SE ramp chunk 6",
+   "plan": {
+    "start": 22.5,
+    "end": 23.25
+   }
+  },
+  {
+   "id": "bar-se-06",
+   "type": "barrier",
+   "label": "Barriers / parapet, se ramp chunk 6",
+   "plan": {
+    "start": 1.73,
+    "end": 1.92
+   }
+  },
+  {
+   "id": "sw-02",
+   "type": "ramp",
+   "label": "SW ramp chunk 2",
+   "plan": {
+    "start": 21.4,
+    "end": 22.0
+   }
+  },
+  {
+   "id": "bar-sw-02",
+   "type": "barrier",
+   "label": "Barriers / parapet, sw ramp chunk 2",
+   "plan": {
+    "start": 1.8,
+    "end": 1.99
+   }
+  },
+  {
+   "id": "loop-06",
+   "type": "loop",
+   "label": "Loop chunk 6",
+   "plan": {
+    "start": 16.5,
+    "end": 17.25
+   }
+  },
+  {
+   "id": "bar-loop-06",
+   "type": "barrier",
+   "label": "Barriers / parapet, loop chunk 6",
+   "plan": {
+    "start": 1.88,
+    "end": 2.07
+   }
+  },
+  {
+   "id": "sw-04",
+   "type": "ramp",
+   "label": "SW ramp chunk 4",
+   "plan": {
+    "start": 22.2,
+    "end": 22.8
+   }
+  },
+  {
+   "id": "bar-sw-04",
+   "type": "barrier",
+   "label": "Barriers / parapet, sw ramp chunk 4",
+   "plan": {
+    "start": 1.96,
+    "end": 2.15
+   }
+  },
+  {
+   "id": "vspan-5",
+   "type": "vdeck",
+   "label": "SE viaduct deck span 5",
+   "plan": {
+    "start": 12.25,
+    "end": 14.0
+   }
+  },
+  {
+   "id": "bar-vspan-5",
+   "type": "barrier",
+   "label": "Barriers / parapet, se viaduct deck span 5",
+   "plan": {
+    "start": 2.03,
+    "end": 2.22
+   }
+  },
+  {
+   "id": "sw-03",
+   "type": "ramp",
+   "label": "SW ramp chunk 3",
+   "plan": {
+    "start": 21.8,
+    "end": 22.4
+   }
+  },
+  {
+   "id": "bar-sw-03",
+   "type": "barrier",
+   "label": "Barriers / parapet, sw ramp chunk 3",
+   "plan": {
+    "start": 2.11,
+    "end": 2.3
+   }
+  },
+  {
+   "id": "sw-05",
+   "type": "ramp",
+   "label": "SW ramp chunk 5",
+   "plan": {
+    "start": 22.6,
+    "end": 23.2
+   }
+  },
+  {
+   "id": "bar-sw-05",
+   "type": "barrier",
+   "label": "Barriers / parapet, sw ramp chunk 5",
+   "plan": {
+    "start": 2.18,
+    "end": 2.38
+   }
+  },
+  {
+   "id": "vspan-4",
+   "type": "vdeck",
+   "label": "SE viaduct deck span 4",
+   "plan": {
+    "start": 13.5,
+    "end": 15.25
+   }
+  },
+  {
+   "id": "bar-vspan-4",
+   "type": "barrier",
+   "label": "Barriers / parapet, se viaduct deck span 4",
+   "plan": {
+    "start": 2.26,
+    "end": 2.45
+   }
+  },
+  {
+   "id": "sw-06",
+   "type": "ramp",
+   "label": "SW ramp chunk 6",
+   "plan": {
+    "start": 23.0,
+    "end": 23.6
+   }
+  },
+  {
+   "id": "bar-sw-06",
+   "type": "barrier",
+   "label": "Barriers / parapet, sw ramp chunk 6",
+   "plan": {
+    "start": 2.34,
+    "end": 2.53
+   }
+  },
+  {
+   "id": "vspan-3",
+   "type": "vdeck",
+   "label": "SE viaduct deck span 3",
+   "plan": {
+    "start": 14.75,
+    "end": 16.5
+   }
+  },
+  {
+   "id": "bar-vspan-3",
+   "type": "barrier",
+   "label": "Barriers / parapet, se viaduct deck span 3",
+   "plan": {
+    "start": 2.41,
+    "end": 2.6
+   }
+  },
+  {
+   "id": "sw-07",
+   "type": "ramp",
+   "label": "SW ramp chunk 7",
+   "plan": {
+    "start": 23.4,
+    "end": 24.0
+   }
+  },
+  {
+   "id": "bar-sw-07",
+   "type": "barrier",
+   "label": "Barriers / parapet, sw ramp chunk 7",
+   "plan": {
+    "start": 2.49,
+    "end": 2.68
+   }
+  },
+  {
+   "id": "sw-08",
+   "type": "ramp",
+   "label": "SW ramp chunk 8",
+   "plan": {
+    "start": 23.8,
+    "end": 24.4
+   }
+  },
+  {
+   "id": "bar-sw-08",
+   "type": "barrier",
+   "label": "Barriers / parapet, sw ramp chunk 8",
+   "plan": {
+    "start": 2.57,
+    "end": 2.76
+   }
+  },
+  {
+   "id": "vspan-2",
+   "type": "vdeck",
+   "label": "SE viaduct deck span 2",
+   "plan": {
+    "start": 16.0,
+    "end": 17.75
+   }
+  },
+  {
+   "id": "bar-vspan-2",
+   "type": "barrier",
+   "label": "Barriers / parapet, se viaduct deck span 2",
+   "plan": {
+    "start": 2.64,
+    "end": 2.83
+   }
+  },
+  {
+   "id": "loop-05",
+   "type": "loop",
+   "label": "Loop chunk 5",
+   "plan": {
+    "start": 17.0,
+    "end": 17.75
+   }
+  },
+  {
+   "id": "bar-loop-05",
+   "type": "barrier",
+   "label": "Barriers / parapet, loop chunk 5",
+   "plan": {
+    "start": 2.72,
+    "end": 2.91
+   }
+  },
+  {
+   "id": "loop-07",
+   "type": "loop",
+   "label": "Loop chunk 7",
+   "plan": {
+    "start": 16.0,
+    "end": 16.75
+   }
+  },
+  {
+   "id": "bar-loop-07",
+   "type": "barrier",
+   "label": "Barriers / parapet, loop chunk 7",
+   "plan": {
+    "start": 2.79,
+    "end": 2.98
+   }
+  },
+  {
+   "id": "sw-09",
+   "type": "ramp",
+   "label": "SW ramp chunk 9",
+   "plan": {
+    "start": 24.2,
+    "end": 24.8
+   }
+  },
+  {
+   "id": "bar-sw-09",
+   "type": "barrier",
+   "label": "Barriers / parapet, sw ramp chunk 9",
+   "plan": {
+    "start": 2.87,
+    "end": 3.06
+   }
+  },
+  {
+   "id": "loop-08",
+   "type": "loop",
+   "label": "Loop chunk 8",
+   "plan": {
+    "start": 15.5,
+    "end": 16.25
+   }
+  },
+  {
+   "id": "bar-loop-08",
+   "type": "barrier",
+   "label": "Barriers / parapet, loop chunk 8",
+   "plan": {
+    "start": 2.95,
+    "end": 3.14
+   }
+  },
+  {
+   "id": "vspan-1",
+   "type": "vdeck",
+   "label": "SE viaduct deck span 1",
+   "plan": {
+    "start": 17.25,
+    "end": 18.5
+   }
+  },
+  {
+   "id": "bar-vspan-1",
+   "type": "barrier",
+   "label": "Barriers / parapet, se viaduct deck span 1",
+   "plan": {
+    "start": 3.02,
+    "end": 3.21
+   }
+  },
+  {
+   "id": "sw-10",
+   "type": "ramp",
+   "label": "SW ramp chunk 10",
+   "plan": {
+    "start": 24.6,
+    "end": 25.0
+   }
+  },
+  {
+   "id": "bar-sw-10",
+   "type": "barrier",
+   "label": "Barriers / parapet, sw ramp chunk 10",
+   "plan": {
+    "start": 3.1,
+    "end": 3.29
+   }
+  },
+  {
+   "id": "loop-04",
+   "type": "loop",
+   "label": "Loop chunk 4",
+   "plan": {
+    "start": 17.5,
+    "end": 18.25
+   }
+  },
+  {
+   "id": "bar-loop-04",
+   "type": "barrier",
+   "label": "Barriers / parapet, loop chunk 4",
+   "plan": {
+    "start": 3.17,
+    "end": 3.36
+   }
+  },
+  {
+   "id": "loop-03",
+   "type": "loop",
+   "label": "Loop chunk 3",
+   "plan": {
+    "start": 18.0,
+    "end": 18.75
+   }
+  },
+  {
+   "id": "bar-loop-03",
+   "type": "barrier",
+   "label": "Barriers / parapet, loop chunk 3",
+   "plan": {
+    "start": 3.25,
+    "end": 3.44
+   }
+  },
+  {
+   "id": "loop-02",
+   "type": "loop",
+   "label": "Loop chunk 2",
+   "plan": {
+    "start": 18.5,
+    "end": 19.25
+   }
+  },
+  {
+   "id": "bar-loop-02",
+   "type": "barrier",
+   "label": "Barriers / parapet, loop chunk 2",
+   "plan": {
+    "start": 3.33,
+    "end": 3.52
+   }
+  },
+  {
+   "id": "ne-01",
+   "type": "ramp",
+   "label": "NE ramp chunk 1",
+   "plan": {
+    "start": 22.17,
+    "end": 22.5
+   }
+  },
+  {
+   "id": "bar-ne-01",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 1",
+   "plan": {
+    "start": 3.4,
+    "end": 3.59
+   }
+  },
+  {
+   "id": "ne-05",
+   "type": "ramp",
+   "label": "NE ramp chunk 5",
+   "plan": {
+    "start": 20.83,
+    "end": 21.33
+   }
+  },
+  {
+   "id": "bar-ne-05",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 5",
+   "plan": {
+    "start": 3.48,
+    "end": 3.67
+   }
+  },
+  {
+   "id": "loop-01",
+   "type": "loop",
+   "label": "Loop chunk 1",
+   "plan": {
+    "start": 19.0,
+    "end": 19.5
+   }
+  },
+  {
+   "id": "bar-loop-01",
+   "type": "barrier",
+   "label": "Barriers / parapet, loop chunk 1",
+   "plan": {
+    "start": 3.55,
+    "end": 3.74
+   }
+  },
+  {
+   "id": "ne-03",
+   "type": "ramp",
+   "label": "NE ramp chunk 3",
+   "plan": {
+    "start": 21.5,
+    "end": 22.0
+   }
+  },
+  {
+   "id": "bar-ne-03",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 3",
+   "plan": {
+    "start": 3.63,
+    "end": 3.82
+   }
+  },
+  {
+   "id": "loop-09",
+   "type": "loop",
+   "label": "Loop chunk 9",
+   "plan": {
+    "start": 15.0,
+    "end": 15.75
+   }
+  },
+  {
+   "id": "bar-loop-09",
+   "type": "barrier",
+   "label": "Barriers / parapet, loop chunk 9",
+   "plan": {
+    "start": 3.71,
+    "end": 3.9
+   }
+  },
+  {
+   "id": "vspan-6",
+   "type": "vdeck",
+   "label": "SE viaduct deck span 6",
+   "plan": {
+    "start": 11.0,
+    "end": 12.75
+   }
+  },
+  {
+   "id": "bar-vspan-6",
+   "type": "barrier",
+   "label": "Barriers / parapet, se viaduct deck span 6",
+   "plan": {
+    "start": 3.78,
+    "end": 3.97
+   }
+  },
+  {
+   "id": "ne-02",
+   "type": "ramp",
+   "label": "NE ramp chunk 2",
+   "plan": {
+    "start": 21.83,
+    "end": 22.33
+   }
+  },
+  {
+   "id": "bar-ne-02",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 2",
+   "plan": {
+    "start": 3.86,
+    "end": 4.05
+   }
+  },
+  {
+   "id": "ne-04",
+   "type": "ramp",
+   "label": "NE ramp chunk 4",
+   "plan": {
+    "start": 21.17,
+    "end": 21.67
+   }
+  },
+  {
+   "id": "bar-ne-04",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 4",
+   "plan": {
+    "start": 3.93,
+    "end": 4.12
+   }
+  },
+  {
+   "id": "se-01",
+   "type": "ramp",
+   "label": "SE ramp chunk 1",
+   "plan": {
+    "start": 25.0,
+    "end": 25.5
+   }
+  },
+  {
+   "id": "bar-se-01",
+   "type": "barrier",
+   "label": "Barriers / parapet, se ramp chunk 1",
+   "plan": {
+    "start": 4.01,
+    "end": 4.2
+   }
+  },
+  {
+   "id": "ne-06",
+   "type": "ramp",
+   "label": "NE ramp chunk 6",
+   "plan": {
+    "start": 20.5,
+    "end": 21.0
+   }
+  },
+  {
+   "id": "bar-ne-06",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 6",
+   "plan": {
+    "start": 4.09,
+    "end": 4.28
+   }
+  },
+  {
+   "id": "ne-07",
+   "type": "ramp",
+   "label": "NE ramp chunk 7",
+   "plan": {
+    "start": 20.17,
+    "end": 20.67
+   }
+  },
+  {
+   "id": "bar-ne-07",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 7",
+   "plan": {
+    "start": 4.16,
+    "end": 4.35
+   }
+  },
+  {
+   "id": "se-02",
+   "type": "ramp",
+   "label": "SE ramp chunk 2",
+   "plan": {
+    "start": 24.5,
+    "end": 25.25
+   }
+  },
+  {
+   "id": "bar-se-02",
+   "type": "barrier",
+   "label": "Barriers / parapet, se ramp chunk 2",
+   "plan": {
+    "start": 4.24,
+    "end": 4.43
+   }
+  },
+  {
+   "id": "ne-08",
+   "type": "ramp",
+   "label": "NE ramp chunk 8",
+   "plan": {
+    "start": 19.83,
+    "end": 20.33
+   }
+  },
+  {
+   "id": "bar-ne-08",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 8",
+   "plan": {
+    "start": 4.32,
+    "end": 4.51
+   }
+  },
+  {
+   "id": "ne-09",
+   "type": "ramp",
+   "label": "NE ramp chunk 9",
+   "plan": {
+    "start": 19.5,
+    "end": 20.0
+   }
+  },
+  {
+   "id": "bar-ne-09",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 9",
+   "plan": {
+    "start": 4.39,
+    "end": 4.58
+   }
+  },
+  {
+   "id": "se-03",
+   "type": "ramp",
+   "label": "SE ramp chunk 3",
+   "plan": {
+    "start": 24.0,
+    "end": 24.75
+   }
+  },
+  {
+   "id": "bar-se-03",
+   "type": "barrier",
+   "label": "Barriers / parapet, se ramp chunk 3",
+   "plan": {
+    "start": 4.47,
+    "end": 4.66
+   }
+  },
+  {
+   "id": "ne-10",
+   "type": "ramp",
+   "label": "NE ramp chunk 10",
+   "plan": {
+    "start": 19.17,
+    "end": 19.67
+   }
+  },
+  {
+   "id": "bar-ne-10",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 10",
+   "plan": {
+    "start": 4.54,
+    "end": 4.73
+   }
+  },
+  {
+   "id": "se-04",
+   "type": "ramp",
+   "label": "SE ramp chunk 4",
+   "plan": {
+    "start": 23.5,
+    "end": 24.25
+   }
+  },
+  {
+   "id": "bar-se-04",
+   "type": "barrier",
+   "label": "Barriers / parapet, se ramp chunk 4",
+   "plan": {
+    "start": 4.62,
+    "end": 4.81
+   }
+  },
+  {
+   "id": "ne-11",
+   "type": "ramp",
+   "label": "NE ramp chunk 11",
+   "plan": {
+    "start": 18.83,
+    "end": 19.33
+   }
+  },
+  {
+   "id": "bar-ne-11",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 11",
+   "plan": {
+    "start": 4.7,
+    "end": 4.89
+   }
+  },
+  {
+   "id": "se-05",
+   "type": "ramp",
+   "label": "SE ramp chunk 5",
+   "plan": {
+    "start": 23.0,
+    "end": 23.75
+   }
+  },
+  {
+   "id": "bar-se-05",
+   "type": "barrier",
+   "label": "Barriers / parapet, se ramp chunk 5",
+   "plan": {
+    "start": 4.77,
+    "end": 4.96
+   }
+  },
+  {
+   "id": "ne-12",
+   "type": "ramp",
+   "label": "NE ramp chunk 12",
+   "plan": {
+    "start": 18.5,
+    "end": 19.0
+   }
+  },
+  {
+   "id": "bar-ne-12",
+   "type": "barrier",
+   "label": "Barriers / parapet, ne ramp chunk 12",
+   "plan": {
+    "start": 4.85,
+    "end": 5.0
+   }
+  },
+  {
+   "id": "se-07",
+   "type": "ramp",
+   "label": "SE ramp chunk 7",
+   "plan": {
+    "start": 22.0,
+    "end": 22.75
+   }
+  },
+  {
+   "id": "bar-se-07",
+   "type": "barrier",
+   "label": "Barriers / parapet, se ramp chunk 7",
+   "plan": {
+    "start": 4.92,
+    "end": 5.0
+   }
+  }
+ ]
+}

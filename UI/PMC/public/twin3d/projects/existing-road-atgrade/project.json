@@ -1,0 +1,25 @@
+{
+ "name": "Existing roads - Baiyappanahalli (Plan atgrade)",
+ "status": "building",
+ "progress": 0,
+ "stage": "Starting",
+ "source": "Plan atgrade.dxf",
+ "sourceFile": "source.dxf",
+ "sourceFiles": [
+  "source.dxf"
+ ],
+ "sourceNames": [
+  "Plan atgrade.dxf (ground, today)"
+ ],
+ "options": {
+  "context": false,
+  "deckHeight": 8.5,
+  "flatGround": true,
+  "existingOnly": true,
+  "view": {
+   "statusColours": false
+  }
+ },
+ "hidden": true,
+ "note": "ground of the existing-road 3D (web/existing-road.html): today's at-grade site only"
+}

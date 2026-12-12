@@ -1,0 +1,72 @@
+{
+ "start": "2026-03-02",
+ "finish": "2027-08-31",
+ "client": "Client: City Roads Authority (demo)",
+ "contractor": "Demo Infra Constructions Pvt Ltd",
+ "contractValueCr": 312.5,
+ "lengthKm": 1.51,
+ "plan": {
+  "piers": [
+   "2026-03-02",
+   "2026-11-03"
+  ],
+  "caps": [
+   "2026-05-23",
+   "2027-01-24"
+  ],
+  "deck": [
+   "2026-08-13",
+   "2027-06-10"
+  ],
+  "barriers": [
+   "2027-02-21",
+   "2027-07-18"
+  ],
+  "finishing": [
+   "2027-05-14",
+   "2027-08-31"
+  ]
+ },
+ "milestones": [
+  {
+   "name": "Mobilisation complete",
+   "date": "2026-03-21",
+   "comp": null
+  },
+  {
+   "name": "First pier cast",
+   "date": "2026-04-25",
+   "comp": "piers"
+  },
+  {
+   "name": "50% piers complete",
+   "date": "2026-07-10",
+   "comp": "piers"
+  },
+  {
+   "name": "First deck span launched",
+   "date": "2026-08-20",
+   "comp": "deck"
+  },
+  {
+   "name": "All pier caps complete",
+   "date": "2027-01-24",
+   "comp": "caps"
+  },
+  {
+   "name": "Deck closure",
+   "date": "2027-06-10",
+   "comp": "deck"
+  },
+  {
+   "name": "Barriers & median complete",
+   "date": "2027-07-18",
+   "comp": "barriers"
+  },
+  {
+   "name": "Road opening",
+   "date": "2027-08-31",
+   "comp": null
+  }
+ ]
+}

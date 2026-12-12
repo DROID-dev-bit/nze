@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/twin3d/web/static-shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Utility shifting – live progress · Existing road 3D · Siddi Shakthi Projects</title>
+<link rel="icon" type="image/png" href="/twin3d/web/siddi-mark-64.png">
+<style>
+/* colour template of the 3D twin viewer (/viewer?p=baiyyappanahalli-elevated-rotary): dark glass panels, yellow accent */
+:root{--y:#ffd400;--ink:#141414;--panel:rgba(14,18,24,.78);--line:rgba(255,255,255,.14);--txt:#eef2f6;--mut:#9aa6b2;--acc:#ffd400}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#dfe7ee;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--txt)}
+#twinFrame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#dfe6ec}
+.panel{background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px}
+#title{position:fixed;left:16px;top:14px;pointer-events:none;max-width:calc(100vw - 300px);z-index:2}
+#title .co{display:flex;align-items:center;gap:7px;font:800 11px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);margin-bottom:4px}
+#title .co img{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+#title h1{margin:0;font-size:15px;letter-spacing:.08em;font-weight:800;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);text-transform:uppercase}
+#title p{margin:3px 0 0;font-size:12px;color:#dfe6ee;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+#side{position:fixed;right:16px;top:14px;width:250px;padding:12px 12px 10px;font-size:12.5px;max-height:calc(100vh - 110px);overflow:auto;z-index:2}
+#side h3{margin:0 0 8px;font-size:11px;letter-spacing:.12em;color:var(--mut);font-weight:700;text-transform:uppercase}
+#side h3+*{margin-top:0}#side .gap{height:12px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;gap:8px}
+.row label{cursor:pointer}
+.sw{position:relative;width:34px;height:19px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#3a434d;border-radius:20px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:15px;height:15px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--acc)}
+.sw input:checked+span:before{transform:translateX(15px);background:#111}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.views button,.sbtn{appearance:none;border:0;background:rgba(255,255,255,.07);color:var(--txt);font:600 12px/1.2 inherit;font-family:inherit;padding:8px 6px;border-radius:7px;cursor:pointer;text-align:center}
+.views button:hover,.sbtn:hover{background:rgba(255,255,255,.14)}
+.sbtn.pri{background:var(--acc);color:#111}.sbtn.pri:hover{background:#ffe04d}
+#side select,#side .search{width:100%;background:#1d252e;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 7px;font:inherit;font-size:12px}
+#side .search::placeholder{color:var(--mut)}
+.drv{display:flex;align-items:center;gap:8px;margin-top:7px}.drv .sbtn{flex:none;padding:8px 12px}.drv span{color:var(--mut);font-size:11px;white-space:nowrap;min-width:52px;text-align:right}
+.res{margin-top:6px;max-height:150px;overflow:auto;border-radius:6px}
+.res div{padding:5px 7px;border-top:1px solid var(--line);cursor:pointer;display:flex;gap:8px}.res div:first-child{border-top:0}
+.res div:hover{background:rgba(255,212,0,.14)}.res small{margin-left:auto;color:var(--mut)}
+.note{color:var(--mut);font-size:11px;line-height:1.45;margin:0}.note b{color:#dfe6ee;font-weight:600}
+#modes{position:fixed;left:50%;bottom:21px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;z-index:2}
+#modes button{appearance:none;border:0;background:transparent;color:var(--txt);font:600 13px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:8px;cursor:pointer;display:flex;gap:7px;align-items:center;white-space:nowrap}
+#modes button:hover{background:rgba(255,255,255,.08)}
+#modes button.on{background:var(--acc);color:#111}
+#modes svg{width:16px;height:16px}
+#devcredit{position:fixed;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:5px;font:600 10.5px/1 system-ui,sans-serif;color:#0B3FD6;background:rgba(255,255,255,.94);padding:2px 10px;border-radius:6px 6px 0 0;z-index:2;white-space:nowrap}
+#devcredit img{width:13px;height:13px;object-fit:contain}#devcredit b{font-weight:800;letter-spacing:.02em;color:#0B3FD6}
+#help{position:fixed;left:16px;bottom:16px;padding:10px 12px;font-size:12px;line-height:1.65;max-width:300px;z-index:2}
+#help b{color:var(--acc);font-weight:700}
+#help .k{display:inline-block;min-width:18px;padding:0 5px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.06);text-align:center;font-size:11px;margin-right:2px}
+#help .x{position:absolute;right:8px;top:6px;cursor:pointer;color:var(--mut)}
+#hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:7px 13px;font-size:12px;z-index:2;pointer-events:none}
+#coord{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);padding:5px 11px;font:12px/1.4 ui-monospace,Consolas,monospace;color:#dfe8f0;white-space:nowrap;pointer-events:none;z-index:2}
+#coord small{color:var(--mut);font-family:"Segoe UI",system-ui,sans-serif}
+#card{position:fixed;left:16px;top:84px;width:300px;padding:12px 14px;font-size:12.5px;display:none;max-height:calc(100vh - 200px);overflow:auto;z-index:3}
+#card.show{display:block}
+#card .hd{display:flex;align-items:flex-start;margin-bottom:6px}#card .hd b{font-size:14px;color:#fff;margin-right:24px}
+#card .hd button{position:absolute;right:10px;top:8px;border:0;background:none;cursor:pointer;color:var(--mut);font-size:16px}
+#card dl{margin:0;display:grid;grid-template-columns:42% 1fr}
+#card dt,#card dd{margin:0;padding:3px 0;border-top:1px solid var(--line)}
+#card dt{color:var(--mut);padding-right:8px}#card dd{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+#card a{color:var(--acc)}
+#tip{position:fixed;pointer-events:none;padding:5px 9px;font-size:12px;display:none;white-space:nowrap;z-index:4;border-radius:8px}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#eef2f6;z-index:10;font-size:13px;color:#3b5b7c;letter-spacing:.08em;transition:opacity .6s;text-transform:uppercase}
+#loading .sp{width:38px;height:38px;border:3px solid #c9d6e3;border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite}
+#loading.out{opacity:0;pointer-events:none}#loading.err{color:#b22}#loading.err .sp{display:none}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (max-width:760px){#side{display:none}#help{display:none}#modes button span{display:none}#title h1{font-size:12px}#title p{display:none}}
+/* ---- live utility progress (same dark-glass / yellow template as the viewer) */
+:root{--ok:#22c55e;--prog:#f59e0b;--blk:#ef4444;--open:#8b97a3}
+.num{font-variant-numeric:tabular-nums}
+#prog{position:fixed;left:16px;top:84px;bottom:66px;width:322px;padding:12px 12px 10px;font-size:12.5px;overflow:auto;z-index:2;display:flex;flex-direction:column;gap:12px}
+#prog h3{margin:0 0 8px;font-size:11px;letter-spacing:.12em;color:var(--mut);font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+#prog h3 .sp{flex:1}
+#prog h3 a{color:var(--acc);text-decoration:none;letter-spacing:.02em;text-transform:none;font-weight:600}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:.06em;color:var(--mut)}
+.live i{width:8px;height:8px;border-radius:50%;background:#56606b;display:inline-block}
+.live.on{color:#86efac}.live.on i{background:var(--ok);box-shadow:0 0 0 3px rgba(34,197,94,.25);animation:lp 1.6s infinite}
+@keyframes lp{50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+.big{display:flex;align-items:baseline;gap:8px}.big b{font-size:30px;font-weight:800;color:#fff;letter-spacing:-.02em}.big span{color:var(--mut);font-size:12px;line-height:1.35}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.09);overflow:hidden;display:flex;margin:8px 0}.bar i{display:block;height:100%}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:10.5px;color:var(--mut)}.cnt b{display:block;font-size:16px;color:#fff;font-weight:700}
+.dp{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;padding:7px 9px;margin-bottom:6px;cursor:pointer;background:rgba(255,255,255,.03)}
+.dp:hover{background:rgba(255,255,255,.07)}.dp.on{background:rgba(255,212,0,.10);border-color:rgba(255,212,0,.5);border-left-color:var(--c)}
+.dp .t{display:flex;align-items:baseline;gap:6px}.dp .t b{font-weight:600;color:#fff;font-size:12px}.dp .t .v{margin-left:auto;font-weight:700;color:#fff}
+.dp .bar{height:5px;margin:5px 0 4px}.dp .s{font-size:11px;color:var(--mut);line-height:1.4}
+.due{font-weight:600}.due.late{color:#fca5a5}.due.ok{color:#86efac}.due.wait{color:#cbd5e1}.due.risk{color:#fcd34d}
+.seg{display:flex;gap:4px;background:rgba(255,255,255,.06);border-radius:8px;padding:3px}
+.seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--txt);font:600 12px/1 inherit;font-family:inherit;padding:7px 6px;border-radius:6px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#111}
+.tl{display:flex;align-items:center;gap:8px;margin-top:8px}.tl .sbtn{flex:none;width:30px;padding:7px 0}.tl input{flex:1;min-width:0}.tl span{min-width:50px;text-align:right;color:#fff;font-weight:600}
+.dl{margin:0;padding:0;list-style:none}.dl li{display:flex;gap:7px;align-items:center;padding:4px 2px;border-top:1px solid var(--line);cursor:pointer;font-size:12px}.dl li:first-child{border-top:0}.dl li:hover{background:rgba(255,212,0,.1)}
+.dl li i{width:8px;height:8px;border-radius:50%;flex:none}.dl li small{margin-left:auto;color:var(--mut);white-space:nowrap}
+.dsum{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.dsum .chip{font-size:11px}
+#badge.cmp{background:rgba(255,212,0,.92);color:#111;border-color:#ffd400}
+.feed .rp{border-top:1px solid var(--line);padding:8px 2px;cursor:pointer}.feed .rp:first-child{border-top:0}.feed .rp:hover{background:rgba(255,255,255,.04)}.feed .rp.fut{opacity:.35}
+.rp .h{display:flex;gap:6px;font-size:11px;color:var(--mut)}.rp .h b{color:#fff}.rp p{margin:3px 0;font-size:11.5px;color:#cfd7df;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}.chip{font-size:10.5px;padding:1px 7px;border-radius:9px;background:rgba(255,255,255,.08);color:#dfe6ee}
+.th{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}.th img,.th .v{width:50px;height:36px;object-fit:cover;border-radius:4px;border:1px solid var(--line);background:#222;color:#fff;display:grid;place-items:center;font-size:14px}
+.st{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:9px}
+.st.done{background:rgba(34,197,94,.18);color:#86efac}.st.prog{background:rgba(245,158,11,.18);color:#fcd34d}.st.blk{background:rgba(239,68,68,.2);color:#fca5a5}.st.open{background:rgba(255,255,255,.1);color:#dfe6ee}
+.hist{margin:4px 0 0;padding-left:14px;font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5px;color:#cfd7df}.hist li{margin:2px 0}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:#cfd7df}.lg span{display:flex;align-items:center;gap:5px}.lg i{width:9px;height:9px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.lyr .sw2{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;place-items:center;z-index:50}#lb.show{display:grid}#lb img,#lb video{max-width:90vw;max-height:80vh;border-radius:6px}
+#lb .cap{color:#eee;text-align:center;margin-top:8px;font-size:13px}#lb .x{position:absolute;right:20px;top:14px;color:#fff;font-size:30px;cursor:pointer;background:none;border:0}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:9px 14px;font-size:12.5px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:7;border-left:3px solid var(--acc)}#toast.show{opacity:1}
+#badge{position:fixed;left:354px;top:84px;padding:6px 11px;font-size:12px;font-weight:600;z-index:2;pointer-events:none}
+#card{left:auto;right:282px;top:14px;width:320px;max-height:calc(100vh - 110px)}
+#card dd .st{font-family:"Segoe UI",system-ui,sans-serif}
+#help{left:auto;right:282px;bottom:72px;display:none}
+@media (max-width:1100px){#prog{width:270px}#badge{left:300px}}
+/* demo banner, survey panel, report / survey forms */
+#demo{border:1px solid rgba(239,68,68,.55);background:rgba(239,68,68,.14);border-radius:8px;padding:7px 9px;font-size:11.5px;line-height:1.45;color:#fecaca}
+#demo b{color:#fff}#demo button{margin-top:6px}
+.chip.demo{background:rgba(239,68,68,.25);color:#fecaca;font-weight:700}
+.sbtn.sm{padding:5px 9px;font-size:11.5px}
+.sv{font-size:11.5px}.sv .ln{display:flex;gap:6px;align-items:baseline;padding:3px 0;border-top:1px solid var(--line)}.sv .ln:first-child{border-top:0}
+.sv .ln i{font-style:normal;width:14px;flex:none;text-align:center;font-weight:700}.sv .ln .ok{color:#86efac}.sv .ln .no{color:#fca5a5}.sv .ln .as{color:#fcd34d}
+.sv .ln small{margin-left:auto;color:var(--mut);white-space:nowrap;text-align:right}
+.sv h4{margin:8px 0 3px;font-size:10.5px;letter-spacing:.08em;color:var(--mut);font-weight:700;text-transform:uppercase}
+.sv .x{cursor:pointer;color:var(--mut);margin-left:6px}.sv .x:hover{color:#fca5a5}
+.btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#form{position:fixed;right:282px;top:14px;width:350px;max-height:calc(100vh - 110px);overflow:auto;padding:12px 14px;font-size:12.5px;display:none;z-index:4}
+#form.show{display:block}
+#form .hd{display:flex;align-items:center;margin-bottom:4px}#form .hd b{font-size:14px;color:#fff}#form .hd button{margin-left:auto;border:0;background:none;color:var(--mut);font-size:17px;cursor:pointer}
+.fm label{display:block;font-size:11px;color:var(--mut);margin:9px 0 3px}
+.fm input,.fm select,.fm textarea{width:100%;background:#1d252e;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 7px;font:inherit;font-size:12px}
+.fm textarea{resize:vertical;min-height:46px}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fm .three{display:grid;grid-template-columns:1.2fr 1fr .7fr;gap:6px}
+.fm .it{border:1px solid var(--line);border-left:3px solid var(--c,#8b97a3);border-radius:8px;padding:7px 8px;margin-top:7px;background:rgba(255,255,255,.03)}
+.fm .it .t{display:flex;gap:6px;align-items:baseline}.fm .it .t b{color:#fff;font-size:12px}.fm .it .t small{color:var(--mut)}.fm .it .t a{margin-left:auto;color:var(--mut);cursor:pointer;text-decoration:none}
+.fm .spot{margin-top:6px;padding:6px 7px;border-radius:6px;background:rgba(255,255,255,.05);font-size:11.5px;line-height:1.45}
+.fm .spot .ok{color:#86efac}.fm .spot .as{color:#fcd34d}
+.fm .msg{margin-top:8px;font-size:12px;min-height:16px}.fm .msg.err{color:#fca5a5}.fm .msg.ok{color:#86efac}
+.fm .res{max-height:120px;background:#161d25}
+.ladder{list-style:none;margin:4px 0 0;padding:0;font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5px}
+.ladder li{display:flex;gap:6px;padding:1px 0;color:var(--mut)}.ladder li.y{color:#e5e7eb}.ladder li i{font-style:normal;width:12px}.ladder li.y i{color:#86efac}.ladder li small{margin-left:auto}
+body.picking #twinFrame{cursor:crosshair}
+</style>
+<style>#devcredit{display:none!important}#repLink,section:has(> #feed),section:has(> #survey){display:none!important}</style>
+<style>html[data-only] #depts .dp:not(.on),html[data-only] #deptAll{display:none!important}html[data-only] #depts .dp{pointer-events:none}</style></head>
+<body>
+<script src="/assets/protect.js"></script>
+<iframe id="twinFrame" title="Existing road 3D – utility shifting progress" allow="fullscreen"></iframe>
+<div id="title"><h1 id="ttl">Utility shifting · live progress</h1><p id="meta"></p></div>
+<div id="prog" class="panel">
+  <div id="demo" hidden></div>
+  <section>
+    <h3>Obstacle clearance<span class="sp"></span><span class="live" id="liveDot" title="Live link to the site-report server: the 3D updates as soon as any team posts a report"><i></i><span id="liveTx">connecting…</span></span></h3>
+    <div id="clr"></div>
+    <div class="seg" id="viewSeg" style="margin-top:10px"><button data-v="before" title="As in the drawing: every utility still standing">Before</button><button data-v="now" class="on" title="Site status on the chosen day">After · site</button><button data-v="cmp" title="Flip between before and after every 2 s">⇄ Compare</button></div>
+    <div class="tl"><button class="sbtn" id="prevDay" title="Previous report day">◀</button><input type="range" id="asof" min="0" max="0" value="0"><button class="sbtn" id="nextDay" title="Next report day">▶</button><span class="num" id="asofV">–</span></div>
+    <div class="tl" style="margin-top:6px"><button class="sbtn pri" id="playBtn" style="width:auto;flex:1" title="Replay the dismantling day by day">▶ Replay day by day</button></div>
+  </section>
+  <section>
+    <h3 id="dayH">Work on the day</h3>
+    <div id="day"></div>
+  </section>
+  <section>
+    <h3>By department<span class="sp"></span><a href="#" id="deptAll" hidden>Show all</a></h3>
+    <div id="depts"></div>
+  </section>
+  <section>
+    <h3>Site reports<span class="sp"></span><a href="#" id="repLink" title="Enter today's site report: department stage, approval ref, new spot (as-built), BWSSB metres, photos">+ Report</a></h3>
+    <div class="feed" id="feed"></div>
+  </section>
+  <section>
+    <h3>Site survey<span class="sp"></span></h3>
+    <div class="sv" id="survey"></div>
+  </section>
+</div>
+<div id="form" class="panel fm"></div>
+<div id="badge" class="panel"></div>
+<div id="side" class="panel">
+  <h3>Status in 3D</h3>
+  <div class="lg"><span><i style="background:var(--ok)"></i>Cleared</span><span><i style="background:var(--prog)"></i>In progress</span><span><i style="background:var(--blk)"></i>On hold</span><span><i style="background:var(--open)"></i>Not started</span></div>
+  <div class="gap"></div>
+  <h3>View</h3>
+  <div id="layers"></div>
+  <div class="gap"></div>
+  <h3>Go to</h3>
+  <div class="views" id="views"></div>
+  <div class="gap"></div>
+  <h3>Find utility</h3>
+  <input class="search" id="q" placeholder="Tree no., type, pier, handle (e.g. 114, transformer, PM30)">
+  <div class="res" id="res"></div>
+  <div class="gap"></div>
+  <h3>Basis</h3>
+  <p class="note" id="basis"></p>
+</div>
+<div id="modes" class="panel">
+  <button id="orbitBtn" class="on" title="Orbit (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4"/><circle cx="12" cy="12" r="2"/></svg><span>Orbit</span></button>
+  <button id="walkBtn" title="Walk at eye height on the road (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13" cy="4" r="2"/><path d="M9 22l3-7 3 3v4M7 12l3-4h4l3 4M12 8v6"/></svg><span>Walk</span></button>
+  <button id="ugBtn" title="See-through ground and road: buried BWSSB line, culverts, pile caps and piles (U)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10h20"/><path d="M5 15h14" stroke-dasharray="2 2"/><circle cx="12" cy="18.5" r="2"/></svg><span>Underground</span></button>
+  <button id="fitBtn" title="Whole utility corridor (Home)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Fit</span></button>
+  <button id="topBtn" title="Top view, north up (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M9 11l3-3 3 3"/></svg><span>Top</span></button>
+  <button id="keysBtn" title="Mouse and keys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg><span>Keys</span></button>
+</div>
+<div id="lb"><button class="x" id="lbx">×</button><div><div id="lbm"></div><div class="cap" id="lbc"></div></div></div>
+<div id="toast" class="panel"></div>
+<div id="help" class="panel"><span class="x" onclick="this.parentNode.style.display='none'">✕</span><div id="keys"></div></div>
+<div id="hint" class="panel" hidden></div>
+<div id="coord" class="panel"><small>Point at the model for lat / lon</small></div>
+<div id="card" class="panel"></div>
+<div id="tip" class="panel"></div>
+<div id="loading"><div class="sp"></div><div id="loadMsg">Loading the 3D model…</div></div>
+<script>window.__loadErr=m=>{const o=document.getElementById("loading"),l=document.getElementById("loadMsg");if(o){o.classList.remove("out");o.classList.add("err");o.style.display="";}if(l)l.textContent="Could not load the 3D view: "+m;};addEventListener("error",e=>__loadErr(e.message||e));addEventListener("unhandledrejection",e=>__loadErr(e.reason&&e.reason.message||e.reason));</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pid = new URLSearchParams(location.search).get('p') || 'existing-road-3d';
+const step = async (t, p) => { $('loadMsg').textContent = t; await new Promise(r => { let done = false; const go = () => { if (!done) { done = true; setTimeout(r, 0); } }; requestAnimationFrame(go); setTimeout(go, 40); }); };
+const D = await (await fetch(`/twin3d/projects/${encodeURIComponent(pid)}/existing_road.json`, { cache: 'no-store' })).json();
+// utility shifting project: same "Utility Details" drawing, same local origin -> its obstacles, reports and schedule are fused into this 3D
+const UPID = new URLSearchParams(location.search).get('u') || 'utility-shifting-omr';
+$('loadMsg').textContent = 'Loading the utility drawing…';
+const U = await (await fetch(new URLSearchParams(location.search).get('data') || `/twin3d/projects/${encodeURIComponent(UPID)}/utility.json`, { cache: 'no-store' })).json();
+
+// ------------------------------------------------------------------ 3D: the Baiyyappanahalli twin (/viewer) is the scene; the existing flyover
+// and its dismantling are added into it (same origin, so the twin's THREE, scene, camera and controls are used directly)
+const TWIN_PID = new URLSearchParams(location.search).get('ground') || 'existing-road-atgrade';   // today's ground: Plan atgrade only
+await step('Loading the Baiyyappanahalli 3D twin…', 8);
+const frame = $('twinFrame');
+frame.src = `/twin3d/twin/index.html?p=${TWIN_PID}#skip`;
+const TW = await new Promise((res, rej) => {
+  const pi = setInterval(() => { const t = frame.contentWindow && frame.contentWindow.__twin; if (t) { clearInterval(pi); res(t); } }, 500);
+  setTimeout(() => { clearInterval(pi); rej(new Error('the Baiyyappanahalli 3D twin did not load')); }, 300000);
+});
+const THREE = TW.THREE, mergeGeometries = TW.mergeGeometries, FW = frame.contentWindow, FD = frame.contentDocument;
+// the viewer's own panels are covered by this page's controls; the 3D itself is left exactly as the viewer shows it
+FD.head.insertAdjacentHTML('beforeend', '<style>#title,#side,#mini,#modes,#help,#joy,#zoomctl,#build,#infobox,#coord,#card,#wxchip,#devcredit,#prog,#updform,#lightbox{display:none!important}</style>');
+// drawing coordinates -> twin coordinates: both are UTM 43N, only the local origins differ
+{ const TO = TW.D.meta.utmOrigin || TW.D.meta.origin, SX = D.meta.origin[0] - TO[0], SY = D.meta.origin[1] - TO[1];
+  const sp = p => { p[0] += SX; p[1] += SY; }, sl = a => (a || []).forEach(sp), sr = r => (r || []).forEach(sl);
+  delete D.roads;    // built between the drawing's pink "Proposed ROW" lines = construction barricades, not road: never used
+  for (const r of D.tail || []) { sl(r.outer); sr(r.holes); }
+  for (const m of [...(D.elevated || []), ...(D.soffit || []), ...(D.boxSlab || [])]) sl(m.v);
+  sr(D.walls); sl(D.deck); sr(D.ribs); sr(D.boxWalls); sr(D.rails); sl(D.loopInner); sl(D.feet);
+  for (const p of [...(D.piers || []), ...(D.box || [])]) sl(p.poly);
+  for (const h of D.hammer || []) sp(h.p); if (D.abut) sp(D.abut.p); for (const ab of D.abuts || []) sp(ab.p);
+  for (const e of D.elements || []) { (e.poly || []).forEach(sl); if (e.c) sp(e.c); }
+  for (const k in D.routes || {}) sl(D.routes[k]);
+  for (const p of D.poles || []) sp(p.p);
+  if (D.meta.rotary) sp(D.meta.rotary);
+  D.meta.origin = [TO[0], TO[1]];
+  // utility drawing -> twin: its own origin (the same as the existing road's, but read it, do not assume it)
+  const UX = U.meta.origin[0] - TO[0], UY = U.meta.origin[1] - TO[1], up = p => { p[0] += UX; p[1] += UY; }, ul = a => (a || []).forEach(up);
+  for (const u of U.util) up(u.p);
+  for (const f of U.foundations || []) { up(f.c); if (f.colP) up(f.colP); for (const q of f.piles) up(q.p); }
+  for (const d of U.pipeDiv || []) { ul(d.old); ul(d.new); }
+  for (const p of U.pipes || []) ul(p.pts);
+  for (const p of U.piers || []) up(p.p);
+  for (const l of U.lines || []) ul(l.pts);
+  for (const c of U.caps || []) ul(c.pts);
+  if (U.pipeNote?.at) up(U.pipeNote.at);
+  for (const r of U.roadPolys || []) { ul(r.outer); (r.holes || []).forEach(ul); }      // the barricaded work zone (pink lines)
+  U.shift = [UX, UY]; U.meta.origin = [TO[0], TO[1]]; }
+const A = D.meta.assumptions, DECK = A.deckLevel, OX = D.meta.origin[0], OY = D.meta.origin[1];
+const GS = D.meta.geoShift || [0, 0];                               // geo correction (m) from project geoAnchor
+// twin local metres <-> real-world UTM 43N (what a surveyor's DGPS / total station reads)
+const realOf = p => [p[0] + OX + GS[0], p[1] + OY + GS[1]];
+const localOf = (e, n) => [e - OX - GS[0], n - OY - GS[1]];
+const ONLY = (q => ['tree', 'bescom', 'bwssb', 'other'].includes(q) ? q : null)(new URLSearchParams(location.search).get('only'));
+if (ONLY) document.documentElement.dataset.only = ONLY;
+$('ttl').textContent = ONLY === 'tree' ? 'Tree cutting · live progress' : 'Utility shifting · live progress';
+document.title = 'Utility shifting – live progress · ' + D.meta.name.replace(/^Existing Road 3D\s*[–-]\s*/, '');
+$('meta').textContent = `${D.meta.name.replace(/^Existing Road 3D\s*[–-]\s*/, 'Existing road – ')} · from ${D.meta.source} · UTM 43N`;
+const PIPE_TOP_RL_TXT = /RL\s*([\d.]+)/.exec(U.pipeNote?.text || '')?.[1] || '–';
+$('basis').innerHTML = `<b>Utilities</b> (trees, poles, transformers, boards, signals, BWSSB line, piles): every item of the "${esc(U.meta.source)}" drawing at its drawn spot.<br><b>Safety barricades</b>: the drawing's pink lines (layer "Proposed ROW") are the construction safety barricades, shown as 3 m G.I. sheets; utilities inside them are dismantled or shifted. They are not road edges.<br><b>Progress</b>: the daily site reports of each department, replayed up to the chosen day; items worked on that day carry a yellow ring. A report posted anywhere appears here at once.<br><b>Stages</b>: each department's sign-offs (permission / estimate, shutdown, new pole erected, lines transferred, charged, old removed; felled, cleared) with the approval ref; a new spot is "planned" until its as-built DGPS / total-station fix is reported.<br><b>Underground</b> (U): see-through ground; BWSSB 300 mm line at true size. Its cover = surveyed ground RL − pipe top RL (drawing: RL ${esc(PIPE_TOP_RL_TXT)}); until ground levels are entered it is <b>assumed</b> 1.2 m and flagged. Other buried services (BESCOM HT/LT, OFC, sewer, gas) appear only as the survey team records them. Pile lengths are not in the drawing: the stubs are indicative.<br><b>Positions</b>: as drawn, until DGPS check points are entered (Site survey).<br><b>Today's road</b>: existing ROB, ramps, loop and box underpass from the same drawing; ground and at-grade roads from "Plan atgrade".`;
+
+await step('Building roads & flyover…', 20);
+// ------------------------------------------------------------------ helpers
+const W = (p, h = 0) => new THREE.Vector3(p[0], h, -p[1]);
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const inPoly = (p, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
+const offsetLine = (pts, d) => pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; const vx = b[0] - a[0], vy = b[1] - a[1], n = Math.hypot(vx, vy) || 1; return [p[0] - vy / n * d, p[1] + vx / n * d, ...p.slice(2)]; });
+function tex(draw, w = 256, h = 64) { const c = FD.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
+const noise = (g, w, h, base, n, a = 0.08) => { if (base) { g.fillStyle = base; g.fillRect(0, 0, w, h); } for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${Math.random() * a})`; const s = 1 + Math.random() * 3; g.fillRect(Math.random() * w, Math.random() * h, s, s); } };
+const stripes = (g, w, h, n, c1, c2, wear = .12) => { for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? c2 : c1; g.fillRect(i * w / n, 0, w / n + 1, h); } noise(g, w, h, null, 2500, wear); };
+const T = {
+  asphalt: tex((g, w, h) => noise(g, w, h, '#5f5e5a', 5000), 256, 256),
+  ground: tex((g, w, h) => { noise(g, w, h, '#b9ab8c', 9000, .1); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(110,130,70,${Math.random() * .25})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 4 + Math.random() * 14, 0, 7); g.fill(); } }, 512, 512),
+  debris: tex((g, w, h) => { noise(g, w, h, '#a89377', 6000, .15); for (let i = 0; i < 300; i++) { g.fillStyle = ['#d8d2c4', '#8a7b66', '#c96f3b', '#6f8a4a', '#e9e5dc', '#5f7d3c'][i % 6]; g.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 6, 2 + Math.random() * 5); } }, 512, 512),
+  blueWhite: tex((g, w, h) => stripes(g, w, h, 8, '#6a9bd8', '#e8eaf0'), 256, 128),       // walls, piers, fascia, arches (photos)
+  wallLow: tex((g, w, h) => { stripes(g, w, h, 8, '#8ea7c9', '#dfe3ea'); g.fillStyle = 'rgba(70,70,70,.35)'; g.fillRect(0, h * .6, w, h * .4); }, 256, 128),
+  barrier: tex((g, w, h) => { g.fillStyle = '#262626'; g.fillRect(0, 0, w / 2, h); g.fillStyle = '#e4e4e0'; g.fillRect(w / 2, 0, w / 2, h);
+    for (let i = 0; i < 500; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(200,200,195,.6)' : 'rgba(40,40,40,.5)'; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 5, 1 + Math.random() * 4); } }, 128, 64),
+  fence: tex((g, w, h) => { g.strokeStyle = 'rgba(55,50,45,.95)'; g.lineWidth = 1.4; for (let i = -h; i < w; i += 10) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + h, h); g.stroke(); g.beginPath(); g.moveTo(i + h, 0); g.lineTo(i, h); g.stroke(); } g.fillStyle = '#3a342e'; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 3, h); }, 128, 128),
+  fascia: tex((g, w, h) => stripes(g, w, h, 12, '#86b4e0', '#e6ebf0', .16), 256, 128),     // bridge girder: wide pale-blue / white stripes (Street View)
+  pier: tex((g, w, h) => stripes(g, w, h, 6, '#79a9db', '#e3e8ee', .14), 128, 128),
+  pierWhite: tex((g, w, h) => { noise(g, w, h, '#e6e9ee', 3000, .12); g.fillStyle = '#6f9fd8'; g.fillRect(0, 0, w * .09, h); g.fillRect(w * .91, 0, w * .09, h); for (let i = 0; i < 20; i++) { g.fillStyle = `rgba(90,85,75,${Math.random() * .15})`; g.fillRect(Math.random() * w, Math.random() * h * .5, 2, 10 + Math.random() * 40); } }, 128, 128),   // Street View 24-26: white piers with blue edge trim
+  arch: tex((g, w, h) => { noise(g, w, h, '#a3cdf2', 3000, .08); for (let i = 0; i < 6; i++) { g.fillStyle = `rgba(255,255,255,${.08 + Math.random() * .12})`; g.fillRect(Math.random() * w, 0, 6 + Math.random() * 30, h); } }, 256, 64),
+  panel: tex((g, w, h) => { noise(g, w, h, '#a9a69e', 3000, .1); g.fillStyle = 'rgba(60,55,50,.75)'; g.fillRect(0, 0, 3, h); g.fillStyle = 'rgba(95,90,82,.5)'; g.fillRect(0, h - 6, w, 6);
+    g.fillStyle = '#8ab6e0'; g.fillRect(0, h * .86, w, h * .14); for (let i = 0; i < 25; i++) { g.fillStyle = `rgba(70,60,50,${Math.random() * .25})`; g.fillRect(Math.random() * w, Math.random() * h * .8, 2, 6 + Math.random() * 20); } }, 128, 128),
+  ballast: tex((g, w, h) => noise(g, w, h, '#8b8378', 6000, .2), 128, 128),
+  concrete: tex((g, w, h) => noise(g, w, h, '#c4c1b8', 4000, .07), 256, 256),
+};
+const mat = o => new THREE.MeshStandardMaterial({ roughness: .92, metalness: 0, ...o });
+const M = {
+  asphalt: mat({ map: T.asphalt, side: THREE.DoubleSide }), asphaltG: mat({ map: T.asphalt, polygonOffset: true, polygonOffsetFactor: -1 }),
+  bw: mat({ map: T.blueWhite, side: THREE.DoubleSide }), wall: mat({ map: T.wallLow, side: THREE.DoubleSide }), barrier: mat({ map: T.barrier, side: THREE.DoubleSide }),
+  fascia: mat({ map: T.fascia, side: THREE.DoubleSide }), pier: mat({ map: T.pier }), pierW: mat({ map: T.pierWhite }), pipe: mat({ color: '#d9d6cf', roughness: .6 }), kerb: mat({ color: '#b8b4aa' }), arch: mat({ color: '#5f9ee0', roughness: .85 }), archW: mat({ color: '#eef1f5', roughness: .85 }), panel: mat({ map: T.panel, side: THREE.DoubleSide }), hanger: mat({ color: '#e9ecef', roughness: .8 }),
+  conc: mat({ map: T.concrete, side: THREE.DoubleSide }), blue: mat({ color: '#5f93d6', roughness: .8 }), white: mat({ color: '#eef0f5', roughness: .8 }),
+  fence: new THREE.MeshStandardMaterial({ map: T.fence, transparent: true, alphaTest: .25, side: THREE.DoubleSide, roughness: .8, metalness: .3 }),
+  steel: mat({ color: '#3a342e', metalness: .4, roughness: .6 }), line: new THREE.MeshBasicMaterial({ color: '#f2f0e8', polygonOffset: true, polygonOffsetFactor: -4 }), yline: new THREE.MeshBasicMaterial({ color: '#e8b923', polygonOffset: true, polygonOffsetFactor: -4 }),
+};
+
+// ------------------------------------------------------------------ renderer / scene
+// the twin renders, lights and shades the scene (sky, sun, shadows, ground, roads, buildings, railway, trees)
+const scene = TW.scene, camera = TW.camera, controls = TW.controls, UPD0 = controls.update;
+const renderer = { domElement: FD.getElementById('c') };
+const dc = [D.deck.reduce((s, p) => s + p[0], 0) / D.deck.length, D.deck.reduce((s, p) => s + p[1], 0) / D.deck.length];
+const bc = W(dc);
+
+const ROOT = new THREE.Group(); ROOT.name = 'existingFlyover'; scene.add(ROOT);
+const groups = {}; const G = k => groups[k] || (groups[k] = (() => { const g = new THREE.Group(); ROOT.add(g); return g; })());
+const tg = (o, id) => { o.traverse(x => x.userData.el = id); return o; };
+const shadow = (m, c = true, r = true) => { m.castShadow = c; m.receiveShadow = r; return m; };
+
+// flat polygon (with holes) at a level function
+function polyMesh(outer, holes, lvl, m, uvScale = 8) {
+  const ok = r => r && r.length >= 3;
+  const tri = THREE.ShapeUtils.triangulateShape(outer.map(p => new THREE.Vector2(p[0], p[1])), (holes || []).filter(ok).map(h => h.map(p => new THREE.Vector2(p[0], p[1]))));
+  const all = [...outer, ...(holes || []).filter(ok).flat()], pos = [], uv = [];
+  for (const p of all) { pos.push(p[0], lvl(p), -p[1]); uv.push(p[0] / uvScale, p[1] / uvScale); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(tri.flat()); g.computeVertexNormals(); return shadow(new THREE.Mesh(g, m), false);
+}
+// triangle mesh from the builder ({v:[[x,y,z]], i}), z offset
+function triMesh(m, material, dz = 0, uvScale = 8) {
+  const pos = [], uv = []; for (const [x, y, z] of m.v) { pos.push(x, z + dz, -y); uv.push(x / uvScale, y / uvScale); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(m.i); g.computeVertexNormals(); return shadow(new THREE.Mesh(g, material));
+}
+// vertical strip along [x,y,...] points between lo(p) and hi(p)
+function strip(pts, lo, hi, m, uLen) {
+  const pos = [], uv = [], idx = []; let s = 0;
+  pts.forEach((p, i) => { if (i) s += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]);
+    pos.push(p[0], lo(p), -p[1], p[0], hi(p), -p[1]); uv.push(s / uLen, 0, s / uLen, 1);
+    if (i) { const k = i * 2; idx.push(k - 2, k, k - 1, k - 1, k, k + 1); } });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  return shadow(new THREE.Mesh(g, m));
+}
+// horizontal ribbon along a polyline (z from 3rd coordinate or constant)
+function ribbon(pts, w, y, m, uvLen = 4) {
+  const L = offsetLine(pts, w / 2), R = offsetLine(pts, -w / 2), pos = [], uv = [], idx = []; let s = 0;
+  pts.forEach((p, i) => { if (i) s += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); const z = typeof y === 'function' ? y(p) : y;
+    pos.push(L[i][0], z, -L[i][1], R[i][0], z, -R[i][1]); uv.push(0, s / uvLen, 1, s / uvLen);
+    if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  return shadow(new THREE.Mesh(g, m), false);
+}
+// extrude a plan polygon from z0 to z1
+function prism(poly, z0, z1, m) {
+  const sh = new THREE.Shape(poly.map(p => new THREE.Vector2(p[0], p[1])));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, z0, 0);
+  return shadow(new THREE.Mesh(g, m));
+}
+
+// at-grade roads, buildings and railway come from the twin
+
+// ------------------------------------------------------------------ flyover: ramps, loop, junctions (one surface with levels)
+// loop tail: at grade from the loop foot, through the box underpass under the junction deck (box top D.boxTop) to its far end
+const BOXTOP = D.boxTop || 4.5, TAIL = (D.tail || []).map(t => t.outer).filter(r => r && r.length > 2);
+const segDist = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)); return Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]); };
+const nearTail = (p, d = 1.2) => TAIL.some(r => inPoly(p, r) || r.some((a, i) => segDist(p, a, r[(i + 1) % r.length]) < d));
+// the box underpass is only where the drawing has it: under the loop branch, between its two Span walls (D.box / D.boxWalls). The
+// converter filled the whole fork between the loop branch and the NE ramp with one deck over the tail; the drawing has two separate
+// flyovers there (the ROB carrying on as the NE ramp, and the loop branch), with the tail road open to the sky between them.
+const BOXHULL = (() => { const P = [...(D.box || []).flatMap(b => b.poly), ...(D.boxWalls || []).flat()].map(p => [p[0], p[1]]); if (P.length < 3) return null;
+  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+  for (const p of P) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (const p of P.slice().reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1)); })();
+const inBox = (p, d = 1.0) => !!BOXHULL && (inPoly(p, BOXHULL) || BOXHULL.some((a, i) => segDist(p, a, BOXHULL[(i + 1) % BOXHULL.length]) < d));
+const inTail = p => TAIL.some(r => inPoly(p, r));
+const openSky = p => inTail(p) && !inBox(p, 3.0);   // the builder already opens the tail; this only catches leftovers
+const deckEdges = [];        // edges of the deck left open by that cut: they get the deck's edge girder and parapet
+function cutOverTail(m) {
+  return m;   // the builder (tools/build_existing_road.py) opens the tail exactly; cutting triangles here left stray parapets
+  const I = [], cnt = new Map(), key = (a, b) => a < b ? a + ',' + b : b + ',' + a, kept = [];
+  for (let k = 0; k < m.i.length; k += 3) { const t = [m.i[k], m.i[k + 1], m.i[k + 2]], c = [0, 1].map(j => (m.v[t[0]][j] + m.v[t[1]][j] + m.v[t[2]][j]) / 3);
+    const drop = openSky(c); for (let e = 0; e < 3; e++) { const kk = key(t[e], t[(e + 1) % 3]); const v = cnt.get(kk) || [0, 0]; v[drop ? 1 : 0]++; cnt.set(kk, v); }
+    if (!drop) { I.push(...t); kept.push(t); } }
+  if (I.length === m.i.length) return m;
+  for (const t of kept) for (let e = 0; e < 3; e++) { const a = t[e], b = t[(e + 1) % 3], v = cnt.get(key(a, b)); if (v[1] > 0 && v[0] === 1) deckEdges.push([m.v[a], m.v[b]]); }
+  return { v: m.v, i: I };
+}
+for (const m of D.elevated) G('flyover').add(triMesh(cutOverTail(m), M.asphalt, 0));
+const nEdge = deckEdges.length;
+for (const m of D.soffit) G('flyover').add(triMesh(cutOverTail(m), M.conc, 0));
+deckEdges.length = nEdge;
+for (const [a, b] of deckEdges) { if (Math.min(a[2], b[2]) < BOXTOP) continue;
+  G('flyover').add(strip([a, b], p => p[2] - 1.1, p => p[2] + 0.05, M.fascia, 3.5)); G('flyover').add(strip([a, b], p => p[2] + 0.05, p => p[2] + A.parapet, M.barrier, 3.0)); }
+if (D.loopInner) { const t = T.debris.clone(); t.needsUpdate = true;
+  G('flyover').add(polyMesh(D.loopInner, [], p => 0.4 + 0.7 * Math.sin(p[0] * .21) * Math.cos(p[1] * .17), mat({ map: t }), 12)); }
+// the loop route stays at road level all the way through the box (its levels there were sampled off the deck above it) and runs on
+// to the tail's far end, so traffic drives through the underpass instead of climbing into the deck
+{ const k = Object.keys(D.routes).find(k => /^Loop/.test(k)), r = k && D.routes[k];
+  if (r && TAIL.length) { const i0 = r.findIndex(p => p[2] <= 0.01);
+    if (i0 >= 0) { for (let i = i0; i < r.length; i++) if (nearTail(r[i], 3)) r[i][2] = 0;
+      const a = r[i0], b = r[r.length - 1], n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / n, uy = (b[1] - a[1]) / n;
+      const pr = p => (p[0] - a[0]) * ux + (p[1] - a[1]) * uy, all = TAIL.flat(), pmax = Math.max(...all.map(pr));
+      const endPts = all.filter(p => pr(p) > pmax - 1.5), end = [endPts.reduce((s, p) => s + p[0], 0) / endPts.length, endPts.reduce((s, p) => s + p[1], 0) / endPts.length];
+      const back = [end[0] - ux * 2, end[1] - uy * 2, 0];
+      if (pr(back) > pr(r[r.length - 1]) + 1) r.push(back); } } }
+for (const w of D.walls) {
+  // wall face (striped retaining wall, or a striped fascia where the road passes over something), then crash-barrier parapet
+  // split into runs: on embankment (retaining wall + black/white barrier) vs. open below (viaduct: one deep striped edge girder, Street View)
+  // vs. a box-underpass portal (the wall stands on the box top over the loop tail, so the tail road passes through)
+  const runs = []; let cur = null;
+  const kind = p => p[2] > 1.0 && openSky(p) ? 'skip' : nearTail(p) && inBox(p, 2.5) && p[2] > BOXTOP + 0.3 ? 'portal' : p[3] > .5 ? 'open' : 'wall';
+  w.forEach((p, i) => { const k = kind(p); if (!cur || cur.k !== k) { cur = { k, open: k === 'open', pts: cur ? [w[i - 1]] : [] }; runs.push(cur); } cur.pts.push(p); });
+  for (const r of runs) { if (r.pts.length < 2 || r.k === 'skip') continue;
+    if (r.k === 'portal') { G('flyover').add(strip(r.pts, () => BOXTOP, p => p[2] + 0.05, M.bw, 3.2)); G('flyover').add(strip(r.pts, p => p[2] + 0.05, p => p[2] + A.parapet, M.barrier, 3.0)); continue; }
+    if (r.open) { G('flyover').add(strip(r.pts, p => p[2] - 1.1, p => p[2] + 0.05, M.fascia, 3.5));   // edge girder (open below)
+      G('flyover').add(strip(r.pts, p => p[2] + 0.05, p => p[2] + Math.max(A.parapet, 1.1), M.barrier, 3.0)); continue; }   // crash barrier >= 1.1 m (IRC:SP:90)
+    G('flyover').add(strip(r.pts, p => p[3], p => p[2] + 0.05, M.wall, 3.2));
+    G('flyover').add(strip(r.pts, p => p[2] + 0.05, p => p[2] + A.parapet, M.barrier, 3.0)); }
+}
+// box underpass: where the tail runs under the loop branch it gets a ceiling at the box top and striped side walls (photo 36)
+if (TAIL.length) {
+  const rc = new THREE.Raycaster(), DN = new THREE.Vector3(0, -1, 0), top = G('flyover').children.filter(m => m.isMesh);
+  const covered = (x, y) => { if (!inBox([x, y], 1.5)) return false;   // only the drawn box (Span walls), not where a ramp edge overhangs the tail end
+    rc.set(new THREE.Vector3(x, 40, -y), DN); rc.far = 60; const h = rc.intersectObjects(top, false).find(h => h.point.y > BOXTOP + 0.4); return !!h; };
+  const ceil = [], side = [], S = 1.0;
+  for (const r of TAIL) {
+    const xs = r.map(p => p[0]), ys = r.map(p => p[1]);
+    for (let x = Math.min(...xs); x < Math.max(...xs); x += S) for (let y = Math.min(...ys); y < Math.max(...ys); y += S) {
+      const c = [x + S / 2, y + S / 2]; if (!inPoly(c, r) || !covered(c[0], c[1])) continue;
+      ceil.push(x, BOXTOP, -y, x + S, BOXTOP, -y, x + S, BOXTOP, -(y + S), x, BOXTOP, -y, x + S, BOXTOP, -(y + S), x, BOXTOP, -(y + S)); }
+    for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / S));
+      for (let k = 0; k < n; k++) { const p = lerp(a, b, k / n), q = lerp(a, b, (k + 1) / n); if (!covered(...lerp(p, q, .5))) continue;
+        side.push([p, q]); } }
+  }
+  if (ceil.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ceil, 3)); g.computeVertexNormals(); G('piers').add(tg(shadow(new THREE.Mesh(g, M.conc)), 'box')); }
+  if (side.length) G('piers').add(tg(new THREE.Group().add(...side.map(([p, q]) => strip([p, q], () => 0, () => BOXTOP, M.bw, 3.2))), 'box'));
+  console.log('box underpass: ceiling', ceil.length / 18, 'm2, side wall', side.length, 'm');
+}
+// road markings: double solid yellow centre line + solid white edge lines
+{
+  const dashes = [], yel = [], deckPoly = D.deck;
+  for (const [name, r] of Object.entries(D.routes)) {
+    let s = 0; for (let i = 1; i < r.length; i++) {
+      const a = r[i - 1], b = r[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (let d = 0; d < L; d += 2) { const t0 = d / L, t1 = Math.min(1, (d + 2.05) / L), p0 = lerp(a, b, t0), p1 = lerp(a, b, t1);
+        if (!name.startsWith('SW') && inPoly(p0, deckPoly)) continue;
+        const z0 = a[2] + (b[2] - a[2]) * t0 + 0.09, z1 = a[2] + (b[2] - a[2]) * t1 + 0.09; if (Math.abs(z1 - z0) > .6) continue;
+        for (const o of [-0.17, 0.17]) { const q = offsetLine([[...p0], [...p1]], o);
+          yel.push(ribbon(q, 0.12, p => (Math.hypot(p[0] - q[0][0], p[1] - q[0][1]) < .01 ? z0 : z1), M.yline).geometry); } }
+      s += L;
+    }
+  }
+  // no yellow centre lines on the flyover (user, 06-12-2026: "remove those yellow lines")
+  // solid white edge lines, 0.5 m in from each kerb/wall, on the road side
+  const cl = Object.values(D.routes).flat(), near = q => Math.min(...cl.map(c => Math.hypot(c[0] - q[0], c[1] - q[1])));
+  for (const w of D.walls) { if (w.length < 2) continue; const m = Math.floor(w.length / 2);
+    const A2 = offsetLine(w, 0.5), B2 = offsetLine(w, -0.5), pts = near(A2[m]) < near(B2[m]) ? A2 : B2;
+    for (let i = 1; i < pts.length; i++) { if (Math.abs(w[i][2] - w[i - 1][2]) > 1.5) continue; const za = w[i - 1][2] + .09, zb = w[i][2] + .09, q = [pts[i - 1], pts[i]];
+      dashes.push(ribbon(q, 0.15, p => (p === q[0] ? za : zb), M.line).geometry); } }
+  if (dashes.length) G('flyover').add(new THREE.Mesh(mergeGeometries(dashes), M.line));
+}
+
+await step('Building bridge & arches…', 45);
+// ------------------------------------------------------------------ rail over-bridge: deck, piers, arches (drawing + photos)
+{
+  const deck = D.deck, SOF = DECK - 1.8;
+  G('bridge').add(polyMesh(deck, [], () => SOF, M.conc));
+  for (let i = 0; i < deck.length; i++) G('bridge').add(strip([deck[i], deck[(i + 1) % deck.length]], () => SOF, () => DECK + 0.04, M.fascia, 3.5));
+  const [rA, rB] = D.ribs;
+  for (const r of [rA, rB]) {           // parapet: precast grey concrete panels on a blue kerb beam (Street View)
+    G('bridge').add(strip(r, () => DECK, () => DECK + 1.6, M.panel, 2.4));
+    // road side (photos 44-56): low black/white kerb ~0.6 m with a brown-framed chain-link fence ~1.5 m on top
+    G('bridge').add(strip(offsetLine(r, .25), () => DECK, () => DECK + .6, M.barrier, 1.6));
+    G('bridge').add(strip(offsetLine(r, .25), () => DECK + .6, () => DECK + 2.1, M.fence, 2.4));
+    G('bridge').add(ribbon(offsetLine(r, .25), .08, DECK + 2.1, M.steel));
+    const n = Math.round(Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]) / 2.4), posts = [];
+    for (let i = 0; i <= n; i++) posts.push(new THREE.BoxGeometry(.12, 2.2, .12).translate(...W(lerp(...offsetLine(r, .25).slice(0, 2), i / n), DECK + 1.1).toArray()));
+    G('bridge').add(shadow(new THREE.Mesh(mergeGeometries(posts), M.steel)));
+  }
+  const mid = [lerp(rA[0], rB[0], .5), lerp(rA[1], rB[1], .5)];
+  G('bridge').add(strip(offsetLine(mid, .3), () => DECK, () => DECK + .6, M.barrier, 1.2));
+  G('bridge').add(strip(offsetLine(mid, -.3), () => DECK, () => DECK + .6, M.barrier, 1.2));
+  // arches: each rib carries two spans (split at the centre pier), blue / white blocks, hangers, cross beam at each crown
+  const RISE = A.archRise, SEG = 48, crowns = [[], []];
+  [rA, rB].forEach((r, k) => {
+    const ts = D.ribT[k];
+    for (let s = 0; s < ts.length - 1; s++) {
+      const P = t => W(lerp(r[0], r[1], ts[s] + (ts[s + 1] - ts[s]) * t), DECK + 0.9 + RISE * 4 * t * (1 - t));
+      for (let i = 0; i < SEG; i++) { const p = P(i / SEG), q = P((i + 1) / SEG), m = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.5, p.distanceTo(q) + .02), (i >> 1) % 2 ? M.archW : M.arch)); m.position.copy(p).lerp(q, .5); m.lookAt(q); G('bridge').add(tg(m, `arch-R${k + 1}-S${s + 1}`)); }
+      for (let j = 1; j < 8; j++) { const t = j / 8, top = P(t), h = top.y - DECK - .7; if (h < .8) continue; const m = shadow(new THREE.Mesh(new THREE.BoxGeometry(.6, h, .6), j % 2 ? M.hanger : M.arch)); m.position.set(top.x, DECK + h / 2, top.z); G('bridge').add(tg(m, `hang-S${s + 1}`)); }
+      crowns[k].push(P(.5));
+    }
+  });
+  // diagonal portal braces between the two ribs either side of each crown (Street View)
+  for (let s = 0; s < D.ribT[0].length - 1; s++) for (const [t1, t2] of [[.3, .42], [.7, .58]]) {
+    const Pk = (k, t) => { const r = k ? rB : rA, ts = D.ribT[k]; return W(lerp(r[0], r[1], ts[s] + (ts[s + 1] - ts[s]) * t), DECK + 0.9 + RISE * 4 * t * (1 - t)); };
+    for (const [a, b] of [[Pk(0, t1), Pk(1, t2)], [Pk(1, t1), Pk(0, t2)]]) { const m = shadow(new THREE.Mesh(new THREE.BoxGeometry(.5, .7, a.distanceTo(b)), M.fascia)); m.position.copy(a).lerp(b, .5); m.lookAt(b); G('bridge').add(tg(m, `hang-S${s + 1}`)); }
+  }
+  crowns[0].forEach((p, s) => { const q = crowns[1][s]; if (!q) return; const len = p.distanceTo(q), g = new THREE.Group(), n = 12;
+    for (let i = 0; i < n; i++) { const m = shadow(new THREE.Mesh(new THREE.BoxGeometry(.6, .9, len / n + .02), M.fascia)); m.position.z = -len / 2 + (i + .5) * len / n; g.add(m); }
+    g.position.copy(p).lerp(q, .5); g.position.y += .3; g.lookAt(q.x, q.y + .3, q.z); G('bridge').add(tg(g, `hang-S${s + 1}`)); });
+  // bridge piers / abutments from the drawing (Culvert / Concrete Structure strips)
+  D.piers.forEach((pr, pi) => { const pid_ = `bpier-${pi + 1}`;
+    if (pr.kind === 'abutment') { G('piers').add(tg(prism(pr.poly, 0, SOF, M.pier), pid_)); return; }
+    G('piers').add(tg(prism(pr.poly, SOF - 1.0, SOF, M.conc), pid_));                           // pier cap
+    const pts = pr.poly; let best = [0, 1], bl = 0;                                     // long axis of the strip
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const l = Math.hypot(pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]); if (l > bl) { bl = l; best = [i, j]; } }
+    const a = pts[best[0]], b = pts[best[1]], c = [pr.poly.reduce((s, p) => s + p[0], 0) / pts.length, pr.poly.reduce((s, p) => s + p[1], 0) / pts.length];
+    const ux = (b[0] - a[0]) / bl, uy = (b[1] - a[1]) / bl, n = Math.max(2, Math.round(bl / 9));
+    for (let i = 0; i < n; i++) { const t = (i + .5) / n - .5, p = [c[0] + ux * bl * t * .92, c[1] + uy * bl * t * .92];
+      const col = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.7, SOF - 1.0, 1.7), M.pier)); col.position.copy(W(p, (SOF - 1.0) / 2)); G('piers').add(tg(col, pid_)); }
+  });
+}
+// box underpass walls (Span layer) where the loop tail passes under the junction
+for (const m of D.boxSlab || []) G('piers').add(tg(triMesh(m, M.conc, 0), 'box'));
+for (const w of D.boxWalls || []) G('piers').add(tg(strip(w, () => 0, () => D.boxTop || 4, M.bw, 3.2), 'box'));   // box underpass side walls (photo 36)
+
+// SE ramp viaduct: hammerhead piers (site photos), abutment where it meets the retaining-wall part
+function hammerPier(h, white) {
+  // Street View: a wide flat wall-column (blue / white stripes), short chamfered cap arms, bearing plinths, deck slab overhangs beyond the cap
+  const g = new THREE.Group(), deckD = 1.0, capD = 1.0, colH = Math.max(1, h.top - deckD - .25 - capD), w = h.w, cw = Math.max(3.2, w * .55), capW = Math.min(w - 1.6, cw + 1.8), t = 1.3;
+  const col = shadow(new THREE.Mesh(new THREE.BoxGeometry(cw, colH, t), white ? M.pierW : M.pier)); col.position.y = colH / 2; g.add(col);
+  const sh = new THREE.Shape([[-cw / 2, 0], [cw / 2, 0], [capW / 2, capD * .55], [capW / 2, capD], [-capW / 2, capD], [-capW / 2, capD * .55]].map(([x, y]) => new THREE.Vector2(x, y)));
+  const cg = new THREE.ExtrudeGeometry(sh, { depth: t + .3, bevelEnabled: false }); cg.translate(0, colH, -(t + .3) / 2);
+  g.add(shadow(new THREE.Mesh(cg, white ? M.pierW : M.pier)));
+  // drain down-pipe on the column face, plus a pipe along the cap (Street View 21-23)
+  const dp = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, colH + capD, 8), M.pipe); dp.position.set(cw / 2 - .35, (colH + capD) / 2, t / 2 + .12); g.add(dp);
+  const cp = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, capW, 8), M.pipe); cp.rotation.z = Math.PI / 2; cp.position.set(0, colH + capD - .2, t / 2 + .3); g.add(cp);
+  const nb = Math.max(2, Math.round(capW / 1.8)); for (let i = 0; i < nb; i++) { const bear = shadow(new THREE.Mesh(new THREE.BoxGeometry(.9, .25, .9), M.conc)); bear.position.set(-capW / 2 + .6 + i * (capW - 1.2) / (nb - 1), colH + capD + .125, 0); g.add(bear); }
+  g.position.copy(W(h.p)); g.rotation.y = h.a + Math.PI / 2; return g;
+}
+D.hammer.forEach((h, i) => G('piers').add(tg(hammerPier(h, i % 3 === 1), `vpier-${i + 1}`)));
+if (D.abut) { const a = D.abut, m = shadow(new THREE.Mesh(new THREE.BoxGeometry(a.w, a.top, .8), M.wall)); m.position.copy(W(a.p, a.top / 2)); m.rotation.y = a.a + Math.PI / 2; G('piers').add(tg(m, 'vabut')); }
+(D.abuts || []).forEach((a, i_) => { const m = shadow(new THREE.Mesh(new THREE.BoxGeometry(a.w, a.top, .8), M.wall)); m.position.copy(W(a.p, a.top / 2)); m.rotation.y = a.a + Math.PI / 2; G('piers').add(tg(m, `vabut-${i_ + 1}`)); });
+
+// ------------------------------------------------------------------ CLEARANCE: no tree stands under the flyover, within 4 m of its edges (deck
+// overhang, crash-barrier and pier zone), or inside the loop (bare ground, Google Maps). The twin's surveyed trees there are taken out.
+{
+  const C = 1.0, occ = new Set(), key = (i, j) => i * 100003 + j;
+  const markPoly = r => { const xs = r.map(q => q[0]), ys = r.map(q => q[1]);
+    for (let x = Math.floor(Math.min(...xs)); x <= Math.ceil(Math.max(...xs)); x++) for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++)
+      if (inPoly([x + .5, y + .5], r)) occ.add(key(x, y)); };
+  for (const m of D.elevated || []) for (let k = 0; k < m.i.length; k += 3) markPoly([m.v[m.i[k]], m.v[m.i[k + 1]], m.v[m.i[k + 2]]]);
+  for (const r of [D.deck, D.loopInner]) if (r && r.length > 2) markPoly(r);
+  const near = (x, y, R = 4) => { const i0 = Math.floor(x / C), j0 = Math.floor(y / C); for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) if (occ.has(key(i0 + i, j0 + j))) return true; return false; };
+  const M4 = new THREE.Matrix4(), P = new THREE.Vector3(), Z = new THREE.Matrix4().makeScale(0, 0, 0);
+  const clearTrees = () => { let n = 0; (TW.groups && TW.groups.trees || TW.scene).traverse(o => { if (!o.isInstancedMesh) return; let ch = false;
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); if (M4.elements[0] === 0 && M4.elements[5] === 0 && M4.elements[10] === 0) continue;
+        P.setFromMatrixPosition(M4); if (near(P.x, -P.z)) { o.setMatrixAt(i, Z); ch = true; n++; } }
+      if (ch) o.instanceMatrix.needsUpdate = true; }); return n; };
+  let nT = clearTrees(); setTimeout(() => { nT += clearTrees(); console.log('trees cleared from under / beside the flyover:', nT); }, 4000);
+}
+
+// ------------------------------------------------------------------ TODAY'S SITE: two drawings fused. The ground (roads, medians, footpaths,
+// buildings, trees, railway) is the twin built from "Plan atgrade" alone (projects/existing-road-atgrade, tools/build_twin.py
+// --existing-only: no proposed deck, piers or reserved alignments); the existing ROB, ramps, loop, box underpass and poles on it
+// come from "Utility Details". (1) any proposed layer the viewer remembers is kept off; (2) the loop tail (at grade, through the
+// box) is drawn from Utility Details with white edge lines; (3) twin vehicles never drive under today's ramps and loop;
+// (4) traffic on today's flyover follows the drawing's three drive routes at their drawn levels, keeping left.
+{
+  const keepOff = () => { const tp = FD.getElementById('tProp'); if (tp && tp.checked) { tp.checked = false; tp.dispatchEvent(new FW.Event('change')); } };
+  keepOff(); setInterval(keepOff, 1000);
+  // vehicles stand still on this page (user, 06-12-2026: "make vehicles not move"): the twin's traffic engine is frozen once it exists
+  const freeze = () => { const t = FW.__traffic; if (t && !t.__frozen) { t.__frozen = true; setTimeout(() => { t.update = () => {}; }, 2500); } return !!(t && t.__frozen); };   // after a first placement
+  if (!freeze()) { const fi = setInterval(() => { if (freeze()) clearInterval(fi); }, 500); }
+  // trains stand still on this page (user, 06-12-2026: "stop the trains"): the railway's own hold switch (rail-twin.js __railHold)
+  FW.__railHold = true;
+  // no flower shrubs / hedge balls (bougainvillea, croton, hedge) on this page (user, 06-12-2026): the twin's low instanced shrubs
+  // in its trees group are hidden; real trees (taller) stay
+  const hideShrubs = () => { let n = 0; const tg = TW.groups && TW.groups.trees; if (!tg) return 0;
+    tg.traverse(o => { if (!o.isInstancedMesh || o.userData.kind === 'tree') return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const b = o.geometry.boundingBox; if (b.max.y - b.min.y < 1.6 && b.max.x - b.min.x < 2) { o.visible = false; n++; } }); return n; };
+  hideShrubs(); { let k = 0; const hi = setInterval(() => { hideShrubs(); if (++k > 10) clearInterval(hi); }, 1000); }
+  // (2) loop tail road surface + edge lines 0.3 m in (the twin's edge rule)
+  { const polys = (D.tail || []).filter(r => r.outer && r.outer.length > 2);
+    const gs = polys.map(r => { const sh = new THREE.Shape(r.outer.map(p => new THREE.Vector2(p[0], p[1]))); for (const h of r.holes || []) sh.holes.push(new THREE.Path(h.map(p => new THREE.Vector2(p[0], p[1]))));
+      const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); g.translate(0, 0.08, 0); const P = g.attributes.position, uv = [];
+      for (let i = 0; i < P.count; i++) uv.push(P.getX(i) / 8, P.getZ(i) / 8); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return g.index ? g.toNonIndexed() : g; });
+    if (gs.length) { const m = shadow(new THREE.Mesh(mergeGeometries(gs), new THREE.MeshStandardMaterial({ map: T.asphalt, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -3 })), false, true); m.name = 'loopTail'; G('today').add(m); }
+    const v = [], area = r => { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
+    for (const r of polys) { const s = Math.sign(area(r.outer));
+      for (let i = 0; i < r.outer.length; i++) { const a = r.outer[i], b = r.outer[(i + 1) % r.outer.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 0.5) continue;
+        const dx = (b[0] - a[0]) / L, dy = (b[1] - a[1]) / L, nx = -dy * s, ny = dx * s, y = 0.1;
+        const A1 = [a[0] + nx * 0.3, a[1] + ny * 0.3], A2 = [a[0] + nx * 0.45, a[1] + ny * 0.45], B1 = [b[0] + nx * 0.3, b[1] + ny * 0.3], B2 = [b[0] + nx * 0.45, b[1] + ny * 0.45];
+        v.push(A1[0], y, -A1[1], A2[0], y, -A2[1], B1[0], y, -B1[1], A2[0], y, -A2[1], B2[0], y, -B2[1], B1[0], y, -B1[1]); } }
+    if (v.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
+      G('today').add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#f2f0e8', side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -5 }))); } }
+
+  // (3) twin vehicles: none on a proposed deck or under today's ramps and loop
+  const ring3 = (r, u) => { const o = []; for (let i = 0; i + 1 < r.length; i += 3) o.push([r[i] / u, r[i + 1] / u]); return o; };
+  const TO = TW.D.meta.utmOrigin || TW.D.meta.origin;   // twin-local metres = this page's coordinates (shifted above)
+  const deckPolys = (TW.D.structures || []).filter(s => s.name === 'proposed').flatMap(s => s.polys.map(p => ring3(p[0], s.u || 10)));
+  const oldDecks = (TW.D.structures || []).filter(s => s.name === 'flyover').flatMap(s => s.polys.map(p => ring3(p[0], s.u || 10)));
+  const bbOf = r => r.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [1e9, 1e9, -1e9, -1e9]);
+  const withBB = L => L.map(r => ({ r, b: bbOf(r) })), inAny = (L, x, y) => L.some(({ r, b }) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && inPoly([x, y], r));
+  const PD = withBB(deckPolys), OD = withBB(oldDecks);
+  const FOOT = withBB([...(D.elements || []).filter(e => e.poly && ['ramp', 'loop', 'vdeck', 'box'].includes(e.type)).flatMap(e => e.poly), ...(D.loopInner ? [D.loopInner] : [])]);
+  const blocked = (x, y, h) => h > 1.2 ? (inAny(PD, x, y) && !inAny(OD, x, y)) : inAny(FOOT, x, y);
+  const Z0 = new THREE.Matrix4().makeScale(0, 0, 0), m4 = new THREE.Matrix4(), pv = new THREE.Vector3();
+  const vehMeshes = () => { const out = []; for (const f of FW.__fleets || []) (f.group || f).traverse?.(o => { if (o.isInstancedMesh) out.push(o); }); return out; };
+
+  // (4) traffic on today's flyover: the drawing's drive routes [x, y, level], both directions, 30 m apart, keeping left (1.75 m)
+  const routes = Object.values(D.routes || {}).filter(r => r.length > 1).map(r => { const c = [0]; for (let i = 1; i < r.length; i++) c.push(c[i - 1] + Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1])); return { r, c, L: c[c.length - 1] }; });
+  const cars = [];   // no vehicles on the flyovers (user, 06-12-2026); the drive routes stay for the Drive view   // parked: vehicles do not move on this page (user, 06-12-2026)
+  const carGeo = mergeGeometries([new THREE.BoxGeometry(4.2, 0.9, 1.75).translate(0, 0.65, 0), new THREE.BoxGeometry(2.2, 0.7, 1.55).translate(-0.2, 1.45, 0)].map(g => { g.deleteAttribute('uv'); return g.toNonIndexed(); }));
+  const carIM = new THREE.InstancedMesh(carGeo, new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.35 }), Math.max(1, cars.length));
+  const CC = ['#e8e8e8', '#202326', '#9aa3ad', '#b3261e', '#1f4e8c', '#f2f2ee', '#5b6770', '#e0b400'], cc = new THREE.Color();
+  cars.forEach((c, i) => carIM.setColorAt(i, cc.set(CC[i % CC.length]))); carIM.castShadow = true; carIM.frustumCulled = false; carIM.count = cars.length; carIM.visible = false; G('today').add(carIM);
+  const at = (R, s) => { s = Math.max(0, Math.min(R.L - 0.01, s)); let i = 1; while (i < R.c.length - 1 && R.c[i] < s) i++; const a = R.r[i - 1], b = R.r[i], u = (s - R.c[i - 1]) / ((R.c[i] - R.c[i - 1]) || 1);
+    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, (a[2] || 0) + ((b[2] || 0) - (a[2] || 0)) * u, Math.atan2(b[1] - a[1], b[0] - a[0])]; };
+  const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1); let tPrev = performance.now();
+  const prevBR = scene.onBeforeRender;
+  scene.onBeforeRender = function (...a) {
+    if (prevBR) prevBR.apply(this, a);
+    const now = performance.now(), dt = Math.min(0.1, (now - tPrev) / 1000); tPrev = now;
+    for (const im of vehMeshes()) { let ch = false;
+      for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m4); if (m4.elements[0] === 0 && m4.elements[5] === 0) continue; pv.setFromMatrixPosition(m4);
+        if (blocked(pv.x, -pv.z, pv.y)) { im.setMatrixAt(i, Z0); ch = true; } }
+      if (ch) im.instanceMatrix.needsUpdate = true; }
+    cars.forEach((c, i) => { c.s += c.v * dt; if (c.s > c.R.L) c.s -= c.R.L;
+      const s = c.dir > 0 ? c.s : c.R.L - c.s, p = at(c.R, s), yaw = p[3] + (c.dir > 0 ? 0 : Math.PI), ox = -Math.sin(yaw) * 1.75, oy = Math.cos(yaw) * 1.75;   // left of travel
+      m4.compose(pv.set(p[0] + ox, p[2] + 0.05, -(p[1] + oy)), q.setFromAxisAngle(up, yaw), one); carIM.setMatrixAt(i, m4); });
+    carIM.instanceMatrix.needsUpdate = true;
+  };
+  console.log('site of today: ground from Plan atgrade, flyover from Utility Details, flyover cars', cars.length);
+}
+
+// ================================================================== UTILITIES + LIVE SITE PROGRESS (fused from the utility page)
+// Every obstacle of the "Utility Details" drawing stands at its drawn spot on today's road. The daily site reports (the same
+// /api/projects/<utility>/obstacles feed the utility page writes) are replayed up to the chosen date:
+//   cut / removed          -> gone: only a levelled, backfilled earth patch is left
+//   shifted / transplanted -> old spot backfilled, the item stands at its new spot outside the safety barricades + dashed arrow
+//   started                -> still standing, safety cones round it, amber ring      blocked -> red pulsing ring, "on hold"
+await step('Placing utilities from the drawing…', 70);
+const TYPES = {
+  ep:     { name: 'Electric pole',          col: '#0EA5E9', h: 9.4 },
+  ep_s:   { name: 'Electric pole (survey)', col: '#38BDF8', h: 9.4 },
+  tr:     { name: 'Transformer',            col: '#DC2626', h: 6.0 },
+  sb:     { name: 'Traffic signal board',   col: '#F43F5E', h: 3.4 },
+  nb:     { name: 'Name board',             col: '#475569', h: 3.6 },
+  tp:     { name: 'Telephone pole',         col: '#92400E', h: 7.2 },
+  stlp:   { name: 'Street light pole',      col: '#F59E0B', h: 10.2 },
+  slp:    { name: 'Signal light pole',      col: '#A16207', h: 5.8 },
+  cctv:   { name: 'CCTV on light pole',     col: '#7C3AED', h: 7.2 },
+  tree:   { name: 'Tree',                   col: '#2F8F3A', h: 8.6 },
+  tree_o: { name: 'Tree (orange tag)',      col: '#E39B2D', h: 8.6 },
+  pm:     { name: '300 mm pipe marker',     col: '#1D4ED8', h: 1.6 },
+};
+const PILE = { done: ['#16A34A', 'Pile finished'], done84: ['#A8A29E', 'No pile status (tree-colour fill)'], blocked: ['#DC2626', 'Pile cannot be done – utility in the way'], ready: ['#F59E0B', 'Pile can be done'], none: ['#A8A29E', 'Pile – no status'] };
+const ACT = { cut: ['Cut', 'done'], transplanted: ['Transplanted', 'done'], shifted: ['Shifted', 'done'], removed: ['Removed', 'done'], started: ['Work started', 'prog'], blocked: ['On hold', 'blk'] };
+const RESOLVED = new Set(['cut', 'transplanted', 'shifted', 'removed']);
+const KC = { done: '#22c55e', prog: '#f59e0b', blk: '#ef4444', open: '#8b97a3' };
+const DEPTS = {
+  tree:   { name: 'Trees – Tree Committee / Forest', short: 'Trees', col: '#2F8F3A', kinds: ['tree', 'tree_o'], sched: [27, 28] },
+  bescom: { name: 'BESCOM – electricity', short: 'BESCOM', col: '#0EA5E9', kinds: ['ep', 'ep_s', 'tr', 'stlp'], sched: [29] },
+  bwssb:  { name: 'BWSSB – water & sewerage', short: 'BWSSB', col: '#3B82F6', kinds: ['pm'], sched: [30, 31] },
+  other:  { name: 'Police / BBMP / BSNL – boards, signals, telecom', short: 'Others', col: '#94A3B8', kinds: ['sb', 'nb', 'slp', 'cctv', 'tp'], sched: [] },
+};
+const deptOf = u => Object.keys(DEPTS).find(d => DEPTS[d].kinds.includes(u.k)) || 'other';
+// what each department actually signs off for one obstacle, in order: [stage, label, report action, final?, needs the new spot?]
+// (the action keeps the shared report format of the utility page; the stage carries the detail)
+const LADDER = {
+  tree:   [['permission', 'Permission (Tree Committee)', 'started'], ['felled', 'Felled', 'started'], ['cleared', 'Cleared – stump & logs removed', 'cut', 1], ['transplant', 'Transplanted to new spot', 'transplanted', 1, 1]],
+  bescom: [['estimate', 'Estimate & deposit paid', 'started'], ['shutdown', 'Shutdown (LC) taken', 'started'], ['erected', 'New pole erected', 'started', 0, 1], ['transferred', 'Lines transferred', 'started'], ['charged', 'Charged / energised', 'started'], ['removed', 'Old pole removed', 'shifted', 1]],
+  bwssb:  [['permission', 'Permission', 'started'], ['reerected', 'Re-fixed at new spot', 'shifted', 1, 1], ['removed', 'Removed (not re-fixed)', 'removed', 1]],
+  other:  [['permission', 'Permission (Police / BBMP / BSNL)', 'started'], ['reerected', 'Re-erected at new spot', 'shifted', 1, 1], ['removed', 'Removed (not re-erected)', 'removed', 1]],
+};
+const ladderOf = u => LADDER[deptOf(u)];
+// stage of a report item; older reports carry only the action
+const stageKey = (it, u) => it.action === 'transplanted' ? 'transplant' : it.stage || ({ cut: 'cleared', removed: 'removed', shifted: deptOf(u) === 'bescom' ? 'removed' : 'reerected' })[it.action] || null;
+const stageLabel = (u, sk, a) => a === 'blocked' ? 'On hold' : (ladderOf(u).find(s => s[0] === sk)?.[1] || ACT[a]?.[0] || sk);
+const isTree = k => k.startsWith('tree');
+const byH = Object.fromEntries(U.util.map(u => [u.h, u]));
+const poleZ = Object.fromEntries((D.poles || []).map(p => [p.h, p.z || 0]));     // poles that stand on today's ramps (same DXF handles)
+const baseY = u => poleZ[u.h] || 0;
+const fmtD = d => new Date(d + 'T00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+const itemName = u => `${TYPES[u.k].name}${u.no ? ' ' + u.no : ''}`;
+const zoneName = z => String(U.meta.zones?.[z] || z || '').replace(/\s*\(.*?\)/g, '');
+
+// ---- 3D models (metres, true size, merged with vertex colours)
+function part(geo, col, x = 0, y = 0, z = 0, rx = 0, rz = 0) {
+  const g = geo.clone(); if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); g.translate(x, y, z);
+  const c = new THREE.Color(col), n = g.attributes.position.count, a = new Array(n * 3);
+  for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(a, 3));   /* copied into the twin's own Float32Array (the twin lives in the iframe's realm) */ if (g.attributes.uv) g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g;
+}
+const cyl = (r1, r2, h, s = 10) => new THREE.CylinderGeometry(r1, r2, h, s), box = (x, y, z) => new THREE.BoxGeometry(x, y, z), sph = r => new THREE.IcosahedronGeometry(r, 1);
+const CON = '#C9C6BD', STEEL = '#6E737B', DARK = '#2B2F36';
+const MODELS = {
+  ep: (c = TYPES.ep.col) => [part(cyl(0.12, 0.18, 9), CON, 0, 4.5), part(box(2.0, 0.12, 0.12), STEEL, 0, 8.4), part(box(1.4, 0.1, 0.1), STEEL, 0, 7.6),
+    ...[-0.9, 0, 0.9].map(x => part(cyl(0.06, 0.06, 0.3, 6), '#E8E0CC', x, 8.6)), part(cyl(0.2, 0.2, 0.6), c, 0, 6.8)],
+  ep_s: () => MODELS.ep(TYPES.ep_s.col),
+  tr: () => [part(cyl(0.14, 0.18, 8), CON, -1, 4), part(cyl(0.14, 0.18, 8), CON, 1, 4), part(box(2.6, 0.15, 1.2), STEEL, 0, 3.2),
+    part(box(1.3, 1.5, 0.9), '#5B6470', 0, 4.05), part(box(1.35, 0.2, 0.95), TYPES.tr.col, 0, 4.9), ...[-0.4, 0, 0.4].map(x => part(cyl(0.08, 0.1, 0.5, 6), '#D6D3D1', x, 5.15))],
+  sb: () => [part(cyl(0.05, 0.05, 3.2, 8), STEEL, 0, 1.6), part(box(1.3, 0.9, 0.06), TYPES.sb.col, 0, 2.8), part(box(1.1, 0.7, 0.07), '#FFFFFF', 0, 2.8)],
+  nb: () => [part(cyl(0.06, 0.06, 3.4, 8), STEEL, -1.1, 1.7), part(cyl(0.06, 0.06, 3.4, 8), STEEL, 1.1, 1.7), part(box(2.6, 1.1, 0.08), '#1F5FAD', 0, 2.9), part(box(2.4, 0.9, 0.09), '#E2E8F0', 0, 2.9)],
+  tp: () => [part(cyl(0.1, 0.13, 7), '#7A5230', 0, 3.5), part(box(0.9, 0.08, 0.08), '#5B3A20', 0, 6.6), part(cyl(0.18, 0.18, 0.4), TYPES.tp.col, 0, 5.5)],
+  stlp: () => [part(cyl(0.07, 0.12, 10), STEEL, 0, 5), part(box(2.2, 0.07, 0.07), STEEL, 1.1, 9.9), part(box(0.7, 0.15, 0.3), '#F8FAFC', 2.2, 9.8), part(cyl(0.18, 0.18, 0.5), TYPES.stlp.col, 0, 7.5)],
+  slp: () => [part(cyl(0.08, 0.1, 5.5), STEEL, 0, 2.75), part(box(0.45, 1.3, 0.35), DARK, 0, 4.9), part(sph(0.13), '#EF4444', 0, 5.3, 0.2), part(sph(0.13), '#F59E0B', 0, 4.9, 0.2), part(sph(0.13), '#22C55E', 0, 4.5, 0.2)],
+  cctv: () => [part(cyl(0.08, 0.11, 7), STEEL, 0, 3.5), part(box(1.4, 0.07, 0.07), STEEL, 0, 6.8), part(box(0.25, 0.25, 0.55), TYPES.cctv.col, -0.7, 6.6), part(box(0.25, 0.25, 0.55), TYPES.cctv.col, 0.7, 6.6)],
+  tree: () => [part(cyl(0.22, 0.32, 3.2, 8), '#6B4A2E', 0, 1.6), part(sph(2.7), '#3D8A40', 0, 5.2), part(sph(1.9), '#4C9E4E', 0.6, 6.6, 0.4), part(sph(1.6), '#3A7F3C', -1.1, 5.9, -0.6)],
+  tree_o: () => [part(cyl(0.22, 0.32, 3.2, 8), '#6B4A2E', 0, 1.6), part(cyl(0.36, 0.36, 0.45, 10), '#E39B2D', 0, 1.9), part(sph(2.7), '#3D8A40', 0, 5.2), part(sph(1.9), '#4C9E4E', 0.6, 6.6, 0.4), part(sph(1.6), '#3A7F3C', -1.1, 5.9, -0.6)],
+  pm: () => [part(cyl(0.12, 0.12, 1.4, 8), TYPES.pm.col, 0, 0.7), part(box(0.6, 0.4, 0.05), '#FFFFFF', 0, 1.3)],
+};
+const geoCache = {}, MG = k => geoCache[k] || (geoCache[k] = mergeGeometries(MODELS[k]()));
+const utilMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0.05 });
+const byType = {}, m4u = new THREE.Matrix4(), qu = new THREE.Quaternion(), su = new THREE.Vector3(), pu = new THREE.Vector3(), UPV = new THREE.Vector3(0, 1, 0);
+for (const k of Object.keys(TYPES)) {
+  const items = U.util.filter(u => u.k === k); if (!items.length) continue;
+  const mesh = new THREE.InstancedMesh(MG(k), utilMat, items.length); mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = false;
+  byType[k] = { mesh, items, yaw: items.map(u => (u.p[0] * 7.3 + u.p[1] * 3.1) % Math.PI) }; G('util').add(mesh);
+}
+
+// ---- site status (replayed from the reports)
+let OBS = { reports: [] }, DATES = [], asIdx = 0, ST = {}, PST = {}, VIEW = 'now', DEPT = 'all', SCHED = null;
+const toTwin = t => t ? [t[0] + U.shift[0], t[1] + U.shift[1]] : null;
+const toUtil = t => [+(t[0] - U.shift[0]).toFixed(2), +(t[1] - U.shift[1]).toFixed(2)];
+const isDemo = r => /\[DEMO DATA\]/.test(r.note || '');
+// replay every report up to the chosen day: latest stage per obstacle (new spot, as-built fix and approval ref carry over
+// from the earlier stages), and the milestones of each BWSSB diversion stretch
+function replay() {
+  const lim = DATES[asIdx]; ST = {}; PST = {};
+  for (const r of OBS.reports) { if (lim && r.date > lim) continue;
+    for (const s of r.pipeStages || []) (PST[s.i] || (PST[s.i] = {}))[s.stage] = PST[s.i][s.stage] || r.date;
+    for (const it of r.items) { const u = byH[it.h]; if (!u || !ACT[it.action]) continue; const prev = ST[it.h], sk = it.action === 'blocked' ? prev?.sk || null : stageKey(it, u);
+      const ab = it.asbuilt || (it.to ? null : prev?.asbuilt) || null, to = it.asbuilt ? localOf(it.asbuilt.e, it.asbuilt.n) : it.to ? toTwin(it.to) : prev?.to || null;
+      ST[it.h] = { ...it, sk, to, asbuilt: ab, ref: it.ref || prev?.ref || '', date: r.date, author: r.author, demo: isDemo(r),
+        stages: { ...(prev?.stages || {}), ...(it.action !== 'blocked' && sk ? { [sk]: prev?.stages?.[sk] || r.date } : {}) },
+        hist: [...(prev?.hist || []), { d: r.date, a: it.action, sk: it.action === 'blocked' ? null : sk, by: r.author, note: it.note, ref: it.ref, ab: !!it.asbuilt }] }; } }
+}
+const stOf = u => VIEW === 'now' ? ST[u.h] : null;
+const kindOf = u => { const s = stOf(u); return s ? ACT[s.action][1] : 'open'; };
+const deptOn = u => DEPT === 'all' || DEPTS[DEPT].kinds.includes(u.k);
+const goneNow = u => { const s = stOf(u); return !!s && RESOLVED.has(s.action); };          // its drawn spot is empty now
+const removedNow = u => { const s = stOf(u); return !!s && (s.action === 'cut' || s.action === 'removed'); };
+const posOf = u => { const s = stOf(u); return goneNow(u) && s.to ? s.to : u.p; };         // where it stands now (a new pole erected beside a live old one: still the old spot)
+const yOf = u => posOf(u) !== u.p ? 0 : baseY(u);
+const stTxt = u => { const s = stOf(u); return s ? stageLabel(u, s.sk, s.action) : null; };
+const tracked = u => u.row || !!stOf(u);                                                 // an obstacle inside the barricaded work zone (or worked on)
+
+// status markers: constant-size dots above every obstacle, coloured by status (readable from the whole-corridor view)
+const dotTex = (() => { const c = FD.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  g.beginPath(); g.arc(32, 32, 28, 0, 7); g.fillStyle = '#fff'; g.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const ringTex = (() => { const c = FD.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.beginPath(); g.arc(32, 32, 26, 0, 7); g.fillStyle = 'rgba(255,255,255,.95)'; g.fill(); g.beginPath(); g.arc(32, 32, 19, 0, 7); g.fillStyle = '#fff'; g.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const dotGeo = new THREE.BufferGeometry();
+const dotHalo = new THREE.Points(dotGeo, new THREE.PointsMaterial({ size: 15, sizeAttenuation: false, color: '#ffffff', map: ringTex, transparent: true, depthTest: false, depthWrite: false, opacity: 0.95 }));
+const dots = new THREE.Points(dotGeo.clone(), new THREE.PointsMaterial({ size: 10, sizeAttenuation: false, vertexColors: true, map: dotTex, alphaTest: 0.5, transparent: true, depthTest: false, depthWrite: false }));
+dotHalo.renderOrder = 30; dots.renderOrder = 31; dotHalo.frustumCulled = dots.frustumCulled = false; G('marks').add(dotHalo, dots);
+// invisible pick volumes (one per utility, at its current spot)
+const pickU = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.6, 1.6, 1, 8).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ visible: false }), U.util.length);
+pickU.name = 'pickU'; pickU.frustumCulled = false; G('pickU').add(pickU);
+
+// progress overlays
+const progG = G('prog'), tagG = G('tags'), tags = [], pulses = [];
+const PATCH = new THREE.CircleGeometry(1.6, 24).rotateX(-Math.PI / 2);
+const PATCHM = new THREE.MeshStandardMaterial({ color: '#9c8466', roughness: 1, polygonOffset: true, polygonOffsetFactor: -6 });
+const CONE = mergeGeometries([part(new THREE.ConeGeometry(0.22, 0.7, 10), '#F97316', 0, 0.35), part(cyl(0.16, 0.19, 0.12, 10), '#FFFFFF', 0, 0.38), part(box(0.5, 0.05, 0.5), '#222', 0, 0.025)]);
+const RINGG = new THREE.RingGeometry(2.4, 3.1, 32).rotateX(-Math.PI / 2);
+const ringM = c => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -8 });
+const RM = { done: ringM('#22c55e'), prog: ringM('#f59e0b'), blk: ringM('#ef4444') };
+const arrowM = new THREE.LineDashedMaterial({ color: '#22c55e', dashSize: 1.2, gapSize: 0.8 });
+function label(text, bg) {
+  const c = FD.createElement('canvas'), x = c.getContext('2d'), f = 40;
+  x.font = `600 ${f}px "Segoe UI", system-ui, Arial`; const w = Math.ceil(x.measureText(text).width) + 30; c.width = w; c.height = f + 24;
+  x.fillStyle = bg; x.beginPath(); x.roundRect(0, 0, w, c.height, 14); x.fill();
+  x.font = `600 ${f}px "Segoe UI", system-ui, Arial`; x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(text, 15, c.height / 2 + 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.userData.ar = w / c.height; s.renderOrder = 40; return s;
+}
+const TAGBG = { done: 'rgba(21,128,61,.92)', prog: 'rgba(180,83,9,.92)', blk: 'rgba(185,28,28,.92)', pipe: 'rgba(29,78,216,.92)', today: 'rgba(161,98,7,.95)' };
+function tag(text, kind, x, y, z) { const s = label(text, TAGBG[kind]); s.position.set(x, y, z); tagG.add(s); tags.push(s); }
+const disposeTags = () => { for (const s of tags) { s.material.map.dispose(); s.material.dispose(); } tags.length = 0; tagG.clear(); };
+function addM(geo, mat, x, y, z, s = 1, u = null, ry = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.setScalar(s); m.rotation.y = ry; m.userData.u = u; m.castShadow = mat !== PATCHM; progG.add(m); return m; }
+
+// pole wires follow the poles: a removed pole drops its spans, a shifted pole carries them to its new spot
+const wireM = new THREE.LineBasicMaterial({ color: '#2b2b2b' });
+let wires = null;
+// overhead lines run pole to pole ALONG the road: each pole joins its nearest neighbours (at most 2 = a chain, no loops), spans <= 45 m,
+// never across the barricaded road (a span may not pass through the work zone, and poles inside it only join along its edge)
+let SPANS = null;
+function wireSpans() {
+  if (SPANS) return SPANS; const P = D.poles || [], E = [], par = P.map((_, i) => i), deg = P.map(() => 0), find = i => par[i] === i ? i : (par[i] = find(par[i]));
+  const edges = (U.roadPolys || []).flatMap(r => [r.outer, ...(r.holes || [])]).flatMap(ring => ring.map((p, i) => [p, ring[(i + 1) % ring.length]]));
+  const dEdge = p => { let m = 1e9; for (const [a, b] of edges) { const vx = b[0] - a[0], vy = b[1] - a[1], L = vx * vx + vy * vy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L)); m = Math.min(m, Math.hypot(a[0] + vx * t - p[0], a[1] + vy * t - p[1])); } return m; };
+  const ok = (a, b) => { const ia = inZone(a), ib = inZone(b);
+    for (let k = 1; k < 8; k++) { const q = lerp(a, b, k / 8); if (inZone(q) && !(ia && ib)) return false; if (ia && ib && dEdge(q) > 6) return false; } return true; };
+  const cand = [];
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[j].p[0] - P[i].p[0], P[j].p[1] - P[i].p[1]); if (d >= 3 && d <= 45) cand.push([d, i, j]); }
+  cand.sort((x, y) => x[0] - y[0]);
+  for (const [, i, j] of cand) { if (deg[i] > 1 || deg[j] > 1 || find(i) === find(j) || !ok(P[i].p, P[j].p)) continue; par[find(i)] = find(j); deg[i]++; deg[j]++; E.push([i, j]); }
+  return SPANS = E;
+}
+function buildWires() {
+  if (wires) { wires.geometry.dispose(); G('util').remove(wires); }
+  const wpos = [], P = D.poles || [];
+  const at = p => { const u = byH[p.h]; if (!u) return [p.p, p.z || 0]; if (removedNow(u) || !deptOn(u)) return null; const s = stOf(u); return s?.to ? [s.to, 0] : [u.p, p.z || 0]; };
+  for (const [i, j] of wireSpans()) { const p = P[i], q = P[j];
+    const A1 = at(p), B1 = at(q); if (!A1 || !B1) continue; const [a, za] = A1, [b, zb] = B1, d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d > 80) continue;
+    for (const off of [-.8, .8]) { let prev = null; for (let k = 0; k <= 8; k++) { const t = k / 8, sag = Math.sin(Math.PI * t) * d * .012; const v = W(lerp(a, b, t), za + (zb - za) * t + 8.6 - sag); v.x += off * .2; if (prev) wpos.push(prev.x, prev.y, prev.z, v.x, v.y, v.z); prev = v; } } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(wpos, 3)); wires = new THREE.LineSegments(g, wireM); G('util').add(wires);
+}
+
+// ================================================================== UNDERGROUND (as on the utility page): see-through ground, buried services
+// BWSSB 300 mm water line buried 1.6 m (centre; depth assumed, drawing gives RL only), depth ticks every 60 m, diversion laid outside the
+// barricades, old stretch abandoned; culverts; pile caps with short pile stubs. With the underground view off, only the surface marks show.
+// Depth: the drawing gives only "pipe top RL 903.178" and no ground levels, so the cover (ground RL - pipe top RL) comes from the ground
+// spot levels the survey team enters (inverse-distance from levels within 150 m; a measured pipe-top RL near by overrides the drawing's).
+// Without levels the cover is ASSUMED (1.2 m, the usual minimum for a 300 mm main under a road) and flagged as such everywhere.
+const PIPE_R = 0.15, PIPE_DR = 0.45, ASSUMED_COVER = 1.2, PIPE_TOP_RL = +(/RL\s*([\d.]+)/.exec(U.pipeNote?.text || '')?.[1]) || null;
+let SURV = { services: [], levels: [], checks: [] };
+function idw(list, p, maxD = 150) {
+  let sw = 0, sv = 0, n = 0, dmin = 1e9;
+  for (const l of list) { const q = localOf(l.e, l.n), d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d > maxD) continue; n++; dmin = Math.min(dmin, d);
+    if (d < 0.05) return { v: l.rl, n: 1, d }; const w = 1 / (d * d); sw += w; sv += w * l.rl; }
+  return n ? { v: sv / sw, n, d: dmin } : null;
+}
+function coverAt(p) {
+  const g = idw(SURV.levels.filter(l => l.what === 'ground'), p), t = idw(SURV.levels.filter(l => l.what === 'pipe_top'), p, 60), top = t ? t.v : PIPE_TOP_RL;
+  if (g && top != null) return { c: g.v - top, src: 'survey', g: g.v, top, topSrc: t ? 'measured' : 'drawing' };
+  return { c: ASSUMED_COVER, src: 'assumed', top };
+}
+const pipeY = p => -(Math.max(0.3, coverAt(p).c) + PIPE_R);      // pipe centre below ground (m)
+// drawn in the transparent pass, after the see-through ground (renderOrder 60): buildings, trees and barricades still hide them
+const sm = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.15, transparent: true, opacity: 0.97, ...o });
+const UO = o => { o.renderOrder = 70; return o; };
+const pipeOldM = sm('#1e3a8a', { emissive: '#0b1d4a', emissiveIntensity: 0.25, opacity: 1 }), pipeNewM = sm('#14632f', { emissive: '#06321a', emissiveIntensity: 0.3, opacity: 1 }), pipeDeadM = sm('#4b5563', { roughness: 0.9, opacity: 1 });
+const planM = new THREE.LineDashedMaterial({ color: '#22c55e', dashSize: 2, gapSize: 2 });
+const traceM = new THREE.LineDashedMaterial({ color: '#60a5fa', dashSize: 3, gapSize: 3 });
+const tickM = new THREE.LineBasicMaterial({ color: '#1e3a8a', transparent: true, opacity: 0.95 });
+const pipeG = G('pipe'), pipeProgG = new THREE.Group(); pipeG.add(pipeProgG);
+const underG = G('under');                       // everything below ground: shown only in the underground view
+function tubeOf(pts, y, r, mat, grp) { if (pts.length < 2) return; const Y = typeof y === 'function' ? y : () => y, c = new THREE.CurvePath();
+  for (let i = 1; i < pts.length; i++) c.add(new THREE.LineCurve3(W(pts[i - 1], Y(pts[i - 1])), W(pts[i], Y(pts[i]))));
+  const m = UO(new THREE.Mesh(new THREE.TubeGeometry(c, Math.max(4, pts.length * 3), r, 10, false), mat)); m.castShadow = false; grp.add(m); return m; }
+function lineOf(pts, y, mat, grp) { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(q => W(q, y))), mat); l.computeLineDistances(); grp.add(l); return l; }
+const pipeUnder = new THREE.Group(); underG.add(pipeUnder);
+for (const p of U.pipes || []) lineOf(p.pts, 0.16, traceM, pipeG);                               // painted alignment mark on the road
+// the buried line itself, at true size (300 mm) and at its cover depth; rebuilt whenever survey levels change
+function buildPipeUnder() {
+  pipeUnder.traverse(o => { if (o.geometry) o.geometry.dispose(); }); pipeUnder.clear();
+  for (const p of U.pipes || []) {
+    tubeOf(p.pts, pipeY, PIPE_DR, pipeOldM, pipeUnder);
+    const rs = []; let acc = 0;                                                                   // depth ticks every 30 m (ground -> pipe top)
+    for (let i = 1; i < p.pts.length; i++) { const a = p.pts[i - 1], b = p.pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (let d = (30 - acc % 30) % 30; d < L; d += 30) { const q = lerp(a, b, d / L); rs.push(W(q, 0.1), W(q, pipeY(q) + PIPE_R)); } acc += L; }
+    if (rs.length) pipeUnder.add(UO(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(rs), tickM)));
+  }
+}
+// culverts (box below the road)
+{ const cm = sm('#55524b', { roughness: 0.95, opacity: 1 }), gs = (U.lines || []).filter(l => l.kind === 'culvert' && l.pts.length >= 4).map(l => {
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape(l.pts.map(p => new THREE.Vector2(p[0], p[1]))), { depth: 2.2, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, -2.4, 0); g.deleteAttribute('uv'); return g.toNonIndexed(); });
+  if (gs.length) underG.add(UO(new THREE.Mesh(mergeGeometries(gs), cm))); }
+const DIV = U.pipeDiv || [], DIV_TOTAL = DIV.reduce((a, d) => a + d.lenNew, 0), DIV_OLD = DIV.reduce((a, d) => a + d.lenOld, 0);
+const cutLine = (pts, len) => { const o = [pts[0]]; let acc = 0; for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i], L = Math.hypot(bx - ax, by - ay);
+  if (acc + L >= len) { const t = (len - acc) / L; o.push([ax + (bx - ax) * t, ay + (by - ay) * t]); return o; } o.push(pts[i]); acc += L; } return o; };
+const pipeDone = (k, upTo = DATES[asIdx]) => OBS.reports.filter(r => !upTo || r.date <= upTo).reduce((a, r) => a + (+(r.pipe?.[k]) || 0), 0);
+const sAct = n => SCHED?.activities?.find(a => a.no === n);
+function buildPipeProg() {
+  pipeProgG.traverse(o => { if (o.geometry) o.geometry.dispose(); }); pipeProgG.clear();
+  if (VIEW !== 'now' || !DIV.length) return;
+  const sched = sAct(30)?.qty || DIV_TOTAL; let left = Math.min(1, pipeDone('water') / sched) * DIV_TOTAL;   // laid length, in work order
+  for (const d of DIV) {
+    lineOf(d.new, 0.17, planM, pipeProgG);                                              // planned route, pegged on the ground
+    const lay = Math.max(0, Math.min(d.lenNew, left)); left -= lay; if (lay <= 0) continue;
+    const laid = cutLine(d.new, lay), ug = new THREE.Group(); pipeProgG.add(ug); ug.userData.under = true;
+    tubeOf(laid, pipeY, PIPE_DR, pipeNewM, ug);
+    const ms = PST[DIV.indexOf(d)] || {}, m = d.new[Math.floor(d.new.length / 2)], no = DIV.indexOf(d) + 1;
+    if (lay >= d.lenNew - 0.5) {
+      if (ms.commissioned) {                                                             // commissioned: only now is the old stretch inside the barricades abandoned
+        tubeOf(d.old, pipeY, PIPE_DR + 0.03, pipeDeadM, ug);
+        tag(`✓ BWSSB stretch ${no} commissioned ${fmtD(ms.commissioned)} · old ${Math.round(d.lenOld)} m abandoned`, 'pipe', m[0], 4, -m[1]);
+      } else tag(`⏳ BWSSB stretch ${no}: ${Math.round(d.lenNew)} m laid · ${ms.tested ? `hydro test passed ${fmtD(ms.tested)} · awaiting commissioning` : 'awaiting hydro test'} · old line still live`, 'prog', m[0], 4, -m[1]);
+    } else {                                                                             // work front: open trench + cones
+      const e = laid.at(-1), f = laid.at(-2) || laid[0], a = Math.atan2(e[1] - f[1], e[0] - f[0]);
+      const tr = new THREE.Mesh(new THREE.BoxGeometry(6, 0.05, 1.4), new THREE.MeshStandardMaterial({ color: '#4a3626', roughness: 1, polygonOffset: true, polygonOffsetFactor: -8 })); tr.position.copy(W(lerp(f, e, 0.5), 0.12)); tr.rotation.y = a; pipeProgG.add(tr);
+      for (const [dx, dz] of [[1.4, 0], [-1.4, 0.7], [0, -1.5]]) addM(CONE, utilMat, e[0] + dx, 0, -e[1] + dz, 1.6);
+      tag(`⛏ BWSSB work front · ${Math.round(lay)} of ${Math.round(d.lenNew)} m laid`, 'prog', e[0], 4, -e[1]); }
+  }
+  pipeProgG.children.forEach(o => { if (o.userData.under) o.visible = UG; });
+}
+
+// ---- pile foundations (status from the same drawing): cap below ground (oriented to its piles), short pile stubs, status disc at ground
+{
+  const capM = sm('#6b6962', { roughness: 0.9, metalness: 0, opacity: 1 }), stubM = sm('#4f4c46', { roughness: 0.95, metalness: 0, opacity: 1 }), CAP_T = 1.5, caps = [], stubs = [], byS = {};
+  for (const f of U.foundations || []) {
+    const ang = f.ang || 0, ca = Math.cos(ang), sa = Math.sin(ang); let ex = 1.2, ey = 1.2, dmax = 1.6;
+    for (const q of f.piles) { const dx = q.p[0] - f.c[0], dy = q.p[1] - f.c[1]; ex = Math.max(ex, Math.abs(dx * ca + dy * sa)); ey = Math.max(ey, Math.abs(-dx * sa + dy * ca)); dmax = Math.max(dmax, q.d); }
+    const m = f.piles.length ? dmax * 0.75 + 0.3 : 1.4;
+    if (f.piles.length) caps.push(new THREE.BoxGeometry(2 * (ex + m), CAP_T, 2 * (ey + m)).rotateY(ang).translate(f.c[0], -CAP_T / 2 - 0.05, -f.c[1]));
+    for (const q of f.piles) { stubs.push(new THREE.CylinderGeometry(q.d / 2, q.d / 2 * 0.92, 4, 14).translate(q.p[0], -CAP_T - 2, -q.p[1])); (byS[q.s] || (byS[q.s] = [])).push(q); }
+  }
+  if (caps.length) underG.add(UO(new THREE.Mesh(mergeGeometries(caps), capM)));
+  if (stubs.length) underG.add(UO(new THREE.Mesh(mergeGeometries(stubs), stubM)));
+  for (const [s, list] of Object.entries(byS)) {
+    const c = (PILE[s] || PILE.none)[0], im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.6, 0.6, 0.14, 20), sm(c, { emissive: c, emissiveIntensity: 0.3, metalness: 0, transparent: false, opacity: 1 }), list.length);
+    const dm = new THREE.Object3D(); list.forEach((q, i) => { dm.position.copy(W(q.p, 0.13)); dm.scale.setScalar(q.d / 1.2); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); }); G('piles').add(im);
+  }
+  const capPts = []; for (const c of U.caps || []) for (let i = 1; i < c.pts.length; i++) capPts.push(W(c.pts[i - 1], 0.12), W(c.pts[i], 0.12));
+  if (capPts.length) G('piles').add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(capPts), new THREE.LineBasicMaterial({ color: '#e2e8f0' })));
+}
+
+// ---- underground view: the twin's ground, roads, footpaths, medians and markings turn see-through (everything of the twin that lies flat
+// on the ground); buildings, trees, railway and today's flyover stay solid
+let UG = true;   // off by default: today's roads stay solid (user found the see-through ground "worst", 06-12-2026); U / button turns it on
+const UGMATS = new Map(), UGMESH = [];
+function setUG(v) {
+  UG = v; $('ugBtn').classList.toggle('on', v);
+  if (!UGMATS.size) { const bb = new THREE.Box3();
+    (TW.world || scene).traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; for (let p = o; p; p = p.parent) { if (p === groups.today) break; if (p === ROOT) return; }
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+      if (bb.max.y > 1.0 || bb.max.y - bb.min.y > 1.2) return;
+      UGMESH.push([o, bb.max.y, bb.max.x - bb.min.x + bb.max.z - bb.min.z, o.renderOrder]);
+      for (const m of [].concat(o.material)) if (m && !UGMATS.has(m)) UGMATS.set(m, { t: m.transparent, o: m.opacity, d: m.depthWrite }); });
+    // see-through layers draw bottom-up (terrain, then roads, then footpaths / markings) so the road is never washed out by the ground
+    UGMESH.sort((a, b) => a[1] - b[1] || b[2] - a[2]).forEach((e, i) => e.push(1 + Math.floor(i * 50 / UGMESH.length))); }
+  for (const [m, s] of UGMATS) { m.transparent = v ? true : s.t; m.opacity = v ? Math.min(s.o, 0.8) : s.o; m.depthWrite = v ? false : s.d; m.needsUpdate = true; }
+  for (const [o, , , r0, r1] of UGMESH) o.renderOrder = v ? r1 : r0;
+  underG.visible = v; pipeProgG.children.forEach(o => { if (o.userData.under) o.visible = v; });
+  controls.maxPolarAngle = v ? Math.PI * 0.62 : (controls.__mp0 ?? (controls.__mp0 = controls.maxPolarAngle));
+}
+
+// ---- construction safety barricades: the pink "Proposed ROW" lines of the drawing (tools/barricades.py -> barricades.json), as on the
+// dismantling page: 3 m yellow G.I. sheet panels on steel posts. They mark the work zone; utilities inside them have to be dismantled / shifted.
+{
+  const BJ = await fetch(`/twin3d/projects/${encodeURIComponent(pid)}/barricades.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (BJ && BJ.lines) {
+    const H_ = 3.0, panelT = tex((g, w, h) => {
+      g.fillStyle = '#f5c400'; g.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(120,90,0,.28)'; g.fillRect(x, h * .12, 3, h * .76); }
+      const band = (y0, hh) => { g.save(); g.beginPath(); g.rect(0, y0, w, hh); g.clip(); g.fillStyle = '#f5c400'; g.fillRect(0, y0, w, hh);
+        g.fillStyle = '#151515'; for (let i = -hh; i < w + hh; i += 26) { g.beginPath(); g.moveTo(i, y0 + hh); g.lineTo(i + 13, y0 + hh); g.lineTo(i + 13 + hh, y0); g.lineTo(i + hh, y0); g.fill(); } g.restore(); };
+      band(0, h * .1); band(h * .9, h * .1);
+      g.fillStyle = '#151515'; g.font = 'bold 20px Segoe UI, sans-serif'; g.textAlign = 'center'; g.fillText('WORK IN PROGRESS', w / 2, h * .46); g.font = 'bold 15px Segoe UI, sans-serif'; g.fillText('SAFETY FIRST', w / 2, h * .62);
+      noise(g, w, h, null, 1200, .07); g.fillStyle = 'rgba(40,40,40,.6)'; g.fillRect(0, 0, 3, h); }, 256, 160);
+    const pm = mat({ map: panelT, side: THREE.DoubleSide, roughness: .7, metalness: .1 }), posts = [];
+    for (const l of BJ.lines) { const P = l.map(q => [q[0] - OX, q[1] - OY]); if (P.length < 2) continue;
+      G('barricades').add(strip(P, () => 0, () => H_, pm, 2.5));
+      let s = 0; for (let i = 1; i < P.length; i++) { const L = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+        for (let d = (2.5 - s % 2.5) % 2.5; d < L; d += 2.5) { const p = lerp(P[i - 1], P[i], d / L); posts.push(new THREE.BoxGeometry(.1, H_ + .2, .1).translate(p[0], (H_ + .2) / 2, -p[1])); }
+        s += L; } }
+    if (posts.length) G('barricades').add(shadow(new THREE.Mesh(mergeGeometries(posts), M.steel)));
+  }
+}
+
+// ---- place everything for the chosen date / view / department
+function place() {
+  const LUTIL = groups.util.visible;
+  for (const t of Object.values(byType)) {
+    t.items.forEach((u, j) => { const vis = deptOn(u) && !goneNow(u), s = vis ? 1 : 0;
+      t.mesh.setMatrixAt(j, m4u.compose(pu.set(u.p[0], baseY(u), -u.p[1]), qu.setFromAxisAngle(UPV, t.yaw[j]), su.set(s, s, s))); });
+    t.mesh.instanceMatrix.needsUpdate = true; t.mesh.computeBoundingSphere();
+  }
+  const pos = [], col = [], cc = new THREE.Color();
+  U.util.forEach((u, i) => {
+    const on = deptOn(u), p = posOf(u), gone = removedNow(u), h = gone ? 1.4 : yOf(u) + TYPES[u.k].h;
+    pickU.setMatrixAt(i, m4u.compose(pu.set(p[0], gone ? 0 : yOf(u), -p[1]), qu.identity(), su.set(on && LUTIL ? 1 : 0, Math.max(1.5, h - (gone ? 0 : yOf(u))), on && LUTIL ? 1 : 0)));
+    if (!on || !tracked(u)) return;
+    pos.push(p[0], h + 1.2, -p[1]); cc.set(KC[kindOf(u)]); col.push(cc.r, cc.g, cc.b);
+  });
+  pickU.instanceMatrix.needsUpdate = true; pickU.computeBoundingSphere();
+  for (const g of [dots.geometry, dotHalo.geometry]) { g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeBoundingSphere(); }
+  buildProg(); buildPipeProg(); buildWires();
+}
+// what dismantling leaves on site: for the first days a work site (stump & cut logs, pole lying down beside its open pit, item on the ground),
+// afterwards a levelled, backfilled earth patch. A faint ghost always marks what stood there before (the "before" in the "after").
+const FRESH_DAYS = 3;
+const ghostMat = new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, opacity: 0.22, depthWrite: false, roughness: 1 });
+const STUMP = mergeGeometries([part(cyl(0.38, 0.46, 0.6, 12), '#6B4A2E', 0, 0.3), part(cyl(0.36, 0.36, 0.04, 12), '#D9B98C', 0, 0.62)]);
+const LOGS = mergeGeometries([part(cyl(0.22, 0.28, 3.4, 8), '#6B4A2E', 1.9, 0.28, 0, 0, Math.PI / 2), part(cyl(0.18, 0.24, 2.8, 8), '#5f4128', 2.1, 0.62, 0.45, 0, Math.PI / 2),
+  part(sph(0.9), '#5e7d3f', 4.4, 0.6, 0.2), part(sph(0.7), '#6f8f4a', 4.8, 0.45, -0.6), part(sph(0.6), '#56723a', 3.9, 0.4, 0.9)]);
+const PIT = new THREE.CircleGeometry(0.9, 20).rotateX(-Math.PI / 2), PITM = new THREE.MeshStandardMaterial({ color: '#3b2a1c', roughness: 1, polygonOffset: true, polygonOffsetFactor: -10 });
+const SPOIL = mergeGeometries([part(new THREE.SphereGeometry(1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(1.1, 0.45, 0.8), '#8a6e4f', 1.6, 0, 0.8)]);
+const TODAYM = new THREE.MeshBasicMaterial({ color: '#ffd400', side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -9 });
+const TODAYR = new THREE.RingGeometry(4.4, 5.3, 40).rotateX(-Math.PI / 2);
+const todayRings = [];
+function buildProg() {
+  progG.clear(); disposeTags(); pulses.length = 0; todayRings.length = 0;
+  if (VIEW !== 'now') return;
+  const asOf = asOfDate();
+  for (const [h, st] of Object.entries(ST)) {
+    const u = byH[h]; if (!u || !deptOn(u)) continue;
+    const x = u.p[0], z = -u.p[1], kind = ACT[st.action][1], y0 = baseY(u), ry = (u.p[0] * 7.3) % Math.PI, age = dayDiff(asOf, st.date), fresh = kind === 'done' && age < FRESH_DAYS;
+    if (kind === 'done') {
+      if (groups.ghost.visible) addM(MG(u.k), ghostMat, x, y0, z, 1, u, ry).castShadow = false;               // before: what stood here
+      if (y0 < 0.3) {
+        if (fresh) { addM(PIT, PITM, x, 0.1, z, isTree(u.k) ? 1.6 : 1, u); addM(SPOIL, utilMat, x, 0, z, isTree(u.k) ? 1.2 : 0.8, u, ry); }
+        else addM(PATCH, PATCHM, x, 0.09, z, isTree(u.k) ? 1.5 : 0.8, u);                                     // backfilled & levelled
+        if (fresh && st.action === 'cut') { addM(STUMP, utilMat, x, 0, z, 1, u); addM(LOGS, utilMat, x, 0, z, 1, u, ry); }
+        if (fresh && st.action === 'removed') { const m = addM(MG(u.k), utilMat, x + 1.2, 0.25, z, 1, u, 0); m.rotation.set(0, ry, Math.PI / 2 - 0.05); }   // lying beside its pit
+      }
+    }
+    if (st.to) {
+      const nx = st.to[0], nz = -st.to[1];
+      addM(MG(u.k), utilMat, nx, 0, nz, 1, u, ry);
+      addM(RINGG, RM.done, nx, 0.1, nz, 0.8, u);
+      const pts = [new THREE.Vector3(x, y0 + 0.5, z), new THREE.Vector3(nx, 0.5, nz)], L = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), arrowM); L.computeLineDistances(); progG.add(L);
+      const dir = pts[1].clone().sub(pts[0]); if (dir.length() > 3) { const head = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.3, 10), new THREE.MeshBasicMaterial({ color: '#22c55e' }));
+        head.position.copy(pts[1]).addScaledVector(dir.clone().normalize(), -2.2); head.quaternion.setFromUnitVectors(UPV, dir.normalize()); progG.add(head); }
+    }
+    if (st.action === 'started') for (const [a, b] of [[1.6, 0.4], [-1.2, 1.3], [0.3, -1.7]]) addM(CONE, utilMat, x + a, y0, z + b, 1.4, u);
+    if (kind !== 'done') pulses.push(addM(RINGG, RM[kind], x, y0 + 0.1, z, 1, u));
+    const tx = st.to ? st.to[0] : x, tz = st.to ? -st.to[1] : z, ty = (st.to ? 0 : y0) + TYPES[u.k].h + 3.2;
+    if (st.date === asOf) todayRings.push(addM(TODAYR, TODAYM, tx, (st.to ? 0 : y0) + 0.15, tz, 1, u));                // worked on this very day
+    if (st.date === asOf || kind !== 'done') tag(`${st.date === asOf ? '● ' : ''}${kind === 'done' ? '✓' : kind === 'blk' ? '⚠' : '⛏'} ${itemName(u)} · ${stageLabel(u, st.sk, st.action)}${st.to && !st.asbuilt ? ' (planned spot)' : ''} · ${fmtD(st.date)}`, st.date === asOf && kind === 'done' ? 'today' : kind, tx, ty, tz);
+  }
+}
+
+// ---- sidebar: clearance, departments (with the contractor's schedule), reports feed, timeline
+const dayDiff = (a, b) => Math.round((new Date(a + 'T00:00') - new Date(b + 'T00:00')) / 864e5);
+const asOfDate = () => DATES[asIdx] || new Date().toISOString().slice(0, 10);
+function dueTxt(act, frac) {
+  if (!act) return null; const t = asOfDate();
+  if (frac >= 1) return ['Done', 'ok'];
+  if (t < act.start) return frac > 0 ? [`Started early – ${Math.round(frac * 100)}% before the ${fmtD(act.start)} start`, 'ok'] : [`Starts ${fmtD(act.start)}`, 'wait'];
+  if (t > act.end) return [`Overdue ${dayDiff(t, act.end)} days (due ${fmtD(act.end)})`, 'late'];
+  const exp = Math.min(1, (dayDiff(t, act.start) + 1) / (dayDiff(act.end, act.start) + 1));
+  return [`Due ${fmtD(act.end)} · plan ${Math.round(exp * 100)}% / actual ${Math.round(frac * 100)}%`, frac + 0.05 >= exp ? 'ok' : 'risk'];
+}
+// BWSSB diversion: how many stretches are laid / hydro-tested / commissioned (the old stretch may be abandoned only after commissioning)
+function pipeStageTxt(w) {
+  if (!DIV.length) return ''; let left = Math.min(1, w / (sAct(30)?.qty || DIV_TOTAL)) * DIV_TOTAL, laid = 0, tested = 0, comm = 0;
+  DIV.forEach((d, i) => { const lay = Math.max(0, Math.min(d.lenNew, left)); left -= lay; if (lay >= d.lenNew - 0.5) laid++;
+    if (VIEW === 'now' && PST[i]?.tested) tested++; if (VIEW === 'now' && PST[i]?.commissioned) comm++; });
+  return `Stretches: ${laid} of ${DIV.length} laid · ${tested} hydro-tested · ${comm} commissioned (old line abandoned only after commissioning)`;
+}
+function coverTxt() {
+  const cs = (U.pipes || []).flatMap(p => p.pts).map(coverAt), sv = cs.filter(c => c.src === 'survey');
+  if (!sv.length) return `<span class="due risk">Depth not surveyed: cover ${ASSUMED_COVER} m assumed (drawing gives pipe top RL ${PIPE_TOP_RL ?? '–'} only, no ground levels)</span>`;
+  const lo = Math.min(...sv.map(c => c.c)), hi = Math.max(...sv.map(c => c.c));
+  return `<span class="due ${lo < 0.9 ? 'late' : 'ok'}">Cover ${lo.toFixed(2)}–${hi.toFixed(2)} m from ${SURV.levels.length} surveyed level(s)${sv.length < cs.length ? ` · ${cs.length - sv.length} of ${cs.length} pipe points still assumed` : ''}${lo < 0.9 ? ' · under 0.9 m: protect' : ''}</span>`;
+}
+function renderClr() {
+  const obs = U.util.filter(u => u.row && (!ONLY || DEPTS[ONLY].kinds.includes(u.k))); let done = 0, prog = 0, blk = 0;
+  for (const u of obs) { const k = kindOf(u); if (k === 'done') done++; else if (k === 'prog') prog++; else if (k === 'blk') blk++; }
+  const open = obs.length - done - prog - blk, pc = v => (v / obs.length * 100).toFixed(2) + '%';
+  $('clr').innerHTML = `<div class="big"><b class="num">${Math.round(done / obs.length * 100)}%</b><span>of ${obs.length} ${ONLY === 'tree' ? 'trees' : ONLY ? DEPTS[ONLY].short + ' items' : 'obstacles'} inside the barricades ${ONLY === 'tree' ? 'cut or transplanted' : 'cleared'}${VIEW === 'now' && DATES.length ? `<br>as of ${fmtD(DATES[asIdx])}` : '<br>as drawn – before any work'}</span></div>
+    <div class="bar"><i style="width:${pc(done)};background:var(--ok)"></i><i style="width:${pc(prog)};background:var(--prog)"></i><i style="width:${pc(blk)};background:var(--blk)"></i></div>
+    <div class="cnt num"><div><b style="color:#86efac">${done}</b>Cleared</div><div><b style="color:#fcd34d">${prog}</b>In progress</div><div><b style="color:#fca5a5">${blk}</b>On hold</div><div><b>${open}</b>Not started</div></div>`;
+  const card = (key, title, val, parts, sub, due) => `<div class="dp ${DEPT === key ? 'on' : ''}" data-d="${key}" style="--c:${DEPTS[key].col}" title="Show only this department in 3D"><div class="t"><b>${esc(title)}</b><span class="v num">${val}</span></div>
+    <div class="bar">${parts.map(([w, c]) => `<i style="width:${(Math.max(0, w) * 100).toFixed(1)}%;background:${c}"></i>`).join('')}</div><div class="s">${sub}</div>${due ? `<div class="s"><span class="due ${due[1]}">${esc(due[0])}</span></div>` : ''}</div>`;
+  let html = '';
+  for (const [key, dp] of Object.entries(DEPTS)) {
+    if (key === 'bwssb') {
+      const w = VIEW === 'now' ? pipeDone('water') : 0, sw = VIEW === 'now' ? pipeDone('sewer') : 0, aw = sAct(30), as = sAct(31), Lw = aw?.qty || Math.round(DIV_TOTAL), Ls = as?.qty || 0;
+      html += card(key, 'BWSSB – water line', `${Math.round(w)} / ${Lw.toLocaleString('en-IN')} m`, [[Math.min(1, w / Lw), '#3B82F6']],
+        `New 300 mm line ${Math.round(DIV_TOTAL).toLocaleString('en-IN')} m, 3 m outside the barricades, replacing ${Math.round(DIV_OLD).toLocaleString('en-IN')} m of old pipe<br>${pipeStageTxt(w)}<br>${coverTxt()}`, dueTxt(aw, w / Lw));
+      if (as && Ls) html += card(key, 'BWSSB – sewer line', `${Math.round(sw)} / ${Ls.toLocaleString('en-IN')} m`, [[Math.min(1, sw / Ls), '#8B5CF6']], 'Not in the drawing – tracked by metres reported', dueTxt(as, sw / Ls));
+      continue;
+    }
+    const its = U.util.filter(u => u.row && dp.kinds.includes(u.k)), n = its.length; if (!n) continue;
+    const c = { done: 0, prog: 0, blk: 0 }; its.forEach(u => { const k = kindOf(u); if (c[k] != null) c[k]++; });
+    const act = dp.sched.length ? sAct(dp.sched[dp.sched.length - 1]) : null;
+    const bySk = {}; let noStage = 0; if (VIEW === 'now') its.forEach(u => { const s = ST[u.h]; if (!s || s.action === 'blocked') return; if (s.sk) bySk[s.sk] = (bySk[s.sk] || 0) + 1; else noStage++; });
+    const ladder = LADDER[key].filter(([k]) => bySk[k]).map(([k, l]) => `${bySk[k]} ${l.replace(/\s*\(.*?\)/, '').toLowerCase()}`).concat(noStage ? [`${noStage} started (no stage given)`] : []);
+    html += card(key, dp.name, `${c.done} / ${n}`, [[c.done / n, '#22c55e'], [c.prog / n, '#f59e0b'], [c.blk / n, '#ef4444']],
+      `${c.done} cleared · ${c.prog} in progress · ${c.blk} on hold${ladder.length ? `<br>Stages: ${esc(ladder.join(' · '))}` : ''}`, act ? dueTxt(act, c.done / n) : null);
+  }
+  $('depts').innerHTML = html; $('deptAll').hidden = DEPT === 'all';
+  $('depts').querySelectorAll('.dp').forEach(el => el.onclick = () => setDept(DEPT === el.dataset.d ? 'all' : el.dataset.d));
+  $('badge').textContent = VIEW === 'now' ? `Site status${DATES.length ? ' · ' + fmtD(DATES[asIdx]) : ''}${DEPT !== 'all' ? ' · ' + DEPTS[DEPT].short : ''} — ${done} cleared, ${prog + blk} in work` : 'Before — as in the drawing (all obstacles standing)';
+}
+function renderFeed() {
+  const lim = DATES[asIdx];
+  $('feed').innerHTML = OBS.reports.length ? [...OBS.reports].reverse().map(r => {
+    const cnt = {}; r.items.forEach(i => { const u = byH[i.h]; if (!u || !ACT[i.action]) return; const l = stageLabel(u, i.action === 'blocked' ? null : stageKey(i, u), i.action); cnt[l] = (cnt[l] || 0) + 1; });
+    return `<div class="rp ${lim && r.date > lim ? 'fut' : ''}" data-r="${esc(r.id)}"><div class="h"><b>${fmtD(r.date)}</b>${esc(r.time || '')} · ${esc(r.author)}</div>
+      ${r.note ? `<p>${esc(r.note.replace(/\s*\[DEMO DATA\]\s*/, ''))}</p>` : ''}<div class="chips">${isDemo(r) ? '<span class="chip demo" title="Sample data, not a site record">DEMO</span>' : ''}${Object.entries(cnt).map(([l, n]) => `<span class="chip">${n} ${esc(l.toLowerCase())}</span>`).join('')}${r.pipe?.water ? `<span class="chip">BWSSB water ${esc(r.pipe.water)} m</span>` : ''}${r.pipe?.sewer ? `<span class="chip">BWSSB sewer ${esc(r.pipe.sewer)} m</span>` : ''}${(r.pipeStages || []).map(s => `<span class="chip">Stretch ${s.i + 1} ${s.stage === 'tested' ? 'hydro-tested' : 'commissioned'}</span>`).join('')}${r.items.some(i => i.asbuilt) ? '<span class="chip">as-built fix</span>' : ''}</div>
+      ${(r.media || []).length ? `<div class="th">${r.media.slice(0, 5).map((m, i) => m.kind === 'video' ? `<span class="v" data-m="${i}">▶</span>` : `<img src="${esc(m.url)}" data-m="${i}" loading="lazy" alt="">`).join('')}</div>` : ''}</div>`;
+  }).join('') : '<p class="note">No site reports yet. Reports posted on the utility page appear here at once.</p>';
+  $('feed').querySelectorAll('.rp').forEach(el => el.onclick = e => {
+    const r = OBS.reports.find(x => x.id === el.dataset.r); if (!r) return;
+    if (e.target.dataset.m != null) { openMedia(r.media[+e.target.dataset.m]); return; }
+    VIEW = 'now'; syncView(); const i = DATES.indexOf(r.date); if (i >= 0) setAsOf(i);
+    const pts = r.items.filter(it => byH[it.h]).flatMap(it => [byH[it.h].p, ...(ST[it.h]?.to ? [ST[it.h].to] : [])]);
+    if (pts.length) fitPts(pts); else if (r.pipe && DIV.length) { setDept('bwssb'); fitPts(DIV.flatMap(d => d.new)); }
+  });
+}
+function openMedia(m) { if (!m) return; $('lbm').innerHTML = m.kind === 'video' ? `<video src="${esc(m.url)}" controls autoplay playsinline></video>` : `<img src="${esc(m.url)}" alt="">`; $('lbc').textContent = m.cap || ''; $('lb').classList.add('show'); }
+$('lbx').onclick = $('lb').onclick = e => { if (e.target === $('lb') || e.target === $('lbx')) { $('lb').classList.remove('show'); $('lbm').innerHTML = ''; } };
+function setDept(d) { DEPT = d; refresh(); }
+$('deptAll').onclick = e => { e.preventDefault(); setDept('all'); };
+function setAsOf(i) { asIdx = Math.max(0, Math.min(DATES.length - 1, i)); $('asof').value = asIdx; $('asofV').textContent = DATES.length ? fmtD(DATES[asIdx]) : '–'; refresh(); }
+function refresh() { replay(); place(); renderClr(); renderDay(); renderFeed(); renderDemo(); if (selU && !$('form').classList.contains('show')) selectUtil(selU, false); }
+// sample reports (seeded for the demo, note tagged [DEMO DATA]) are flagged everywhere and can be cleared before real reporting starts
+function renderDemo() {
+  const demo = OBS.reports.filter(isDemo); $('demo').hidden = !demo.length; if (!demo.length) return;
+  $('demo').innerHTML = `<b>⚠ Demo data:</b> ${demo.length} of ${OBS.reports.length} site reports are sample data seeded for the demo, not site records. The progress shown includes them.<br><button class="sbtn sm" id="demoClr">Clear demo reports</button>`;
+  $('demoClr').onclick = async () => {
+    if (!confirm(`Delete the ${demo.length} demo reports? Real site reports are kept. This cannot be undone.`)) return;
+    $('demoClr').disabled = true; let n = 0;
+    for (const r of demo) { const x = await fetch(`/api/projects/${encodeURIComponent(UPID)}/obstacles/${encodeURIComponent(r.id)}`, { method: 'DELETE' }).catch(() => null); if (x?.ok) n++; }
+    toast(`${n} demo report(s) cleared`); await loadObs(true);
+  };
+}
+// ---- the day's update: everything reported on the chosen day (highlighted in 3D with a yellow ring), with its photos
+function renderDay() {
+  const d = DATES[asIdx], reps = OBS.reports.filter(r => r.date === d);
+  $('dayH').textContent = d ? `Work on ${new Date(d + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}` : 'Work on the day';
+  if (!reps.length) { $('day').innerHTML = '<p class="note">No site report for this day.</p>'; return; }
+  const its = reps.flatMap(r => r.items.filter(it => byH[it.h] && ACT[it.action]).map(it => ({ ...it, by: r.author, lbl: stageLabel(byH[it.h], it.action === 'blocked' ? null : stageKey(it, byH[it.h]), it.action) }))), cnt = {};
+  its.forEach(i => cnt[i.lbl] = (cnt[i.lbl] || 0) + 1);
+  const w = reps.reduce((a, r) => a + (+(r.pipe?.water) || 0), 0), s = reps.reduce((a, r) => a + (+(r.pipe?.sewer) || 0), 0);
+  const media = reps.flatMap(r => (r.media || []).map((m, i) => ({ m, r, i })));
+  $('day').innerHTML = `<div class="dsum">${reps.some(isDemo) ? '<span class="chip demo">DEMO</span>' : ''}${Object.entries(cnt).map(([l, n]) => `<span class="chip">${n} ${esc(l.toLowerCase())}</span>`).join('')}${w ? `<span class="chip">BWSSB water +${w} m</span>` : ''}${s ? `<span class="chip">BWSSB sewer +${s} m</span>` : ''}${reps.flatMap(r => r.pipeStages || []).map(x => `<span class="chip">Stretch ${x.i + 1} ${x.stage === 'tested' ? 'hydro-tested' : 'commissioned'}</span>`).join('')}</div>
+    <ul class="dl">${its.slice(0, 60).map(it => { const u = byH[it.h]; return `<li data-h="${esc(it.h)}"><i style="background:${KC[ACT[it.action][1]]}"></i>${esc(itemName(u))} · ${esc(it.lbl)}${it.ref ? ` <small style="margin-left:4px">${esc(it.ref)}</small>` : ''}<small>${esc(u.pier)}</small></li>`; }).join('')}</ul>
+    ${its.length > 60 ? `<p class="note">+ ${its.length - 60} more</p>` : ''}
+    ${media.length ? `<div class="th">${media.slice(0, 8).map((x, k) => x.m.kind === 'video' ? `<span class="v" data-k="${k}">▶</span>` : `<img src="${esc(x.m.url)}" data-k="${k}" loading="lazy" alt="">`).join('')}</div>` : ''}`;
+  $('day').querySelectorAll('[data-h]').forEach(li => li.onclick = () => { stopCmp(); if (VIEW !== 'now') { VIEW = 'now'; syncView(); refresh(); } selectUtil(byH[li.dataset.h], true); });
+  $('day').querySelectorAll('[data-k]').forEach(el => el.onclick = () => openMedia(media[+el.dataset.k].m));
+}
+$('asof').oninput = e => { stopCmp(); VIEW = 'now'; syncView(); setAsOf(+e.target.value); };
+$('prevDay').onclick = () => { stopCmp(); VIEW = 'now'; syncView(); setAsOf(asIdx - 1); };
+$('nextDay').onclick = () => { stopCmp(); VIEW = 'now'; syncView(); setAsOf(asIdx + 1); };
+let playT = null;
+const stopPlay = () => { if (playT) { clearInterval(playT); playT = null; } $('playBtn').textContent = '▶ Replay day by day'; };
+$('playBtn').onclick = () => {
+  if (playT) return stopPlay();
+  if (!DATES.length) return; stopCmp(); VIEW = 'now'; syncView(); setAsOf(0); $('playBtn').textContent = '❚❚ Pause';
+  playT = setInterval(() => { if (asIdx >= DATES.length - 1) return stopPlay(); setAsOf(asIdx + 1); }, 1300);
+};
+// before / after: Compare flips the same view between the drawing (before) and the chosen day (after) every 2 s
+let cmpT = null;
+function stopCmp() { if (!cmpT) return; clearInterval(cmpT); cmpT = null; $('badge').classList.remove('cmp'); }
+function syncView() { $('viewSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', cmpT ? b.dataset.v === 'cmp' : b.dataset.v === VIEW)); }
+$('viewSeg').querySelectorAll('button').forEach(b => b.onclick = () => {
+  stopCmp(); stopPlay();
+  if (b.dataset.v === 'cmp') { VIEW = 'before'; cmpT = setInterval(() => { VIEW = VIEW === 'now' ? 'before' : 'now'; replay(); place(); renderClr(); $('badge').classList.add('cmp'); syncView(); }, 2000); $('badge').classList.add('cmp'); }
+  else VIEW = b.dataset.v;
+  syncView(); refresh();
+});
+const toast = t => { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('show'), 4500); };
+async function loadObs(latest = true) {
+  OBS = await fetch(`/twin3d/projects/${encodeURIComponent(UPID)}/obstacles.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : { reports: [] }).catch(() => ({ reports: [] }));
+  OBS.reports = (OBS.reports || []).slice().sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+  DATES = [...new Set(OBS.reports.map(r => r.date))].sort();
+  $('asof').max = Math.max(0, DATES.length - 1); if (latest) asIdx = DATES.length - 1; setAsOf(asIdx);
+}
+async function loadSchedule() { SCHED = await fetch(`/twin3d/projects/${encodeURIComponent(UPID)}/schedule_rotary.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null); }
+function connectLive() { $('liveTx').textContent = 'website record'; return;      // Server-Sent Events: the server pushes an event whenever any team posts a report
+  const es = new EventSource(`/api/projects/${encodeURIComponent(UPID)}/obstacles/stream`);
+  const on = () => { $('liveDot').classList.add('on'); $('liveTx').textContent = 'LIVE'; };
+  es.addEventListener('hello', on); es.onopen = on;
+  es.onerror = () => { $('liveDot').classList.remove('on'); $('liveTx').textContent = 'reconnecting…'; };
+  es.onmessage = async e => { let m; try { m = JSON.parse(e.data); } catch { return; } if (m.type === 'survey') { on(); await loadSurvey(); return; } if (m.type !== 'obstacles') return; on();
+    const atLatest = asIdx >= DATES.length - 1; await loadObs(atLatest);
+    if (m.report) { toast(`New site report – ${m.report.author}: ${m.report.items.length} obstacle(s) updated`); const u = byH[m.report.items?.[0]?.h]; if (u && VIEW === 'now') selectUtil(u, true); } };
+}
+
+// ================================================================== SITE SURVEY: underground services, levels, position checks
+// Everything here is entered by the survey team (GPR scan, trial pit, department record, level instrument, DGPS); nothing is assumed.
+// Real-world UTM 43N is stored; the 3D converts with the project's geo correction.
+const SVC = {
+  bescom_ht: ['BESCOM HT cable', '#dc2626', 1], bescom_lt: ['BESCOM LT cable', '#f87171', 1], ofc: ['Telecom / OFC duct', '#f97316', 1], sewer: ['Sewer line', '#16a34a', 1],
+  gas: ['Gas line (GAIL / IOAGPL)', '#eab308', 1], water: ['Water line (other than the drawn 300 mm)', '#38bdf8', 0], storm: ['Storm water drain', '#a855f7', 0], other: ['Other buried service', '#94a3b8', 0],
+};
+const svG = G('survey'), svUnder = new THREE.Group(); underG.add(svUnder);
+const svMat = {}, svM = t => svMat[t] || (svMat[t] = sm(SVC[t]?.[1] || '#94a3b8', { opacity: 1, emissive: SVC[t]?.[1] || '#94a3b8', emissiveIntensity: 0.25 }));
+const svLine = {}, svL = t => svLine[t] || (svLine[t] = new THREE.LineDashedMaterial({ color: SVC[t]?.[1] || '#94a3b8', dashSize: 1.5, gapSize: 1 }));
+const svcR = s => { const mm = +(/(\d{2,4})\s*mm/i.exec(s || '')?.[1]); return mm ? Math.min(0.6, Math.max(0.03, mm / 2000)) : 0.08; };
+const lenOf = pts => pts.reduce((a, p, i) => i ? a + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0, 0);
+const resid = c => { const u = byH[c.h]; if (!u) return null; const d = realOf(u.p); return [c.e - d[0], c.n - d[1]]; };
+async function loadSurvey(redraw = true) {
+  SURV = await fetch(`/api/projects/${encodeURIComponent(UPID)}/survey`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) || { services: [], levels: [], checks: [] };
+  for (const k of ['services', 'levels', 'checks']) SURV[k] = SURV[k] || [];
+  buildPipeUnder(); buildSurvey3D(); renderSurvey();
+  if (redraw) { place(); renderClr(); if (selU && !$('form').classList.contains('show')) selectUtil(selU, false); }
+}
+function buildSurvey3D() {
+  for (const g of [svG, svUnder]) { g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); g.clear(); }
+  for (const s of SURV.services) { const pts = s.pts.map(q => localOf(q[0], q[1])), r = svcR(s.size);
+    tubeOf(pts, -(s.depth + r), r, svM(s.type), svUnder); lineOf(pts, 0.18, svL(s.type), svG); }
+  const lv = SURV.levels; if (lv.length) { const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.25, 0.5, 10), new THREE.MeshBasicMaterial(), lv.length), dm = new THREE.Object3D(), c = new THREE.Color();
+    lv.forEach((l, i) => { dm.position.copy(W(localOf(l.e, l.n), 0.25)); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); im.setColorAt(i, c.set(l.what === 'ground' ? '#f8fafc' : '#3b82f6')); }); svG.add(im); }
+  for (const c of SURV.checks) { const u = byH[c.h]; if (!u) continue; const m = localOf(c.e, c.n), d = Math.hypot(m[0] - u.p[0], m[1] - u.p[1]), col = d < 0.5 ? '#22c55e' : d < 1.5 ? '#f59e0b' : '#ef4444';
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 8), new THREE.MeshBasicMaterial({ color: col })); b.position.copy(W(m, 0.4)); svG.add(b);
+    svG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([W(u.p, 0.4), W(m, 0.4)]), new THREE.LineBasicMaterial({ color: col }))); }
+}
+function renderSurvey() {
+  const S = SURV, ln = (ok, t, s, cls) => `<div class="ln"><i class="${cls || (ok ? 'ok' : 'no')}">${ok === 'as' ? '!' : ok ? '✓' : '✗'}</i><span>${t}</span><small>${s}</small></div>`;
+  let h = '<h4>Underground services</h4>';
+  h += ln(1, 'BWSSB 300 mm water line', 'from the drawing');
+  for (const [k, [name, , req]] of Object.entries(SVC)) { const rs = S.services.filter(s => s.type === k); if (!req && !rs.length) continue;
+    h += ln(!!rs.length, `<span style="color:${SVC[k][1]}">●</span> ${esc(name)}`, rs.length ? `${rs.length} record(s) · ${Math.round(rs.reduce((a, s) => a + lenOf(s.pts), 0))} m` : 'no survey record'); }
+  const g = S.levels.filter(l => l.what === 'ground'), t = S.levels.filter(l => l.what === 'pipe_top');
+  h += '<h4>Levels (RL)</h4>';
+  h += ln(!!g.length, 'Ground spot levels', g.length ? `${g.length} point(s)` : 'none – pipe cover assumed');
+  h += ln(t.length ? 1 : 'as', 'BWSSB pipe top', t.length ? `${t.length} measured` : `drawing RL ${PIPE_TOP_RL ?? '–'} only`, t.length ? 'ok' : 'as');
+  const rs = S.checks.map(resid).filter(Boolean), ds = rs.map(r => Math.hypot(...r)), n = new Set(S.checks.map(c => c.h)).size, tot = U.util.filter(u => u.row).length;
+  h += '<h4>Drawing vs site position (DGPS)</h4>';
+  h += rs.length ? ln(Math.max(...ds) < 1.5 ? 1 : 'as', `${n} item(s) checked of ${tot} in the work zone`, `mean ${(ds.reduce((a, b) => a + b, 0) / ds.length).toFixed(2)} m · max ${Math.max(...ds).toFixed(2)} m`, Math.max(...ds) < 1.5 ? 'ok' : 'as')
+    + `<p class="note" style="margin:3px 0 0">Mean shift of the drawing: ΔE ${(rs.reduce((a, r) => a + r[0], 0) / rs.length).toFixed(2)} m, ΔN ${(rs.reduce((a, r) => a + r[1], 0) / rs.length).toFixed(2)} m</p>`
+    : ln(0, 'No check points yet', 'drawing positions unverified');
+  h += `<div class="btns"><button class="sbtn sm" data-s="service">+ Service</button><button class="sbtn sm" data-s="level">+ Level</button><button class="sbtn sm" data-s="check">+ Geo check</button></div>`;
+  const recent = [...S.services.map(r => ({ r, t: `${SVC[r.type]?.[0] || r.type} · ${Math.round(lenOf(r.pts))} m at ${r.depth} m` })), ...S.levels.map(r => ({ r, t: `${r.what === 'ground' ? 'Ground' : 'Pipe top'} RL ${r.rl}` })),
+    ...S.checks.map(r => ({ r, t: `${byH[r.h] ? itemName(byH[r.h]) : r.h} · off ${Math.hypot(...(resid(r) || [0, 0])).toFixed(2)} m` }))].sort((a, b) => b.r.created.localeCompare(a.r.created)).slice(0, 6);
+  if (recent.length) h += `<h4>Latest records</h4>${recent.map(({ r, t }) => `<div class="ln"><span>${esc(t)}</span><small>${fmtD(r.date)} · ${esc(r.by)}<span class="x" data-del="${esc(r.id)}" title="Delete this record">×</span></small></div>`).join('')}`;
+  $('survey').innerHTML = h;
+  $('survey').querySelectorAll('[data-s]').forEach(b => b.onclick = () => openSurvey(b.dataset.s, b.dataset.s === 'check' ? selU : null));
+  $('survey').querySelectorAll('[data-del]').forEach(x => x.onclick = async () => { if (!confirm('Delete this survey record?')) return;
+    await fetch(`/api/projects/${encodeURIComponent(UPID)}/survey/${encodeURIComponent(x.dataset.del)}`, { method: 'DELETE' }); await loadSurvey(); });
+}
+
+// ---- picking in 3D for the forms (ground points / utilities); Esc stops
+let PICK = null;
+function startPick(msg, cb) { PICK = { cb }; $('hint').hidden = false; $('hint').textContent = `${msg} · Esc to stop`; renderer.domElement.style.cursor = 'crosshair'; }
+function stopPick() { PICK = null; $('hint').hidden = mode === 'orbit'; renderer.domElement.style.cursor = ''; renderForm?.(); }
+const pickTmp = new THREE.Group(); ROOT.add(pickTmp);
+function showTmp(pts) { pickTmp.traverse(o => { if (o.geometry) o.geometry.dispose(); }); pickTmp.clear(); if (!pts.length) return;
+  const m = new THREE.LineBasicMaterial({ color: '#ffd400', depthTest: false }); const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p => W(p, 0.4))), m); l.renderOrder = 40; pickTmp.add(l);
+  for (const p of pts) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.4, 10, 6), new THREE.MeshBasicMaterial({ color: '#ffd400', depthTest: false })); s.renderOrder = 41; s.position.copy(W(p, 0.4)); pickTmp.add(s); } }
+
+// ---- forms (one panel: daily report, or a survey record)
+let FORM = null, renderForm = null;
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const who = () => localStorage.getItem('eru.by') || '';
+const fmtEN = en => en ? `E ${en[0].toFixed(2)} / N ${en[1].toFixed(2)}` : '';
+function closeForm() { if (PICK) stopPick(); FORM = null; renderForm = null; $('form').classList.remove('show'); showTmp([]); }
+function formHead(t) { return `<div class="hd"><b>${t}</b><button id="fX" aria-label="Close">×</button></div>`; }
+const inZone = p => (U.roadPolys || []).some(r => inPoly(p, r.outer) && !(r.holes || []).some(h => inPoly(p, h)));
+
+// daily site report: per item the department's stage, approval ref and (when it moves) the new spot, as-built if surveyed
+const REP = { items: [], media: [], date: '', note: '', w: '', s: '', si: '', sg: 'tested' };
+function nextStage(u) { const s = ST[u.h], lad = ladderOf(u).filter(x => x[0] !== 'transplant'); return (lad.find(x => !s?.stages?.[x[0]]) || lad.at(-1))[0]; }
+function repItem(u) { const s = ST[u.h]; return { u, sk: nextStage(u), ref: s?.ref || '', note: '', to: s?.to || null, src: s?.to ? (s.asbuilt ? 'asbuilt' : 'planned') : null, ab: s?.asbuilt ? `${s.asbuilt.e}, ${s.asbuilt.n}` : '', abm: s?.asbuilt?.method || 'DGPS', acc: s?.asbuilt?.acc ?? '' }; }
+const stepOf = it => ladderOf(it.u).find(x => x[0] === it.sk);
+const needsSpot = it => !!stepOf(it)?.[4];
+function addRepItem(u) { if (!u || REP.items.some(i => i.u === u)) return; REP.items.push(repItem(u)); }
+function openReport(u) {
+  stopCmp(); stopPlay(); if (VIEW !== 'now') { VIEW = 'now'; syncView(); } if (DATES.length && asIdx < DATES.length - 1) setAsOf(DATES.length - 1);
+  if (FORM !== 'report') { FORM = 'report'; REP.date = REP.date || today(); }
+  addRepItem(u); $('card').classList.remove('show'); renderForm = renderReport; renderReport(); $('form').classList.add('show');
+}
+function spotTxt(it) {
+  const ab = parseEN(it.ab); if (ab) { const p = localOf(...ab), d = Math.hypot(p[0] - it.u.p[0], p[1] - it.u.p[1]);
+    return `<span class="ok">As-built fix · ${esc(it.abm)}${it.acc !== '' ? ' ±' + esc(it.acc) + ' m' : ''}</span><br>${fmtEN(ab)} · ${d.toFixed(1)} m from the old spot${inZone(p) ? '<br><span class="as">⚠ still inside the barricades</span>' : ''}`; }
+  if (it.to) return `<span class="as">${it.src === 'asbuilt' ? 'As-built (earlier report)' : 'Planned spot – not surveyed'}</span><br>${fmtEN(realOf(it.to))} · ${Math.hypot(it.to[0] - it.u.p[0], it.to[1] - it.u.p[1]).toFixed(1)} m from the old spot`;
+  return '<span class="as">No new spot yet – suggest one, pick it in 3D, or enter the surveyed fix</span>';
+}
+function renderReport() {
+  const R = REP, D2 = DIV.map((d, i) => `<option value="${i}" ${String(R.si) === String(i) ? 'selected' : ''}>Stretch ${i + 1} · ${Math.round(d.lenNew)} m · ${esc(zoneName(d.zone))}${PST[i]?.commissioned ? ' (commissioned)' : PST[i]?.tested ? ' (tested)' : ''}</option>`).join('');
+  $('form').innerHTML = formHead('Daily site report') + `
+    <div class="two"><div><label>Date</label><input type="date" id="fDate" value="${esc(R.date)}" max="${today()}"></div><div><label>Reported by</label><input id="fBy" value="${esc(who())}" placeholder="Name / department"></div></div>
+    <label>Items worked on (${R.items.length})</label>
+    ${R.items.map((it, i) => { const lad = ladderOf(it.u), cur = ST[it.u.h], bes = deptOf(it.u) === 'bescom' && it.sk === 'removed';
+      return `<div class="it" data-i="${i}" style="--c:${DEPTS[deptOf(it.u)].col}"><div class="t"><b>${esc(itemName(it.u))}</b><small>${esc(it.u.pier)} · now: ${cur ? esc(stageLabel(it.u, cur.sk, cur.action)) : 'not started'}</small><a data-x title="Remove">✕</a></div>
+        <div class="two" style="margin-top:5px"><select data-f="sk">${lad.filter(s => !(s[0] === 'transplant' && !isTree(it.u.k))).map(([k, l]) => `<option value="${k}" ${it.sk === k ? 'selected' : ''}>${cur?.stages?.[k] ? '✓ ' : ''}${esc(l)}</option>`).join('')}<option value="blocked" ${it.sk === 'blocked' ? 'selected' : ''}>⚠ On hold</option></select>
+          <input data-f="ref" value="${esc(it.ref)}" placeholder="Approval / LC / permit ref"></div>
+        ${needsSpot(it) ? `<div class="spot" data-spot>${spotTxt(it)}</div>
+          <div class="btns"><button class="sbtn sm" data-a="auto" title="Nearest spot 3 m outside the barricades, clear of pile caps and other utilities">Suggest spot</button><button class="sbtn sm" data-a="pick">Pick in 3D</button></div>
+          <label>As-built fix (once it stands) – E, N or lat, lon</label>
+          <div class="three"><input data-f="ab" value="${esc(it.ab)}" placeholder="785712.40, 1438391.25"><select data-f="abm">${['DGPS', 'RTK GNSS', 'Total station', 'Handheld GPS', 'Tape offset'].map(m => `<option ${it.abm === m ? 'selected' : ''}>${m}</option>`).join('')}</select><input data-f="acc" value="${esc(it.acc)}" placeholder="± m"></div>`
+        : bes ? `<div class="spot">${it.to ? `Old pole removed; the line now runs on the new pole: ${spotTxt(it)}` : '<span class="as">No new pole recorded – this will be reported as removed only</span>'}</div>` : ''}
+        <input data-f="note" value="${esc(it.note)}" placeholder="Note (optional)" style="margin-top:6px"></div>`; }).join('') || '<p class="note">Add the obstacles worked on today.</p>'}
+    <div class="btns"><button class="sbtn sm ${PICK?.k === 'items' ? 'pri' : ''}" id="fPickU">${PICK?.k === 'items' ? 'Done picking' : 'Pick in 3D'}</button>${selU && !R.items.some(i => i.u === selU) ? `<button class="sbtn sm" id="fSel">Add ${esc(itemName(selU))}</button>` : ''}</div>
+    <input class="search" id="fQ" placeholder="…or find: tree no., type, pier" style="margin-top:6px"><div class="res" id="fRes"></div>
+    <label>BWSSB – metres laid today</label><div class="two"><input id="fW" value="${esc(R.w)}" placeholder="Water line (m)" inputmode="decimal"><input id="fS" value="${esc(R.s)}" placeholder="Sewer line (m)" inputmode="decimal"></div>
+    <label>BWSSB stretch milestone</label><div class="two"><select id="fSi"><option value="">– none –</option>${D2}</select><select id="fSg"><option value="tested" ${R.sg === 'tested' ? 'selected' : ''}>Hydro test passed</option><option value="commissioned" ${R.sg === 'commissioned' ? 'selected' : ''}>Commissioned · old abandoned</option></select></div>
+    <label>Photos / videos (${R.media.length})</label><input type="file" id="fPh" multiple accept="image/*,video/*">
+    ${R.media.length ? `<div class="th">${R.media.map(m => m.kind === 'video' ? '<span class="v">▶</span>' : `<img src="${esc(m.url)}" alt="">`).join('')}</div>` : ''}
+    <label>Note</label><textarea id="fNote" placeholder="What was done, constraints, next step">${esc(R.note)}</textarea>
+    <div class="btns"><button class="sbtn pri" id="fGo" style="flex:1">Post report</button></div><div class="msg" id="fMsg"></div>`;
+  $('fX').onclick = closeForm;
+  $('fDate').onchange = e => R.date = e.target.value; $('fBy').oninput = e => localStorage.setItem('eru.by', e.target.value);
+  $('fW').oninput = e => R.w = e.target.value; $('fS').oninput = e => R.s = e.target.value; $('fNote').oninput = e => R.note = e.target.value;
+  $('fSi').onchange = e => R.si = e.target.value; $('fSg').onchange = e => R.sg = e.target.value;
+  $('form').querySelectorAll('.it').forEach(el => { const it = R.items[+el.dataset.i];
+    el.querySelector('[data-x]').onclick = () => { R.items.splice(+el.dataset.i, 1); renderReport(); };
+    el.querySelectorAll('[data-f]').forEach(f => { const k = f.dataset.f;
+      f[f.tagName === 'SELECT' ? 'onchange' : 'oninput'] = () => { it[k] = f.value; if (k === 'sk') renderReport(); else if (['ab', 'abm', 'acc'].includes(k)) { const s = el.querySelector('[data-spot]'); if (s) s.innerHTML = spotTxt(it); } }; });
+    el.querySelector('[data-a="auto"]')?.addEventListener('click', async () => { const r = await fetch(`/api/projects/${encodeURIComponent(UPID)}/relocate/${encodeURIComponent(it.u.h)}`).then(x => x.ok ? x.json() : null).catch(() => null);
+      if (r?.to) { it.to = toTwin(r.to); it.src = 'planned'; renderReport(); showTmp([it.u.p, it.to]); } });
+    el.querySelector('[data-a="pick"]')?.addEventListener('click', () => startPick(`Click the new spot of ${itemName(it.u)} (outside the barricades)`, p => { if (!p) return; it.to = [p.x, -p.z]; it.src = 'planned'; stopPick(); showTmp([it.u.p, it.to]); }));
+  });
+  $('fPickU').onclick = () => { if (PICK?.k === 'items') return stopPick(); startPick('Click the obstacles worked on', (p, u) => { if (u) { addRepItem(u); renderReport(); } }); PICK.k = 'items'; renderReport(); };
+  $('fSel') && ($('fSel').onclick = () => { addRepItem(selU); renderReport(); });
+  $('fQ').oninput = () => { const q = $('fQ').value.trim().toLowerCase(); if (!q) { $('fRes').innerHTML = ''; return; }
+    $('fRes').innerHTML = U.util.filter(u => typeHit(u, q)).slice(0, 12).map(u => `<div data-h="${esc(u.h)}">${esc(itemName(u))}<small>${esc(u.pier)}${u.row ? '' : ' · outside'}</small></div>`).join('') || '<p class="note" style="padding:6px">No match</p>'; };
+  $('fRes').onclick = e => { const d = e.target.closest('[data-h]'); if (d) { addRepItem(byH[d.dataset.h]); renderReport(); } };
+  $('fPh').onchange = async e => { const msg = $('fMsg'); msg.className = 'msg';
+    for (const f of e.target.files) { msg.textContent = `Uploading ${f.name}…`;
+      const r = await fetch(`/api/projects/${encodeURIComponent(UPID)}/site_media?name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f }).catch(() => null);
+      if (!r?.ok) { msg.className = 'msg err'; msg.textContent = `${f.name}: ${(await r?.json().catch(() => ({})))?.detail || 'upload failed'}`; return; }
+      R.media.push({ ...(await r.json()), cap: f.name }); }
+    renderReport(); };
+  $('fGo').onclick = postReport;
+}
+async function postReport() {
+  const R = REP, msg = $('fMsg'), err = t => { msg.className = 'msg err'; msg.textContent = t; };
+  if (!R.date) return err('Pick the date of the work.');
+  const items = [];
+  for (const it of R.items) {
+    const step = stepOf(it), ab = parseEN(it.ab), name = itemName(it.u);
+    if (it.ab.trim() && !ab) return err(`${name}: as-built fix must be "E, N" or "lat, lon".`);
+    if (ab && it.acc !== '' && !isFinite(+it.acc)) return err(`${name}: accuracy must be metres.`);
+    if (it.sk === 'blocked') { items.push({ h: it.u.h, action: 'blocked', ...(it.ref ? { ref: it.ref } : {}), ...(it.note ? { note: it.note } : {}) }); continue; }
+    let action = step[2]; const rec = { h: it.u.h, ...(it.sk !== 'transplant' ? { stage: it.sk } : {}), ...(it.ref ? { ref: it.ref } : {}), ...(it.note ? { note: it.note } : {}) };
+    if (needsSpot(it)) {
+      const p = ab ? localOf(...ab) : it.to; if (!p) return err(`${name}: give the new spot (suggest, pick in 3D, or the as-built fix).`);
+      if (!ab && inZone(p)) return err(`${name}: the new spot is inside the barricades – pick a spot outside them.`);
+      rec.to = toUtil(p); if (ab) rec.asbuilt = { e: ab[0], n: ab[1], method: it.abm, ...(it.acc !== '' ? { acc: +it.acc } : {}) };
+    } else if (action === 'shifted') {                                   // BESCOM old pole removed: shifted if a new pole stands, else removed
+      if (it.to) { rec.to = toUtil(it.to); const s = ST[it.u.h]; if (s?.asbuilt) rec.asbuilt = s.asbuilt; } else action = 'removed';
+    }
+    items.push({ ...rec, action });
+  }
+  const pipeStages = R.si !== '' ? [{ i: +R.si, stage: R.sg }] : [];
+  if (pipeStages.length && R.sg === 'commissioned' && !PST[+R.si]?.tested) return err(`Stretch ${+R.si + 1}: no hydro test recorded yet – post the test first.`);
+  for (const [k, v] of [['water', R.w], ['sewer', R.s]]) if (v !== '' && !(isFinite(+v) && +v >= 0)) return err(`BWSSB ${k} metres must be a number.`);
+  const body = { date: R.date, author: who() || 'Site team', note: R.note, items, media: R.media, pipe: { water: R.w, sewer: R.s }, pipeStages };
+  $('fGo').disabled = true; msg.className = 'msg'; msg.textContent = 'Posting…';
+  const r = await fetch(`/api/projects/${encodeURIComponent(UPID)}/obstacles`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
+  $('fGo').disabled = false;
+  if (!r?.ok) return err((await r?.json().catch(() => ({})))?.detail || 'Could not post the report.');
+  Object.assign(REP, { items: [], media: [], note: '', w: '', s: '', si: '' }); closeForm(); toast('Report posted – the 3D is updated'); await loadObs(true);
+}
+$('repLink').onclick = e => { e.preventDefault(); openReport(null); };
+
+// survey records: underground service, spot level, position check
+const SV = { kind: '', u: null, pts: '', type: 'bescom_ht', size: '', depth: '', src: 'GPR scan', at: '', what: 'ground', rl: '', m: 'DGPS', date: '', note: '' };
+function openSurvey(kind, u) { if (FORM === 'report') closeForm(); FORM = 'survey'; Object.assign(SV, { kind, u: u || (kind === 'check' ? selU : null), date: SV.date || today(), src: { service: 'GPR scan', level: 'Auto level', check: 'DGPS' }[kind] }); $('card').classList.remove('show'); renderForm = renderSurveyForm; renderSurveyForm(); $('form').classList.add('show'); }
+function renderSurveyForm() {
+  const S = SV, sel = (id, opts, v) => `<select id="${id}">${opts.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`, pk = PICK ? 'pri' : '';
+  let b = '';
+  if (S.kind === 'service') {
+    const pts = S.pts.split('\n').map(parseEN).filter(Boolean);
+    b = `<p class="note">A buried service found by GPR scan, trial pit or a department's record. Trace it in 3D (click points along it) or paste surveyed coordinates.</p>
+      <div class="two"><div><label>Service</label><select id="sType">${Object.entries(SVC).map(([k, [n]]) => `<option value="${k}" ${S.type === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div><div><label>Size</label><input id="sSize" value="${esc(S.size)}" placeholder="e.g. 11 kV 3C · 110 mm HDPE"></div></div>
+      <div class="two"><div><label>Depth to top (m)</label><input id="sDepth" value="${esc(S.depth)}" inputmode="decimal" placeholder="1.10"></div><div><label>Found by</label>${sel('sSrc', ['GPR scan', 'Trial pit', 'Department record', 'Other'], S.src)}</div></div>
+      <label>Points (${pts.length}) – one "E, N" or "lat, lon" per line</label><textarea id="sPts" rows="4">${esc(S.pts)}</textarea>
+      <div class="btns"><button class="sbtn sm ${pk}" id="sTrace">${PICK ? 'Finish tracing' : 'Trace in 3D'}</button><button class="sbtn sm" id="sUndo">Undo last point</button></div>`;
+  } else if (S.kind === 'level') {
+    b = `<p class="note">Spot level from the level instrument / total station. Ground levels near the BWSSB line give its real cover (ground RL − pipe top RL).</p>
+      <div class="two"><div><label>Level of</label><select id="sWhat"><option value="ground" ${S.what === 'ground' ? 'selected' : ''}>Ground / road surface</option><option value="pipe_top" ${S.what === 'pipe_top' ? 'selected' : ''}>BWSSB pipe top (trial pit)</option></select></div><div><label>RL (m)</label><input id="sRl" value="${esc(S.rl)}" inputmode="decimal" placeholder="904.62"></div></div>
+      <label>Position – E, N or lat, lon</label><input id="sAt" value="${esc(S.at)}" placeholder="785712.40, 1438391.25">
+      <div class="btns"><button class="sbtn sm ${pk}" id="sPick">${PICK ? 'Picking…' : 'Pick in 3D'}</button></div><label>Instrument</label>${sel('sSrc', ['Auto level', 'Total station', 'DGPS', 'Other'], S.src)}`;
+  } else {
+    const ab = parseEN(S.at), dr = S.u ? realOf(S.u.p) : null, d = ab && dr ? Math.hypot(ab[0] - dr[0], ab[1] - dr[1]) : null;
+    b = `<p class="note">Stand the DGPS / total station on the utility and enter its fix: the drawing position is checked against the site.</p>
+      <label>Utility</label><div class="spot">${S.u ? `<b>${esc(itemName(S.u))}</b> · ${esc(S.u.pier)}<br>Drawing: ${fmtEN(dr)}` : '<span class="as">Pick the utility in 3D</span>'}</div>
+      <div class="btns"><button class="sbtn sm ${pk}" id="sPickU">${PICK ? 'Picking…' : 'Pick utility in 3D'}</button></div>
+      <label>Measured fix – E, N or lat, lon</label><input id="sAt" value="${esc(S.at)}" placeholder="785712.40, 1438391.25">
+      <div class="spot" id="sRes">${d != null ? `Off the drawing by <b>${d.toFixed(2)} m</b> (ΔE ${(ab[0] - dr[0]).toFixed(2)}, ΔN ${(ab[1] - dr[1]).toFixed(2)})` : 'Residual shows here'}</div>
+      <label>Method</label>${sel('sM', ['DGPS', 'RTK GNSS', 'Total station', 'Handheld GPS'], S.m)}`;
+  }
+  $('form').innerHTML = formHead({ service: 'Underground service', level: 'Spot level', check: 'Position check' }[S.kind]) + b + `
+    <div class="two"><div><label>Date</label><input type="date" id="sDate" value="${esc(S.date)}" max="${today()}"></div><div><label>By</label><input id="sBy" value="${esc(who())}" placeholder="Surveyor"></div></div>
+    <label>Note</label><input id="sNote" value="${esc(S.note)}" placeholder="optional">
+    <div class="btns"><button class="sbtn pri" id="sGo" style="flex:1">Save</button></div><div class="msg" id="sMsg"></div>`;
+  $('fX').onclick = closeForm;
+  const bind = (id, k, ev = 'oninput', after) => { const el = $(id); if (el) el[ev] = () => { S[k] = el.value; after?.(); }; };
+  bind('sType', 'type', 'onchange'); bind('sSize', 'size'); bind('sDepth', 'depth'); bind('sSrc', 'src', 'onchange'); bind('sWhat', 'what', 'onchange'); bind('sRl', 'rl'); bind('sM', 'm', 'onchange');
+  bind('sDate', 'date', 'onchange'); bind('sNote', 'note'); $('sBy').oninput = e => localStorage.setItem('eru.by', e.target.value);
+  bind('sPts', 'pts', 'oninput', () => showTmp(S.pts.split('\n').map(parseEN).filter(Boolean).map(en => localOf(...en))));
+  bind('sAt', 'at', 'oninput', () => { if (S.kind === 'check') { const ab = parseEN(S.at), dr = S.u && realOf(S.u.p); $('sRes').innerHTML = ab && dr ? `Off the drawing by <b>${Math.hypot(ab[0] - dr[0], ab[1] - dr[1]).toFixed(2)} m</b> (ΔE ${(ab[0] - dr[0]).toFixed(2)}, ΔN ${(ab[1] - dr[1]).toFixed(2)})` : 'Residual shows here'; } });
+  const addPt = p => { const en = realOf([p.x, -p.z]); S.pts = (S.pts.trim() ? S.pts.trim() + '\n' : '') + `${en[0].toFixed(2)}, ${en[1].toFixed(2)}`; renderSurveyForm(); };
+  if ($('sTrace')) $('sTrace').onclick = () => PICK ? stopPick() : (startPick('Click points along the service', p => p && addPt(p)), renderSurveyForm());
+  if ($('sUndo')) $('sUndo').onclick = () => { S.pts = S.pts.trim().split('\n').slice(0, -1).join('\n'); renderSurveyForm(); };
+  if ($('sPick')) $('sPick').onclick = () => startPick('Click the levelled spot', p => { if (!p) return; const en = realOf([p.x, -p.z]); S.at = `${en[0].toFixed(2)}, ${en[1].toFixed(2)}`; stopPick(); });
+  if ($('sPickU')) $('sPickU').onclick = () => startPick('Click the utility that was checked', (p, u) => { if (!u) return; S.u = u; stopPick(); });
+  if (S.kind === 'service') showTmp(S.pts.split('\n').map(parseEN).filter(Boolean).map(en => localOf(...en)));
+  else if (S.kind === 'level' && parseEN(S.at)) showTmp([localOf(...parseEN(S.at))]); else showTmp([]);
+  $('sGo').onclick = saveSurvey;
+}
+async function saveSurvey() {
+  const S = SV, err = t => { $('sMsg').className = 'msg err'; $('sMsg').textContent = t; }, base = { kind: S.kind, by: who() || 'Survey team', date: S.date, note: S.note, source: S.src };
+  let body;
+  if (S.kind === 'service') { const pts = S.pts.split('\n').filter(l => l.trim()).map(parseEN);
+    if (pts.some(p => !p)) return err('Every point must be "E, N" or "lat, lon".'); if (pts.length < 2) return err('Give at least 2 points along the service.');
+    if (!(S.depth !== '' && isFinite(+S.depth))) return err('Give the depth to the top of the service (m).');
+    body = { ...base, type: S.type, size: S.size, depth: +S.depth, pts };
+  } else if (S.kind === 'level') { const p = parseEN(S.at); if (!p) return err('Give the position (E, N or lat, lon) or pick it in 3D.'); if (!(S.rl !== '' && isFinite(+S.rl))) return err('Give the RL (m).');
+    body = { ...base, what: S.what, e: p[0], n: p[1], rl: +S.rl };
+  } else { const p = parseEN(S.at); if (!S.u) return err('Pick the utility that was checked.'); if (!p) return err('Give the measured fix (E, N or lat, lon).');
+    body = { ...base, h: S.u.h, e: p[0], n: p[1], method: S.m, source: S.m };
+  }
+  const r = await fetch(`/api/projects/${encodeURIComponent(UPID)}/survey`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
+  if (!r?.ok) return err((await r?.json().catch(() => ({})))?.detail || 'Could not save.');
+  Object.assign(SV, { pts: '', size: '', depth: '', at: '', rl: '', note: '' }); closeForm(); toast('Survey record saved'); await loadSurvey();
+}
+
+// ---- utility card
+let selU = null;
+const selRing = new THREE.Mesh(new THREE.RingGeometry(3.6, 4.4, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffd400', side: THREE.DoubleSide, depthTest: false, transparent: true }));
+selRing.renderOrder = 35; selRing.visible = false; ROOT.add(selRing);
+function selectUtil(u, fly) {
+  selU = u; const st = stOf(u), kind = kindOf(u), p = posOf(u);
+  const [txt, cls] = st ? [stageLabel(u, st.sk, st.action), ACT[st.action][1]] : [VIEW === 'before' ? (u.row ? 'To clear' : 'Retain') : (u.row ? 'Not started' : 'No action needed'), u.row && VIEW === 'before' ? 'blk' : 'open'];
+  const hist = st ? `<ul class="hist">${st.hist.map(x => `<li>${fmtD(x.d)} – <b>${esc(stageLabel(u, x.sk, x.a))}</b> · ${esc(x.by)}${x.ref ? ' · ref ' + esc(x.ref) : ''}${x.ab ? ' · as-built fix' : ''}${x.note ? ' – ' + esc(x.note) : ''}</li>`).join('')}</ul>` : '';
+  // the department's stage ladder: what is signed off (with date) and what is still to come
+  const lad = ladderOf(u).filter(s => !(isTree(u.k) && (st?.sk === 'transplant' ? ['felled', 'cleared'] : ['transplant']).includes(s[0])));
+  const ladder = u.row || st ? `<ul class="ladder">${lad.map(([k, l]) => { const d = st?.stages?.[k]; return `<li class="${d ? 'y' : ''}"><i>${d ? '✓' : '○'}</i>${esc(l)}<small>${d ? fmtD(d) : ''}</small></li>`; }).join('')}</ul>` : '';
+  const E = p[0] + OX + GS[0], N = p[1] + OY + GS[1];
+  const spot = st?.to ? (st.asbuilt ? `<span style="color:#86efac">As-built · ${esc(st.asbuilt.method)}${st.asbuilt.acc != null ? ' ±' + st.asbuilt.acc + ' m' : ''}</span><br>E ${st.asbuilt.e.toFixed(2)} / N ${st.asbuilt.n.toFixed(2)}`
+    : `<span style="color:#fcd34d">Planned spot – not surveyed</span><br>E ${realOf(st.to)[0].toFixed(2)} / N ${realOf(st.to)[1].toFixed(2)}`) + `<br>${Math.hypot(st.to[0] - u.p[0], st.to[1] - u.p[1]).toFixed(1)} m from the old spot` : '';
+  const chk = SURV.checks.filter(c => c.h === u.h).at(-1), dr = realOf(u.p);
+  $('card').innerHTML = `<div class="hd"><b>${esc(itemName(u))}</b><button aria-label="Close">×</button></div><dl>
+    <dt>Site status</dt><dd><span class="st ${cls}">${esc(txt)}</span>${st?.demo ? ' <span class="chip demo">DEMO</span>' : ''}${hist}</dd>
+    ${ladder ? `<dt>Stages</dt><dd>${ladder}</dd>` : ''}
+    ${st?.ref ? `<dt>Approval ref</dt><dd>${esc(st.ref)}</dd>` : u.row && st ? '<dt>Approval ref</dt><dd style="color:#fcd34d">not given</dd>' : ''}
+    ${spot ? `<dt>New spot</dt><dd>${spot}</dd>` : ''}
+    <dt>Drawn position</dt><dd>${chk ? `<span style="color:${Math.hypot(chk.e - dr[0], chk.n - dr[1]) < 0.5 ? '#86efac' : '#fca5a5'}">checked ${esc(chk.method)}: off by ${Math.hypot(chk.e - dr[0], chk.n - dr[1]).toFixed(2)} m</span>` : '<span style="color:#fcd34d">not checked on site</span>'}</dd>
+    <dt>Department</dt><dd>${esc(DEPTS[deptOf(u)].name)}</dd>
+    <dt>Work zone</dt><dd>${u.row ? 'Inside the safety barricades – dismantle / shift' : 'Outside the barricades – retain, protect'}</dd>
+    <dt>Stretch</dt><dd>${esc(zoneName(u.z))}</dd>
+    <dt>Nearest pier</dt><dd>${esc(u.pier)} · ${u.d} m${u.clash ? ' · <b style="color:#fca5a5">pile-cap clash</b>' : ''}</dd>
+    ${baseY(u) > 0.2 && !st?.to ? `<dt>Standing on</dt><dd>Ramp, ${baseY(u).toFixed(1)} m up</dd>` : ''}
+    ${geoRows(...utmToLatLon(E, N), E, N)}<dt>DXF handle</dt><dd>${esc(u.h)}</dd></dl>`;
+  $('card').insertAdjacentHTML('beforeend', `<div class="btns"><button class="sbtn sm pri" id="cRep">+ Report on this item</button><button class="sbtn sm" id="cChk">+ Geo check</button></div>`);
+  $('cRep').onclick = () => openReport(u); $('cChk').onclick = () => openSurvey('check', u);
+  $('card').classList.add('show');
+  $('card').querySelector('.hd button').onclick = () => { $('card').classList.remove('show'); selRing.visible = false; selU = null; };
+  selRing.position.copy(W(p, yOf(u) + 0.2)); selRing.visible = true;
+  if (fly) { const v = W(p, yOf(u) + 3); goTo(v.clone().add(new THREE.Vector3(-22, 16, 26)), v); }
+}
+
+// ---- layers
+const LAY = [['util', 'Utilities & obstacles', '#0EA5E9', 1], ['ghost', 'Before: ghost of dismantled items', '#cbd5e1', 1], ['marks', 'Status markers', '#22c55e', 1], ['tags', 'Progress labels', '#f59e0b', 1],
+  ['barricades', 'Safety barricades (pink lines, 3 m)', '#f5c400', 1], ['pipe', 'BWSSB line: alignment & diversion', '#3B82F6', 1], ['survey', 'Site survey: services, levels, checks', '#f97316', 1], ['piles', 'Pile status (blocked by utilities)', '#DC2626', 1],
+  ['flyover', 'Ramps, loop & walls', '#8ea7c9', 1], ['bridge', 'Rail over-bridge & arches', '#7fa3d0', 1], ['piers', 'Piers & box underpass', '#e3e5ec', 1]];
+G('prog'); G('pickU'); G('ghost'); G('barricades'); G('survey');
+$('layers').innerHTML = LAY.map(([k, n, c, on]) => `<div class="row"><label for="ly-${k}"><span class="sw2" style="background:${c}"></span>${n}</label><label class="sw"><input type="checkbox" id="ly-${k}" ${on ? 'checked' : ''} data-k="${k}"><span></span></label></div>`).join('');
+$('layers').onchange = e => { const k = e.target.dataset.k; if (!k) return; groups[k].visible = e.target.checked; if (k === 'util') groups.prog.visible = e.target.checked; if (k === 'util' || k === 'ghost') place(); };
+for (const [k, , , on] of LAY) if (groups[k]) groups[k].visible = !!on;
+
+function resize() {}   // the twin sizes its own canvas
+addEventListener('resize', resize); resize();
+
+// ------------------------------------------------------------------ camera moves
+let fly = null, mode = 'orbit', drive = null;
+function goTo(pos, tgt, ms = 1100) { setMode('orbit'); fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), ms }; }
+const [rA, rB] = D.ribs;
+const axis = new THREE.Vector3().subVectors(W(lerp(rA[1], rB[1], .5)), W(lerp(rA[0], rB[0], .5))).normalize();
+const side = new THREE.Vector3(axis.z, 0, -axis.x);
+const loopC = D.loopInner ? W([D.loopInner.reduce((s, p) => s + p[0], 0) / D.loopInner.length, D.loopInner.reduce((s, p) => s + p[1], 0) / D.loopInner.length]) : bc;
+const hm = D.hammer[Math.floor(D.hammer.length / 2)];
+const hp = hm ? W(hm.p) : bc, hdir = hm ? new THREE.Vector3(Math.cos(hm.a), 0, -Math.sin(hm.a)) : axis, hperp = new THREE.Vector3(hdir.z, 0, -hdir.x);
+const loopR = Object.entries(D.routes).find(([k]) => k.startsWith('Loop'))?.[1];
+// frame a set of plan points [x, y] (twin metres) from the south-west, looking down ~40°
+function fitPts(pts, top = false) {
+  if (!pts.length) return; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of pts) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+  const c = W([(x0 + x1) / 2, (y0 + y1) / 2]), s = Math.max(x1 - x0, y1 - y0, 30), d = s * 0.85 + 60;
+  if (top) return goTo(c.clone().setY(d * 1.15).add(new THREE.Vector3(0, 0, .01)), c);
+  goTo(c.clone().add(new THREE.Vector3(-0.42, 0.72, 0.55).normalize().multiplyScalar(d)), c);
+}
+const zonePts = z => U.util.filter(u => String(u.z) === String(z)).map(u => u.p);
+const VIEWS = {
+  'Junction': () => goTo(bc.clone().add(new THREE.Vector3(-190, 165, 200)), bc.clone()),
+  'Whole corridor': () => fitPts(U.util.map(u => u.p)),
+  ...Object.fromEntries(Object.keys(U.meta.zones || {}).map(z => [zoneName(z), () => fitPts(zonePts(z))])),
+  'BWSSB line': () => { setDept('bwssb'); fitPts(DIV.flatMap(d => [...d.new, ...d.old])); },
+  'Top': () => fitPts(U.util.map(u => u.p), true),
+};
+if (!D.loopInner) { delete VIEWS['Loop & box']; delete VIEWS['Box underpass']; }   // flyover from OSM: no loop, no box underpass
+$('views').innerHTML = Object.keys(VIEWS).map(k => `<button data-v="${esc(k)}">${esc(k)}</button>`).join('');
+$('views').onclick = e => { const v = e.target.dataset.v; if (v) { stopDrive(); VIEWS[v](); } };
+$('fitBtn').onclick = () => { stopDrive(); VIEWS['Whole corridor'](); };
+$('topBtn').onclick = () => { stopDrive(); VIEWS['Top'](); };
+$('ugBtn').onclick = () => setUG(!UG);
+$('keysBtn').onclick = () => { const h = $('help'); h.style.display = h.style.display === 'block' ? 'none' : 'block'; };
+
+// ------------------------------------------------------------------ walk mode (eye height on the road surface)
+const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
+const surfaces = () => [...G('flyover').children.filter(m => m.isMesh), ...G('bridge').children.filter(m => m.isMesh)];
+function levelAt(x, z, fromY = 60) { ray.set(new THREE.Vector3(x, fromY, z), down); ray.far = 200; const h = ray.intersectObjects(surfaces(), false)[0]; return h ? h.point.y : 0; }
+let yaw = 0, pitch = 0, eye = 1.6;
+function setMode(m) {
+  mode = m; controls.enabled = m === 'orbit'; controls.update = m === 'orbit' ? UPD0 : () => false;
+  $('orbitBtn').classList.toggle('on', m === 'orbit'); $('walkBtn').classList.toggle('on', m === 'walk');
+  $('hint').hidden = m === 'orbit'; $('hint').textContent = m === 'walk' ? 'Walk mode – drag to look, arrows / WASD to walk, Shift to run, Esc to exit' : m === 'drive' ? 'Driving – Esc or Space to stop' : '';
+  $('keys').innerHTML = m === 'orbit'
+    ? `<b>Mouse</b> — left-drag rotate · right-drag pan · wheel zoom · double-click fly to point · click anywhere for lat/lon &amp; Google Maps<br><b>Keys</b> <span class="k">←↑↓→</span>/<span class="k">WASD</span> move · <span class="k">Q</span><span class="k">E</span> rotate · <span class="k">R</span><span class="k">F</span> tilt · <span class="k">+</span><span class="k">−</span> zoom · <span class="k">PgUp</span><span class="k">PgDn</span> up/down · <span class="k">T</span> top · <span class="k">Home</span> fit · <span class="k">V</span> walk · <span class="k">G</span> Google Maps · <span class="k">Shift</span>+<span class="k">G</span> Street View`
+    : `<b>Mouse</b> — drag to look around · wheel to change eye height<br><b>Keys</b> <span class="k">↑</span><span class="k">↓</span>/<span class="k">W</span><span class="k">S</span> walk · <span class="k">←</span><span class="k">→</span>/<span class="k">A</span><span class="k">D</span> turn · <span class="k">Q</span><span class="k">E</span> sidestep · <span class="k">Shift</span> run · <span class="k">Esc</span>/<span class="k">O</span> orbit · <span class="k">G</span> Google Maps`;
+}
+function enterWalk(at) {
+  stopDrive(); fly = null;
+  const p = at || controls.target.clone(); const dir = new THREE.Vector3(); camera.getWorldDirection(dir); yaw = Math.atan2(-dir.x, -dir.z); pitch = 0;
+  camera.position.set(p.x, levelAt(p.x, p.z) + eye, p.z); setMode('walk'); renderer.domElement.focus();
+}
+$('walkBtn').onclick = () => enterWalk();
+$('orbitBtn').onclick = () => { stopDrive(); exitWalk(); };
+function exitWalk() { if (mode === 'orbit') return; const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize(); controls.target.copy(camera.position).add(f.multiplyScalar(20)).setY(Math.max(0, camera.position.y - 2)); camera.up.set(0, 1, 0); setMode('orbit'); }
+
+// ------------------------------------------------------------------ keyboard
+const keys = new Set();
+const onKeyDown = e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'pageup', 'pagedown'].includes(k)) e.preventDefault();
+  if (k === 'escape') { if (PICK) { stopPick(); return; } stopDrive(); exitWalk(); return; }
+  if (k === ' ' && drive) { stopDrive(); return; }
+  if (k === 'v') { mode === 'walk' ? exitWalk() : enterWalk(); return; }
+  if (k === 'u') { setUG(!UG); return; }
+  if (k === 'o') { stopDrive(); exitWalk(); return; }
+  if (k === 'g') { const p = geoLast || (mode === 'orbit' ? controls.target : camera.position); const [la, lo] = llOf(p); open(e.shiftKey ? gsv(la, lo, camHeading()) : gmaps(la, lo), '_blank', 'noopener'); return; }
+  if (mode === 'orbit') { if (k === 't') return VIEWS['Top'](); if (k === 'home') return VIEWS['Whole corridor'](); }
+  keys.add(k);
+};
+addEventListener('keydown', onKeyDown);
+FW.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; onKeyDown(e); e.stopImmediatePropagation(); }, true);
+for (const w of [window, FW]) { w.addEventListener('keyup', e => { keys.delete(e.key.toLowerCase()); if (w === FW) e.stopImmediatePropagation(); }, true); w.addEventListener('blur', () => keys.clear()); }
+const has = (...ks) => ks.some(k => keys.has(k));
+function keyMove(dt) {
+  if (!keys.size) return;
+  const run = keys.has('shift') ? 3 : 1;
+  if (mode === 'orbit') {
+    const off = new THREE.Vector3().subVectors(camera.position, controls.target), dist = off.length();
+    const fwd = new THREE.Vector3(-off.x, 0, -off.z).normalize(), right = new THREE.Vector3(-fwd.z, 0, fwd.x), sp = Math.max(8, dist * .9) * dt * run, mv = new THREE.Vector3();
+    if (has('arrowup', 'w')) mv.add(fwd); if (has('arrowdown', 's')) mv.sub(fwd); if (has('arrowright', 'd')) mv.add(right); if (has('arrowleft', 'a')) mv.sub(right);
+    if (mv.lengthSq()) { mv.normalize().multiplyScalar(sp); camera.position.add(mv); controls.target.add(mv); }
+    const sph = new THREE.Spherical().setFromVector3(off);
+    if (has('q')) sph.theta += 1.2 * dt; if (has('e')) sph.theta -= 1.2 * dt;
+    if (has('r')) sph.phi = Math.max(.05, sph.phi - .8 * dt); if (has('f')) sph.phi = Math.min(Math.PI * .495, sph.phi + .8 * dt);
+    if (has('+', '=')) sph.radius = Math.max(2, sph.radius * (1 - 1.5 * dt)); if (has('-', '_')) sph.radius = Math.min(4000, sph.radius * (1 + 1.5 * dt));
+    if (has('pageup')) { camera.position.y += sp; controls.target.y += sp; } if (has('pagedown')) { const d = Math.min(sp, controls.target.y); camera.position.y -= d; controls.target.y -= d; }
+    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));
+  } else if (mode === 'walk') {
+    const sp = 6 * dt * run, f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), r = new THREE.Vector3(-f.z, 0, f.x);
+    if (has('arrowleft', 'a')) yaw += 1.6 * dt; if (has('arrowright', 'd')) yaw -= 1.6 * dt;
+    const mv = new THREE.Vector3(); if (has('arrowup', 'w')) mv.add(f); if (has('arrowdown', 's')) mv.sub(f); if (has('e')) mv.add(r); if (has('q')) mv.sub(r);
+    if (mv.lengthSq()) { mv.normalize().multiplyScalar(sp); camera.position.x += mv.x; camera.position.z += mv.z; }
+    if (has('r')) pitch = Math.min(1.2, pitch + dt); if (has('f')) pitch = Math.max(-1.2, pitch - dt);
+  }
+}
+// walk mode mouse look + wheel eye height
+let drag = null;
+renderer.domElement.addEventListener('pointerdown', e => { if (mode === 'walk') { drag = [e.clientX, e.clientY]; renderer.domElement.setPointerCapture(e.pointerId); } });
+renderer.domElement.addEventListener('pointermove', e => { if (mode === 'walk' && drag) { yaw -= (e.clientX - drag[0]) * .004; pitch = Math.max(-1.3, Math.min(1.3, pitch - (e.clientY - drag[1]) * .004)); drag = [e.clientX, e.clientY]; } });
+renderer.domElement.addEventListener('pointerup', () => drag = null);
+renderer.domElement.addEventListener('wheel', e => { if (mode === 'walk') { e.preventDefault(); eye = Math.max(1.2, Math.min(40, eye * (e.deltaY > 0 ? 1.1 : 0.9))); } }, { passive: false });
+// double-click: fly to the clicked point (orbit) / jump there (walk)
+renderer.domElement.addEventListener('dblclick', e => { e.stopImmediatePropagation();
+  const r = renderer.domElement.getBoundingClientRect(), m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(m, camera); ray.far = Infinity; const h = ray.intersectObjects([ROOT], true).find(x => solidHit(x.object)) || (() => { const p = new THREE.Vector3(); return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) ? { point: p } : null; })();
+  if (!h) return; if (mode === 'walk') { camera.position.set(h.point.x, levelAt(h.point.x, h.point.z) + eye, h.point.z); return; }
+  const off = new THREE.Vector3().subVectors(camera.position, controls.target).multiplyScalar(.45); goTo(h.point.clone().add(off), h.point.clone(), 700);
+}, true);
+
+// no drive mode on this page (it is about the utilities); kept as no-ops for the shared camera code
+function stopDrive() { drive = null; }
+
+// ------------------------------------------------------------------ geo coordinates (UTM 43N -> WGS84) + Google Maps
+function utmToLatLon(E, N, zone = 43) {
+  const a = 6378137, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+  const x = E - 500000, M = N / k0;
+  const mu = M / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256));
+  const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+  const p1 = mu + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + (21 * e1 * e1 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu) + (151 * e1 ** 3 / 96) * Math.sin(6 * mu) + (1097 * e1 ** 4 / 512) * Math.sin(8 * mu);
+  const C1 = ep2 * Math.cos(p1) ** 2, T1 = Math.tan(p1) ** 2, N1 = a / Math.sqrt(1 - e2 * Math.sin(p1) ** 2), R1 = a * (1 - e2) / (1 - e2 * Math.sin(p1) ** 2) ** 1.5, Dd = x / (N1 * k0);
+  const lat = p1 - (N1 * Math.tan(p1) / R1) * (Dd * Dd / 2 - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * Dd ** 4 / 24 + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * Dd ** 6 / 720);
+  const lon = (Dd - (1 + 2 * T1 + C1) * Dd ** 3 / 6 + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * Dd ** 5 / 120) / Math.cos(p1);
+  return [lat * 180 / Math.PI, (zone - 1) * 6 - 180 + 3 + lon * 180 / Math.PI];
+}
+function latLonToUTM(lat, lon, zone = 43) {
+  const a = 6378137, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+  const phi = lat * Math.PI / 180, lam = lon * Math.PI / 180, lam0 = ((zone - 1) * 6 - 180 + 3) * Math.PI / 180;
+  const Nn = a / Math.sqrt(1 - e2 * Math.sin(phi) ** 2), T = Math.tan(phi) ** 2, C = ep2 * Math.cos(phi) ** 2, A = Math.cos(phi) * (lam - lam0);
+  const M = a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256) * phi - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 ** 3 / 1024) * Math.sin(2 * phi) + (15 * e2 * e2 / 256 + 45 * e2 ** 3 / 1024) * Math.sin(4 * phi) - (35 * e2 ** 3 / 3072) * Math.sin(6 * phi));
+  const E = 500000 + k0 * Nn * (A + (1 - T + C) * A ** 3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A ** 5 / 120);
+  const N = k0 * (M + Nn * Math.tan(phi) * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * A ** 4 / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A ** 6 / 720));
+  return [E, N];
+}
+// "E, N" (UTM 43N metres) or "lat, lon" (degrees) as typed by the surveyor -> [E, N] real UTM, or null
+function parseEN(s) {
+  const v = String(s || '').split(/[\s,;]+/).filter(Boolean).map(Number); if (v.length < 2 || v.some(x => !isFinite(x))) return null;
+  if (Math.abs(v[0]) <= 90 && Math.abs(v[1]) <= 180) return latLonToUTM(v[0], v[1]);
+  return v[0] > v[1] ? [v[1], v[0]] : [v[0], v[1]];          // E is ~7.8e5, N ~1.44e6: accept either order
+}
+const llOf = v => utmToLatLon(v.x + OX + GS[0], -v.z + OY + GS[1]);                 // three.js point -> [lat, lon]
+const gmaps = (lat, lon) => `https://www.google.com/maps?q=${lat.toFixed(7)},${lon.toFixed(7)}`;
+const gsv = (lat, lon, hd = 0) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat.toFixed(7)},${lon.toFixed(7)}&heading=${Math.round(hd)}`;
+const camHeading = () => { const d = new THREE.Vector3(); camera.getWorldDirection(d); return (Math.atan2(d.x, -d.z) * 180 / Math.PI + 360) % 360; };
+function geoRows(lat, lon, E, N, extra = '') {
+  return `<dt>Lat / Lon</dt><dd class="num">${lat.toFixed(7)}, ${lon.toFixed(7)}</dd><dt>Easting / Northing</dt><dd class="num">${E.toFixed(2)} / ${N.toFixed(2)}</dd>${extra}
+  <dt>Google</dt><dd><a href="${gmaps(lat, lon)}" target="_blank" rel="noopener">Maps ↗</a> · <a href="${gsv(lat, lon, camHeading())}" target="_blank" rel="noopener">Street View ↗</a> · <a href="#" data-copy="${lat.toFixed(7)}, ${lon.toFixed(7)}">Copy</a></dd>`;
+}
+$('card').addEventListener('click', e => { const c = e.target.closest('[data-copy]'); if (!c) return; e.preventDefault(); navigator.clipboard?.writeText(c.dataset.copy); c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy', 1200); });
+function hitAt(e) { const r = renderer.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera); ray.far = Infinity;
+  return ray.intersectObjects([ROOT], true).find(x => solidHit(x.object)) || null; }
+function hitGround(e) { const h = hitAt(e); if (h) return h.point; const p = new THREE.Vector3(); return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) ? p : null; }
+let geoLast = null;
+function showPoint(p) {
+  const [lat, lon] = llOf(p), E = p.x + OX + GS[0], N = -p.z + OY + GS[1];
+  $('card').innerHTML = `<div class="hd"><b>Location</b><button onclick="this.closest('#card').classList.remove('show')">×</button></div><dl>${geoRows(lat, lon, E, N, `<dt>Level</dt><dd>${p.y.toFixed(1)} m above ground</dd>`)}</dl>`;
+  $('card').classList.add('show');
+}
+renderer.domElement.addEventListener('pointermove', e => { if (e.buttons) return; const p = hitGround(e); if (!p) return; geoLast = p; const [lat, lon] = llOf(p);
+  $('coord').innerHTML = `${lat.toFixed(6)}, ${lon.toFixed(6)} <small>· ${p.y.toFixed(1)} m above ground · G opens Google Maps</small>`; });
+
+// ------------------------------------------------------------------ utilities: search, hover, click
+function solidHit(o) { if (!o.visible || o.isPoints || o.isSprite || o.isLine || o.name === 'pickU') return false; for (let p = o.parent; p; p = p.parent) if (!p.visible) return false; return true; }
+const typeHit = (u, q) => `${u.no} ${TYPES[u.k].name} ${u.pier} ${u.h} ${zoneName(u.z)} ${stTxt(u) || ''}`.toLowerCase().includes(q);
+$('q').oninput = () => { const q = $('q').value.trim().toLowerCase();
+  const hits = U.util.filter(u => deptOn(u) && (q ? typeHit(u, q) : u.row)).sort((a, b) => (a.no && b.no ? (+a.no || 0) - (+b.no || 0) : 0)).slice(0, 80);
+  $('res').innerHTML = hits.map(u => `<div data-h="${esc(u.h)}"><span class="sw2" style="background:${KC[kindOf(u)]};margin:4px 0 0"></span>${esc(itemName(u))}<small>${esc(u.pier)}</small></div>`).join('') || '<p class="note" style="padding:6px">No match</p>'; };
+$('res').onclick = e => { const d = e.target.closest('[data-h]'); if (d) { stopDrive(); selectUtil(byH[d.dataset.h], true); } };
+const mouse = new THREE.Vector2();
+const hitUtil = e => { if (!groups.util.visible) return null; const r = renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera); ray.far = Infinity;
+  const h = ray.intersectObject(pickU)[0]; if (!h) return null; const u = U.util[h.instanceId];
+  const s = ray.intersectObjects([ROOT], true).find(x => solidHit(x.object) && !x.object.isInstancedMesh);   // something solid (a ramp, a pier) in front of it?
+  return s && s.distance < h.distance - 4 ? null : u; };
+let pdown = null;
+renderer.domElement.addEventListener('pointerdown', e => pdown = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => { if (mode === 'orbit' && pdown && Math.hypot(e.clientX - pdown[0], e.clientY - pdown[1]) < 4) { if (PICK) { PICK.cb(hitGround(e), hitUtil(e)); return; } const u = hitUtil(e); if (u) selectUtil(u); else { const p = hitGround(e); if (p) { selU = null; selRing.visible = false; showPoint(p); } } } });
+renderer.domElement.addEventListener('pointermove', e => { const t = $('tip'); if (e.buttons || mode !== 'orbit') { t.style.display = 'none'; return; } const u = hitUtil(e);
+  if (!u) { t.style.display = 'none'; renderer.domElement.style.cursor = PICK ? 'crosshair' : ''; return; }
+  const st = stOf(u); t.innerHTML = `${esc(itemName(u))} · <b style="color:${KC[kindOf(u)]}">${st ? esc(stTxt(u)) : u.row ? (VIEW === 'now' ? 'Not started' : 'To clear') : 'Retain'}</b>`;
+  t.style.display = 'block'; t.style.left = e.clientX + 12 + 'px'; t.style.top = e.clientY + 12 + 'px'; renderer.domElement.style.cursor = 'pointer'; });
+
+// ------------------------------------------------------------------ start + loop
+await step('Loading site reports…', 85);
+setUG(true);
+await loadSchedule();
+await loadSurvey(false);
+await loadObs(true);
+$('q').oninput();
+if (!new URLSearchParams(location.search).has('nolive')) connectLive();
+{ const qs = new URLSearchParams(location.search), ao = qs.get('asof'), dq = qs.get('dept');
+  if (ao) { const i = DATES.findLastIndex(d => d <= ao); if (i >= 0) setAsOf(i); } if (dq && DEPTS[dq]) setDept(dq); }
+if (ONLY) { setDept(ONLY); for (const k of ['pipe', 'survey', 'piles', 'barricades']) { const el = $('ly-' + k); if (el) { el.checked = false; el.closest('.row').style.display = 'none'; } if (groups[k]) groups[k].visible = false; } $('q').oninput(); $('views').querySelector('[data-v="BWSSB line"]')?.remove(); const hh = $('liveDot')?.parentElement; if (hh?.firstChild) hh.firstChild.textContent = ONLY === 'tree' ? 'Tree clearance' : DEPTS[ONLY].short + ' clearance'; }
+const start = new URLSearchParams(location.search).get('view');
+camera.position.copy(bc.clone().add(new THREE.Vector3(-190, 165, 200))); controls.target.copy(bc); controls.update();
+setMode('orbit');
+if (start && VIEWS[start]) { VIEWS[start](); fly && (fly.ms = 1); }
+const cq = new URLSearchParams(location.search).get('cam');   // cam=x,y,z,tx,ty,tz (local metres, y up)
+if (cq) { const c = cq.split(',').map(Number); camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); controls.update(); }
+await step('Preparing view…', 95);
+let frames = 0, last = performance.now();
+const tv = new THREE.Vector3();
+const tickLoop = now => { requestAnimationFrame(tickLoop);
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (fly) { const t = Math.min(1, (now - fly.s) / fly.ms), k = t * t * (3 - 2 * t); camera.position.lerpVectors(fly.p0, fly.p1, k); controls.target.lerpVectors(fly.t0, fly.t1, k); if (t >= 1) fly = null; }
+  keyMove(dt);
+  if (mode === 'walk') {
+    const gy = levelAt(camera.position.x, camera.position.z, camera.position.y + 1.0); camera.position.y += (gy + eye - camera.position.y) * Math.min(1, dt * 10);
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+  }
+  // progress labels: only near the camera, constant-ish screen size; status rings pulse
+  for (const s of tags) { const d = tv.copy(s.position).sub(camera.position).length(); s.visible = d < 240; if (s.visible) { const f = Math.min(4.5, Math.max(0.9, d / 55)); s.scale.set(s.userData.ar * f, f, 1); } }
+  const k = 0.45 + 0.45 * Math.sin(now / 260); RM.prog.opacity = RM.blk.opacity = k; TODAYM.opacity = 0.55 + 0.4 * Math.sin(now / 200);
+  if (frames >= 0 && ++frames >= 3) { frames = -1; const o = $('loading'); o.classList.add('out'); setTimeout(() => o.remove(), 700); console.log('loaded in', Math.round(performance.now()), 'ms');
+    const obs = U.util.filter(u => u.row), done = obs.filter(u => kindOf(u) === 'done').length;
+    if (DATES.length) setTimeout(() => toast(`Site status ${fmtD(DATES[asIdx])}: ${done} of ${obs.length} obstacles cleared (${Math.round(done / obs.length * 100)}%) – ▶ replays it day by day`), 800); }
+};
+requestAnimationFrame(tickLoop);
+window.__utilFused = { U, D, ST: () => ST, place, refresh, byType };
+</script>
+</body>
+</html>

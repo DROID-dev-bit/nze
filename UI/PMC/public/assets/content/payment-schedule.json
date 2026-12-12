@@ -1,0 +1,840 @@
+{
+ "title": "Payment schedule",
+ "subtitle": "Micro billing payment schedule (Schedule-H) of the EPC contract",
+ "pdf": "assets/pdfs/Payment%20Shedule.pdf",
+ "total": 3518973200.0,
+ "totalGst": 4152388376.0,
+ "notes": [
+  "As per the contract agreement, the advance already paid to the contractor is recovered in the first 5 running bills.",
+  "As per the contract agreement, each running bill submitted by the contractor shall be not less than ₹12.50 crore."
+ ],
+ "milestones": [
+  {
+   "no": 1,
+   "title": "Mobilisation of plant, equipment, site office, labour camp; studies, investigations and surveys; preparation and finalisation of GAD; dismantling of existing structures",
+   "pct": 4.0,
+   "amount": 140758928.0,
+   "amountGst": 166095535.04,
+   "items": [
+    {
+     "no": "1.1",
+     "item": "Mobilisation of plant and equipment",
+     "pct": 1.25,
+     "pctM": 31.25,
+     "qty": 1.0,
+     "unit": "LS",
+     "amount": 43987165.0,
+     "rate": 43987165.0,
+     "totalGst": 51904854.7
+    },
+    {
+     "no": "1.2",
+     "item": "Site office and labour camp",
+     "pct": 1.25,
+     "pctM": 31.25,
+     "qty": 1.0,
+     "unit": "km",
+     "amount": 43987165.0,
+     "rate": 43987165.0,
+     "totalGst": 51904854.7
+    },
+    {
+     "no": "1.3",
+     "item": "Surveys, investigations and finalisation of GAD",
+     "heading": true,
+     "pct": null,
+     "pctM": null,
+     "qty": null,
+     "unit": null
+    },
+    {
+     "no": "1.3.a",
+     "item": "Topography survey",
+     "pct": 0.25,
+     "pctM": 6.25,
+     "qty": 56957.0,
+     "unit": "Sqm",
+     "amount": 8797433.0,
+     "rate": 154.0,
+     "totalGst": 10380970.94
+    },
+    {
+     "no": "1.3.b",
+     "item": "Mobilisation of manpower and machinery for soil investigation",
+     "pct": 0.25,
+     "pctM": 6.25,
+     "qty": 9.0,
+     "unit": "Nos",
+     "amount": 8797433.0,
+     "rate": 977493.0,
+     "totalGst": 10380970.94
+    },
+    {
+     "no": "1.3.c",
+     "item": "Traffic survey",
+     "pct": 0.1,
+     "pctM": 2.5,
+     "qty": 1.0,
+     "unit": "LS",
+     "amount": 3518973.2,
+     "rate": 3518973.0,
+     "totalGst": 4152388.38
+    },
+    {
+     "no": "1.3.d",
+     "item": "GPR study and submission of report",
+     "pct": 0.1,
+     "pctM": 2.5,
+     "qty": 37025.0,
+     "unit": "Sqm",
+     "amount": 3518973.2,
+     "rate": 95.0,
+     "totalGst": 4152388.38
+    },
+    {
+     "no": "1.3.e",
+     "item": "Finalisation of GAD / concept plan",
+     "pct": 0.3,
+     "pctM": 7.5,
+     "qty": 1.0,
+     "unit": "LS",
+     "amount": 10556919.6,
+     "rate": 10556920.0,
+     "totalGst": 12457165.13
+    },
+    {
+     "no": "1.4",
+     "item": "Dismantling of existing structure excluding ROB",
+     "pct": 0.5,
+     "pctM": 12.5,
+     "qty": 2.518,
+     "unit": "km",
+     "amount": 17594866.0,
+     "rate": 6987635.0,
+     "totalGst": 20761941.88
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "title": "Drawings approval: geotechnical investigation; preparation, review and submission of drawings; approval of GAD by the Railway department; approval from B-SMILE to start work; traffic diversion; demolition of the existing ROB at IOC; marking of foundation",
+   "pct": 7.0,
+   "amount": 246328124.0,
+   "amountGst": 290667186.32,
+   "items": [
+    {
+     "no": "2.1",
+     "item": "Geotechnical investigation",
+     "pct": 1.65,
+     "pctM": 23.57,
+     "qty": 69.0,
+     "unit": "Nos",
+     "amount": 58063057.8,
+     "rate": 841494.0,
+     "totalGst": 68514408.2
+    },
+    {
+     "no": "2.2",
+     "item": "Submission of design and drawings",
+     "pct": 1.0,
+     "pctM": 14.29,
+     "qty": 1.0,
+     "unit": "LS",
+     "amount": 35189732.0,
+     "rate": 35189732.0,
+     "totalGst": 41523883.76
+    },
+    {
+     "no": "2.3",
+     "item": "Approval of GAD from the Railway department",
+     "pct": 1.0,
+     "pctM": 14.29,
+     "qty": 1.0,
+     "unit": "LS",
+     "amount": 35189732.0,
+     "rate": 35189732.0,
+     "totalGst": 41523883.76
+    },
+    {
+     "no": "2.4",
+     "item": "Traffic diversion plan",
+     "pct": 0.25,
+     "pctM": 3.57,
+     "qty": 1.0,
+     "unit": "LS",
+     "amount": 8797433.0,
+     "rate": 8797433.0,
+     "totalGst": 10380970.94
+    },
+    {
+     "no": "2.5",
+     "item": "Demolition of existing ROB at IOC",
+     "pct": 3.0,
+     "pctM": 42.85,
+     "qty": 3000.0,
+     "unit": "Cum",
+     "amount": 105569196.0,
+     "rate": 35190.0,
+     "totalGst": 124571651.28
+    },
+    {
+     "no": "2.6",
+     "item": "Marking of foundation",
+     "pct": 0.1,
+     "pctM": 1.43,
+     "qty": 130.0,
+     "unit": "Nos",
+     "amount": 3518973.2,
+     "rate": 27069.0,
+     "totalGst": 4152388.38
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "title": "Marking foundation: site clearance and dismantling; setting out of PUP, Elevated Rotary and ROB at LC No. 136A with approaches; bench marks; structural design and drawings for pier and abutment foundations, proof-checked by IIT/NIT; approval of working drawings",
+   "pct": 6.0,
+   "amount": 211138392.0,
+   "amountGst": 249143302.56,
+   "items": [
+    {
+     "no": "3.1",
+     "item": "CNG and PUP layout",
+     "pct": 0.1,
+     "pctM": 1.67,
+     "qty": 56957.0,
+     "unit": "Sqm",
+     "amount": 3518973.2,
+     "rate": 62.0,
+     "totalGst": 4152388.38
+    },
+    {
+     "no": "3.2",
+     "item": "Layout of Elevated Rotary and ROB",
+     "pct": 0.2,
+     "pctM": 3.33,
+     "qty": 57747.4,
+     "unit": "Sqm",
+     "amount": 7037946.4,
+     "rate": 122.0,
+     "totalGst": 8304776.75
+    },
+    {
+     "no": "3.3",
+     "item": "Establishment of bench marks",
+     "pct": 0.05,
+     "pctM": 0.83,
+     "qty": 6.0,
+     "unit": "Nos",
+     "amount": 1759486.6,
+     "rate": 293248.0,
+     "totalGst": 2076194.19
+    },
+    {
+     "no": "3.4",
+     "item": "Submission of structural design and drawings for pier and abutment foundations",
+     "pct": 3.0,
+     "pctM": 50.0,
+     "qty": 272.0,
+     "unit": "Nos",
+     "amount": 105569196.0,
+     "rate": 388122.0,
+     "totalGst": 124571651.28
+    },
+    {
+     "no": "3.5",
+     "item": "Proof check of structural drawings",
+     "pct": 2.65,
+     "pctM": 44.17,
+     "qty": 272.0,
+     "unit": "Nos",
+     "amount": 93252789.8,
+     "rate": 342841.0,
+     "totalGst": 110038291.96
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "title": "Foundation and substructure: precasting and construction of the PUP; foundations and substructure of the Elevated Rotary, the ROB at LC No. 136A and their approaches",
+   "pct": 14.0,
+   "amount": 492656248.0,
+   "amountGst": 581334372.64,
+   "items": [
+    {
+     "no": "4.1",
+     "item": "PUP construction",
+     "heading": true,
+     "pct": 0.75,
+     "pctM": 5.35,
+     "qty": null,
+     "unit": null
+    },
+    {
+     "no": "4.1.a",
+     "item": "Precasting of PUP segments for railway portion",
+     "pct": 0.375,
+     "pctM": 50.0,
+     "qty": 152.0,
+     "unit": "RM",
+     "amount": 13196149.5,
+     "rate": 86817.0,
+     "totalGst": 15571456.41
+    },
+    {
+     "no": "4.1.b",
+     "item": "Pushing of PUP segments and casting of balance in-situ works",
+     "pct": 0.375,
+     "pctM": 50.0,
+     "qty": 152.0,
+     "unit": "RM",
+     "amount": 13196149.5,
+     "rate": 86817.0,
+     "totalGst": 15571456.41
+    },
+    {
+     "no": "4.2",
+     "item": "Foundation",
+     "heading": true,
+     "pct": 8.0,
+     "pctM": 57.15,
+     "qty": 136.0,
+     "unit": "Nos"
+    },
+    {
+     "no": "4.2.1",
+     "item": "Pile / open foundation, 4 lane including Rotary",
+     "heading": true,
+     "pct": 5.04,
+     "pctM": 63.0,
+     "qty": 63.0,
+     "unit": "Nos"
+    },
+    {
+     "no": "4.2.1.a",
+     "item": "On completion of piling",
+     "pct": 3.02,
+     "pctM": 60.0,
+     "qty": 63.0,
+     "unit": "Nos",
+     "amount": 106272990.64,
+     "rate": 1686873.0,
+     "totalGst": 125402128.96
+    },
+    {
+     "no": "4.2.1.b",
+     "item": "On completion of pile cap",
+     "pct": 2.02,
+     "pctM": 40.0,
+     "qty": 63.0,
+     "unit": "Nos",
+     "amount": 71083258.64,
+     "rate": 1128306.0,
+     "totalGst": 83878245.2
+    },
+    {
+     "no": "4.2.2",
+     "item": "Pile / open foundation, 2 lane including ROB span",
+     "heading": true,
+     "pct": 2.96,
+     "pctM": 37.0,
+     "qty": 73.0,
+     "unit": "Nos"
+    },
+    {
+     "no": "4.2.2.a",
+     "item": "On completion of piling",
+     "pct": 1.78,
+     "pctM": 60.0,
+     "qty": 73.0,
+     "unit": "Nos",
+     "amount": 62637722.96,
+     "rate": 858051.0,
+     "totalGst": 73912513.09
+    },
+    {
+     "no": "4.2.2.b",
+     "item": "On completion of pile cap",
+     "pct": 1.18,
+     "pctM": 40.0,
+     "qty": 73.0,
+     "unit": "Nos",
+     "amount": 41523883.76,
+     "rate": 568820.0,
+     "totalGst": 48998182.84
+    },
+    {
+     "no": "4.3",
+     "item": "Substructure",
+     "heading": true,
+     "pct": 5.25,
+     "pctM": 37.5,
+     "qty": 136.0,
+     "unit": "Nos"
+    },
+    {
+     "no": "4.3.1",
+     "item": "Substructure, 4 lane including Rotary",
+     "heading": true,
+     "pct": 3.31,
+     "pctM": 63.0,
+     "qty": 63.0,
+     "unit": "Nos"
+    },
+    {
+     "no": "4.3.1.a",
+     "item": "On completion of pier",
+     "pct": 1.32,
+     "pctM": 40.0,
+     "qty": 63.0,
+     "unit": "Nos",
+     "amount": 46450446.24,
+     "rate": 737309.0,
+     "totalGst": 54811526.56
+    },
+    {
+     "no": "4.3.1.b",
+     "item": "On completion of pier cap",
+     "pct": 1.98,
+     "pctM": 60.0,
+     "qty": 63.0,
+     "unit": "Nos",
+     "amount": 69675669.36,
+     "rate": 1105963.0,
+     "totalGst": 82217289.84
+    },
+    {
+     "no": "4.3.2",
+     "item": "Substructure, 2 lane including ROB span",
+     "heading": true,
+     "pct": 1.94,
+     "pctM": 37.0,
+     "qty": 73.0,
+     "unit": "Nos"
+    },
+    {
+     "no": "4.3.2.a",
+     "item": "On completion of pier",
+     "pct": 0.78,
+     "pctM": 40.0,
+     "qty": 73.0,
+     "unit": "Nos",
+     "amount": 27447990.96,
+     "rate": 376000.0,
+     "totalGst": 32388629.33
+    },
+    {
+     "no": "4.3.2.b",
+     "item": "On completion of pier cap",
+     "pct": 1.17,
+     "pctM": 60.0,
+     "qty": 73.0,
+     "unit": "Nos",
+     "amount": 41171986.44,
+     "rate": 564000.0,
+     "totalGst": 48582944.0
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "title": "Substructure and superstructure of the obligatory spans and viaduct approaches to the Rotary and ROB flyover",
+   "pct": 35.0,
+   "amount": 1231640620.0,
+   "amountGst": 1453335931.6,
+   "items": [
+    {
+     "no": "5.1",
+     "item": "Precasting of elements for the superstructure",
+     "heading": true,
+     "pct": 17.5,
+     "pctM": 50.0,
+     "qty": 127.0,
+     "unit": "Span"
+    },
+    {
+     "no": "5.1 (i)",
+     "item": "Casting of precast I-girders, 4 lane",
+     "pct": 6.48,
+     "pctM": 37.0,
+     "qty": 56.0,
+     "unit": "Span",
+     "amount": 228029463.36,
+     "rate": 4071955.0,
+     "totalGst": 269074766.76
+    },
+    {
+     "no": "5.1 (ii)",
+     "item": "Casting of precast I-girders, 2 lane",
+     "pct": 3.32,
+     "pctM": 19.0,
+     "qty": 65.0,
+     "unit": "Span",
+     "amount": 116829910.24,
+     "rate": 1797383.0,
+     "totalGst": 137859294.08
+    },
+    {
+     "no": "5.1 (iii)",
+     "item": "Fabrication of steel tub girders for Rotary",
+     "pct": 6.3,
+     "pctM": 36.0,
+     "qty": 4.0,
+     "unit": "Span",
+     "amount": 221695311.6,
+     "rate": 55423828.0,
+     "totalGst": 261600467.69
+    },
+    {
+     "no": "5.1 (iv)",
+     "item": "Fabrication of steel plate girders for ROB",
+     "pct": 1.4,
+     "pctM": 8.0,
+     "qty": 2.0,
+     "unit": "Span",
+     "amount": 49265624.8,
+     "rate": 24632812.0,
+     "totalGst": 58133437.26
+    },
+    {
+     "no": "5.2",
+     "item": "Erection",
+     "heading": true,
+     "pct": 7.0,
+     "pctM": 20.0,
+     "qty": 127.0,
+     "unit": "Span"
+    },
+    {
+     "no": "5.2 (i)",
+     "item": "Erection of precast I-girders, 4 lane",
+     "pct": 3.22,
+     "pctM": 46.0,
+     "qty": 56.0,
+     "unit": "Span",
+     "amount": 113310937.04,
+     "rate": 2023410.0,
+     "totalGst": 133706905.71
+    },
+    {
+     "no": "5.2 (ii)",
+     "item": "Erection of precast I-girders, 2 lane",
+     "pct": 1.68,
+     "pctM": 24.0,
+     "qty": 65.0,
+     "unit": "Span",
+     "amount": 59118749.76,
+     "rate": 909519.0,
+     "totalGst": 69760124.72
+    },
+    {
+     "no": "5.2 (iii)",
+     "item": "Erection of steel tub girders for Rotary",
+     "pct": 1.96,
+     "pctM": 28.0,
+     "qty": 4.0,
+     "unit": "Span",
+     "amount": 68971874.72,
+     "rate": 17242969.0,
+     "totalGst": 81386812.17
+    },
+    {
+     "no": "5.2 (iv)",
+     "item": "Erection of steel plate girders for ROB",
+     "pct": 0.14,
+     "pctM": 2.0,
+     "qty": 2.0,
+     "unit": "Span",
+     "amount": 4926562.48,
+     "rate": 2463281.0,
+     "totalGst": 5813343.73
+    },
+    {
+     "no": "5.3",
+     "item": "Casting of deck slab",
+     "heading": true,
+     "pct": 10.5,
+     "pctM": 30.0,
+     "qty": 127.0,
+     "unit": "Span"
+    },
+    {
+     "no": "5.3 (i)",
+     "item": "Deck slab over precast I-girders, 4 lane",
+     "pct": 6.07,
+     "pctM": 57.85,
+     "qty": 56.0,
+     "unit": "Span",
+     "amount": 213601673.24,
+     "rate": 3814316.0,
+     "totalGst": 252049974.42
+    },
+    {
+     "no": "5.3 (ii)",
+     "item": "Deck slab over precast I-girders, 2 lane",
+     "pct": 3.27,
+     "pctM": 31.15,
+     "qty": 65.0,
+     "unit": "Span",
+     "amount": 115070423.64,
+     "rate": 1770314.0,
+     "totalGst": 135783099.9
+    },
+    {
+     "no": "5.3 (iii)",
+     "item": "Deck slab over steel tub girders for Rotary",
+     "pct": 0.95,
+     "pctM": 9.0,
+     "qty": 4.0,
+     "unit": "Span",
+     "amount": 33430245.4,
+     "rate": 8357561.0,
+     "totalGst": 39447689.57
+    },
+    {
+     "no": "5.3 (iv)",
+     "item": "Deck slab over steel plate girders for ROB",
+     "pct": 0.21,
+     "pctM": 2.0,
+     "qty": 2.0,
+     "unit": "Span",
+     "amount": 7389843.72,
+     "rate": 3694922.0,
+     "totalGst": 8720015.59
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "title": "Approaches to the PUP with retaining walls and RCC steps; solid approach ramps for the Elevated Rotary and the ROB at LC No. 136A",
+   "pct": 11.0,
+   "amount": 387087052.0,
+   "amountGst": 456762721.36,
+   "items": [
+    {
+     "no": "6.1",
+     "item": "PUP approaches",
+     "pct": 0.5,
+     "pctM": 4.55,
+     "qty": 15.6,
+     "unit": "Rmt",
+     "amount": 17594866.0,
+     "rate": 1127876.0,
+     "totalGst": 20761941.88
+    },
+    {
+     "no": "6.2",
+     "item": "RE wall",
+     "pct": 9.0,
+     "pctM": 81.81,
+     "qty": 800.0,
+     "unit": "Rmt",
+     "amount": 316707588.0,
+     "rate": 395884.0,
+     "totalGst": 373714953.84
+    },
+    {
+     "no": "6.3",
+     "item": "Friction slab with crash barrier",
+     "pct": 1.5,
+     "pctM": 13.64,
+     "qty": 815.6,
+     "unit": "Rmt",
+     "amount": 52784598.0,
+     "rate": 64719.0,
+     "totalGst": 62285825.64
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "title": "At-grade service roads including junction improvements on all sides of the Elevated Rotary, towards Baiyappanahalli railway station and Old Madras Road",
+   "pct": 12.0,
+   "amount": 422276784.0,
+   "amountGst": 498286605.12,
+   "items": [
+    {
+     "no": "7.1",
+     "item": "Service road",
+     "heading": true,
+     "pct": 4.0,
+     "pctM": 33.33,
+     "qty": 1.06,
+     "unit": "KM"
+    },
+    {
+     "no": "7.1 (i)",
+     "item": "Earthwork for widening and new service road",
+     "pct": 0.2,
+     "pctM": 5.0,
+     "qty": 1.06,
+     "unit": "KM",
+     "amount": 7037946.4,
+     "rate": 6671039.0,
+     "totalGst": 8304776.75
+    },
+    {
+     "no": "7.1 (ii)",
+     "item": "GSB for widening and new service road",
+     "pct": 0.8,
+     "pctM": 20.0,
+     "qty": 1.06,
+     "unit": "KM",
+     "amount": 28151785.6,
+     "rate": 26684157.0,
+     "totalGst": 33219107.01
+    },
+    {
+     "no": "7.1 (iii)",
+     "item": "WMM for widening and new service road",
+     "pct": 0.8,
+     "pctM": 20.0,
+     "qty": 1.06,
+     "unit": "KM",
+     "amount": 28151785.6,
+     "rate": 26684157.0,
+     "totalGst": 33219107.01
+    },
+    {
+     "no": "7.1 (iv)",
+     "item": "DBM for widening and new service road",
+     "pct": 1.4,
+     "pctM": 35.0,
+     "qty": 1.05,
+     "unit": "KM",
+     "amount": 49265624.8,
+     "rate": 46697275.0,
+     "totalGst": 58133437.26
+    },
+    {
+     "no": "7.1 (v)",
+     "item": "BC for widening and new service road",
+     "pct": 0.8,
+     "pctM": 20.0,
+     "qty": 1.06,
+     "unit": "KM",
+     "amount": 28151785.6,
+     "rate": 26684157.0,
+     "totalGst": 33219107.01
+    },
+    {
+     "no": "7.2",
+     "item": "Approaches to Elevated Rotary flyover",
+     "pct": 3.0,
+     "pctM": 25.0,
+     "qty": 0.8,
+     "unit": "KM",
+     "amount": 105569196.0,
+     "rate": 131961495.0,
+     "totalGst": 124571651.28
+    },
+    {
+     "no": "7.3",
+     "item": "Strengthening of the existing road",
+     "pct": 5.0,
+     "pctM": 41.67,
+     "qty": 1.7,
+     "unit": "KM",
+     "amount": 175948660.0,
+     "rate": 103499212.0,
+     "totalGst": 207619418.8
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "title": "At-grade / elevated battery limits, finishing and electrical works",
+   "pct": 6.0,
+   "amount": 211138392.0,
+   "amountGst": 249143302.56,
+   "items": [
+    {
+     "no": "8.1",
+     "item": "Crash barrier and median (viaduct)",
+     "pct": 1.8,
+     "pctM": 30.0,
+     "qty": 11.0,
+     "unit": "KM",
+     "amount": 63341517.6,
+     "rate": 5758320.0,
+     "totalGst": 74742990.77
+    },
+    {
+     "no": "8.2",
+     "item": "Drain",
+     "pct": 0.3,
+     "pctM": 5.0,
+     "qty": 0.75,
+     "unit": "KM",
+     "amount": 10556919.6,
+     "rate": 14075893.0,
+     "totalGst": 12457165.13
+    },
+    {
+     "no": "8.3",
+     "item": "Kerb and footpath",
+     "pct": 0.9,
+     "pctM": 15.0,
+     "qty": 3.73,
+     "unit": "KM",
+     "amount": 31670758.8,
+     "rate": 8499935.0,
+     "totalGst": 37371495.38
+    },
+    {
+     "no": "8.4",
+     "item": "Street lighting",
+     "pct": 1.8,
+     "pctM": 30.0,
+     "qty": 4.57,
+     "unit": "KM",
+     "amount": 63341517.6,
+     "rate": 13857256.0,
+     "totalGst": 74742990.77
+    },
+    {
+     "no": "8.5",
+     "item": "Road furniture",
+     "pct": 1.2,
+     "pctM": 20.0,
+     "qty": 4.57,
+     "unit": "KM",
+     "amount": 42227678.4,
+     "rate": 9240192.0,
+     "totalGst": 49828660.51
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "title": "Overall finishing on completion and maintenance",
+   "pct": 5.0,
+   "amount": 175948660.0,
+   "amountGst": 207619418.8,
+   "items": [
+    {
+     "no": "9.1",
+     "item": "Painting and finishing of flyover, median and kerb stone",
+     "pct": 2.5,
+     "pctM": 50.0,
+     "qty": 4.6,
+     "unit": "KM",
+     "amount": 87974330.0,
+     "rate": 19246189.0,
+     "totalGst": 103809709.4
+    },
+    {
+     "no": "9.2",
+     "item": "Maintenance",
+     "pct": 2.5,
+     "pctM": 50.0,
+     "qty": 1.0,
+     "unit": "LS",
+     "amount": 87974330.0,
+     "rate": 87974330.0,
+     "totalGst": 103809709.4
+    }
+   ]
+  }
+ ]
+}

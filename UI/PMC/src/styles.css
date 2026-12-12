@@ -1,0 +1,11 @@
+@import './styles/action-plan.css';
+@import './styles/tables-group.css';
+@import './styles/dept-dues.css';
+@import './styles/notices-board.css';
+/* printing any page: keep last of the imports */
+@import './styles/print.css';
+/* The site's own styles are in src/styles/ (copied from the live site, listed in angular.json). */
+
+/* The live site's layout (theme.css) expects the top bar, page and footer to be direct children of <body>.
+   Letting <app-root> generate no box of its own keeps that layout working inside Angular. */
+app-root { display: contents; }

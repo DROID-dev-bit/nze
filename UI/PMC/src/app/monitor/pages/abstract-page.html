@@ -1,0 +1,147 @@
+<div class="hx">
+<!-- the client and the work -->
+<div class="hb-client">
+  <img class="gk" src="assets/img/image1.png" alt="Government of Karnataka">
+  <div class="mid">
+    <p class="work"><b>Name of Work:</b> Construction of Elevated Rotary Flyover at IOC Junction and Construction of Additional 2 Lane ROB at Baiyyappanahalli Railway Level crossing on EPC Mode-Lumpsum, Turnkey with Allowable Price Escalation basis</p>
+    <h2><a routerLink="/about" title="About the project">Bengaluru Smart Infrastructure Limited</a></h2>
+    <span class="spv">A special-purpose vehicle (SPV) established by the Government of Karnataka</span>
+    <div class="hb-docs">
+      <a href="assets/docfiles/administrative-approval-06-02-2024.pdf" target="_blank" rel="noopener" title="Administrative approval for tendering, 06-02-2024 (PDF)"><i class="bi bi-file-earmark-pdf"></i>Administrative Approval<small>06-02-2024</small><em class="amt">₹380.00 Cr</em></a>
+      <a href="assets/docfiles/tender-approval-udd-238-28-04-2026.pdf" target="_blank" rel="noopener" title="Tender approval, UDD 238 MNY 2026, 28-04-2026 (PDF)"><i class="bi bi-file-earmark-pdf"></i>Tender Approval<small>28-04-2026</small><em class="amt">₹436.45 Cr</em></a>
+    </div>
+  </div>
+  <img class="bs" src="assets/img/image2.jpg" alt="B-SMILE">
+</div>
+
+<!-- the two contracts -->
+<div class="hb-parties">
+  @for (c of parties(); track c.role) {
+    <a class="hb-party" [routerLink]="c.link">
+      <div class="hd"><img [src]="c.logo" alt=""><div><small>{{ c.role }}</small><b>{{ c.name }}</b></div></div>
+      @let pmc = c.link === '/pmc';
+      <dl [class.d3]="pmc">
+        @if (!pmc) { <div><dt>Contract value</dt><dd>{{ c.value }}</dd></div> }
+        <div><dt>Contract period</dt><dd>{{ c.period }}<span class="pd">{{ c.days }}</span></dd></div>
+        <div><dt>Appointment date</dt><dd>{{ c.start }}</dd></div>
+        <div><dt>Days remaining</dt><dd>{{ c.left }}</dd></div>
+      </dl>
+    </a>
+  }
+</div>
+
+<m-view-tabs />
+
+<div class="mon-page">
+@if (error()) { <div class="err">{{ error() }}</div> }
+@if (!data() && !error()) { <div class="loading"><span class="spinner-border spinner-border-sm"></span> Calculating progress…</div> }
+
+@if (data(); as d) {
+  <!-- headline: overall (physical) and financial progress side by side, the six figures in one row below -->
+  <section class="mhero mh2">
+    <div class="mh-rings">
+      <div class="mh-r">
+        <m-ring [value]="d.overall.ev" [planned]="d.overall.pv" [rag]="d.overall.rag" [size]="130" caption="complete" />
+        <div>
+          <h1>Overall progress {{ fmt.pct(d.overall.ev) }} · {{ fmt.delay(d.overall.delayDays) }}</h1>
+          <div class="mt-2"><m-rag [rag]="d.overall.rag" /> <small class="ms-2 note">Measured on {{ fmt.long(d.asOf) }} from verified site entries, weighted by contract value.</small></div>
+        </div>
+      </div>
+      @if (fin(); as f) {
+        <div class="mh-r">
+          <m-ring [value]="f.ev" [size]="130" caption="financial" />
+          <div>
+            <h1>Financial progress {{ fmt.pct(f.ev) }} · ₹{{ f.done }} Cr of ₹{{ f.total }} Cr</h1>
+            <div class="mt-2"><small class="note">Bills in the bill register up to {{ fmt.long(d.asOf) }}, against the contract value.</small></div>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="hfacts">
+      <a class="t-data" [routerLink]="['/phase', phaseId('9')]" title="Work done, phase by phase"><span>Value of work done<b>{{ fmt.crore(d.overall.earnedRs) }}</b></span></a>
+      <a class="t-data" routerLink="/gantt" title="Project schedule"><span>Contract period elapsed<b>{{ fmt.pct(elapsedPct()) }} · {{ daysLeft() ?? '-' }} days remaining</b></span></a>
+      <a class="t-neutral" routerLink="/gantt" title="Project schedule"><span>Targeted date of completion<b>{{ fmt.date(d.worksPlannedFinish) }}</b></span></a>
+      <a [class]="d.counts.overdue ? 't-bad' : 't-ok'" routerLink="/gantt" fragment="unfinished" title="Activities beyond their targeted date of completion and still open"><span>Overdue activities<b>{{ d.counts.overdue }} {{ d.counts.overdue === 1 ? 'activity' : 'activities' }}</b></span></a>
+      <a class="t-ok k-btn" routerLink="/reports" [queryParams]="{ type: 'status' }" title="Every activity and its status"><span class="k-go"><i class="bi bi-list-check"></i>Activity completed<i class="bi bi-arrow-right-short"></i></span></a>
+      <a [class]="d.openIssues ? 't-warn' : 't-ok'" routerLink="/issues" title="Open issues and hindrances"><span>Open issues<b>{{ d.openIssues }}</b></span></a>
+    </div>
+  </section>
+
+  @if (auth.canVerify() && d.pendingVerification) {
+    <a class="waiting" routerLink="/manage" [queryParams]="{ tab: 'verify' }"><b>{{ d.pendingVerification }}</b> entries are waiting for your verification <i class="bi bi-chevron-right"></i></a>
+  }
+
+}
+</div>
+
+@if (data(); as d) {
+<div class="mon-page h-table">
+  <section class="plist wbal home" id="progress" aria-label="Progress by phase">
+    <header class="plist-h"><h2><button type="button" class="ttl" (click)="toTop()" title="Back to the top">PROGRESS</button></h2>
+      <m-period [rows]="d.phases" [asOf]="d.asOf" /></header>
+    <div class="prow phead" aria-hidden="true">
+      <span class="h2r h-no">#</span><span class="h2r h-act">Activities</span><span class="h2r c-unit">Unit</span><span class="hgrp hq">Quantity</span><span class="hgrp">Progress</span><span class="h2r h-st">Status</span><span class="h2r"></span>
+      <span class="hsub">Total</span><span class="hsub">Completed</span><span class="hsub">Balance</span><span class="hsub">Percentage</span><span class="hsub">Target</span><span class="hsub">Achieved</span>
+    </div>
+    @for (p of ordered(); track p.id; let i = $index) {
+      @let c = cols(d, p); @let f = phaseFig(d, p); @let nst = !f || (!fz(f.target) && !fz(f.achieved) && p.ev <= 0);
+      <a [class]="'prow ' + c.tone" [routerLink]="['/phase', p.id]">
+        <span class="no">{{ i + 1 }}</span>
+        <span class="who"><b [class.has-sub]="!!subName(p.name)">{{ mainName(p.name) }}@if (subName(p.name)) { <small class="nm-sub">{{ subName(p.name) }}</small> }</b></span>
+        <span class="q c-unit" [title]="p.headline?.basis ?? ''">{{ c.unit }}</span>
+        <span class="q n c-total">{{ c.total }}</span>
+        <span class="q n cpl">{{ c.total === '-' ? '-' : c.done }}</span>
+        <span class="q n bal">{{ c.bal }}</span>
+        <span class="prog">
+          <span class="track tb"><i [style.width.%]="c.ev * 100" [style.background]="hc(c.ev)"></i><em [class.in]="c.ev >= .45" [class.dk]="hd(c.ev)" [style.left.%]="c.ev * 100">{{ fmt.pct1(c.ev) }}</em></span>
+        </span>
+        @if (nst && p.plannedStart) {
+          <span class="q n pc tgt ns nsd" title="Not started: planned start"><small class="nsl">Starts</small>{{ fmt.date(p.plannedStart) }}</span>
+          <span class="q n pc ach ns nsd" title="Not started: planned finish"><small class="nsl">Ends</small>{{ fmt.date(p.plannedFinish) }}</span>
+        } @else {
+          <span class="q n pc tgt" [class.ns]="!f || !fz(f.target)" [attr.data-fv]="fv(f, p)">{{ f ? fp(f.target, 't', p, f) : '-' }}</span>
+          <span class="q n pc ach" [class.ns]="!f || !fz(f.achieved)" [attr.data-fv]="fv(f, p)">{{ f ? fp(f.achieved, 'a', p, f) : '-' }}</span>
+        }
+        <span class="st">
+          @if (p.code === '10') { <m-rag [rag]="'NotDue'" label="In progress" [start]="p.plannedStart" [finish]="p.plannedFinish" /> }
+          @else if (p.code === '9') { <small class="rag-d">(03-06-2026 – 02-06-2028)</small> }
+          @else { <m-rag [rag]="p.rag" [label]="schedule(p)" [start]="p.plannedStart" [finish]="p.plannedFinish" /> }
+        </span>
+        <i class="bi bi-chevron-right go"></i>
+      </a>
+    }
+  </section>
+  <m-dept-dues />
+  <m-notices />
+</div>
+}
+</div>
+
+@if (data()) {
+<div class="mon-page h-end">
+  <!-- straight to the site views of the two big phases -->
+  <section class="hv" aria-label="Site views">
+    @for (g of siteViews; track g.code) {
+      @let ph = phase(g.code);
+      @if (ph) {
+        <div class="hv-g">
+          <header class="hv-h">
+            <a [routerLink]="['/phase', ph.id]"><b>{{ ph.name }}</b></a>
+            <span class="hv-p">{{ fmt.pct(ph.ev) }} done · planned {{ fmt.pct(ph.pv) }}</span>
+          </header>
+          <div class="hv-t">
+            @for (t of g.tiles; track t.tab) {
+              <a class="hv-i" [routerLink]="['/phase', ph.id]" [queryParams]="{ tab: t.tab }">
+                <span class="im" [style.background-image]="'url(' + t.img + ')'"></span>
+                <span class="tx"><b>{{ t.label }}</b><small>{{ t.sub }}</small></span>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    }
+  </section>
+</div>
+}
+
+

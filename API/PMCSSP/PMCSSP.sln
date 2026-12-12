@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37906.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PMCSSP", "PMCSSP\PMCSSP.csproj", "{B23896A0-D67C-43EA-8328-503798B5CACB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PMCSSP.Tests", "PMCSSP.Tests\PMCSSP.Tests.csproj", "{A9FAF30A-9BDB-4A88-A50B-AAD168BCE666}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B23896A0-D67C-43EA-8328-503798B5CACB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B23896A0-D67C-43EA-8328-503798B5CACB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B23896A0-D67C-43EA-8328-503798B5CACB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B23896A0-D67C-43EA-8328-503798B5CACB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A9FAF30A-9BDB-4A88-A50B-AAD168BCE666}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9FAF30A-9BDB-4A88-A50B-AAD168BCE666}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A9FAF30A-9BDB-4A88-A50B-AAD168BCE666}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A9FAF30A-9BDB-4A88-A50B-AAD168BCE666}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BE98B993-910D-44A0-9935-4C57D5B403BC}
+	EndGlobalSection
+EndGlobal

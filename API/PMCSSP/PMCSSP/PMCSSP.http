@@ -1,0 +1,6 @@
+@PMCSSP_HostAddress = http://localhost:5014
+
+GET {{PMCSSP_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,36 @@
+.pmc-card {
+  background: linear-gradient(135deg, #eaf1f5 0%, #c5d5e0 50%, #9ab4c6 100%) !important;
+  border: 1px solid #6f94ad;
+}
+
+.pmc-logo-box {
+  width: 64px;
+  height: 64px;
+  background: #ffffff;
+  border: 1.5px solid #1565c0;
+}
+
+.pmc-logo-img {
+  max-width: 52px;
+  max-height: 52px;
+  object-fit: contain;
+}
+
+.pmc-left-col,
+.pmc-right-col {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .pmc-left-col {
+    flex: 0 0 70%;
+    max-width: 70%;
+    border-right: 1px solid #6f94ad;
+  }
+
+  .pmc-right-col {
+    flex: 0 0 30%;
+    max-width: 30%;
+  }
+}

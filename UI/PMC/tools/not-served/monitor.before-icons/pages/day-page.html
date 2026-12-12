@@ -1,0 +1,131 @@
+<m-view-tabs />
+<section class="mcard no-print">
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    <h1 class="me-auto"><i class="bi bi-calendar-day"></i> Day on site: {{ fmt.long(date()) }}</h1>
+    <div class="btn-group btn-group-sm">
+      <button class="btn btn-outline-primary" (click)="shift(-1)" title="Previous day"><i class="bi bi-chevron-left"></i></button>
+      <input type="date" class="form-control form-control-sm" style="width:150px;border-radius:0" [max]="todayIso" [value]="date()" (change)="go($any($event.target).value)" aria-label="Date">
+      <button class="btn btn-outline-primary" (click)="shift(1)" title="Next day"><i class="bi bi-chevron-right"></i></button>
+    </div>
+    @if (d()?.previous) { <button class="btn btn-sm btn-outline-secondary" (click)="go(d()!.previous)">← last day with records</button> }
+    @if (d()?.next) { <button class="btn btn-sm btn-outline-secondary" (click)="go(d()!.next)">next day with records →</button> }
+    <a class="btn btn-sm btn-outline-secondary" routerLink="/day">Today</a>
+    @if (auth.canEnter()) { <a class="btn btn-sm btn-primary" [routerLink]="['/diary', date()]"><i class="bi bi-journal-plus"></i> Fill site diary</a> }
+    <button class="btn btn-sm btn-outline-secondary" data-print><i class="bi bi-printer"></i></button>
+  </div>
+</section>
+@if (error()) { <div class="err">{{ error() }}</div> }
+
+@if (d(); as d) {
+  <section class="mcard">
+    <h2><i class="bi bi-card-text"></i> Summary of the day</h2>
+    <ul class="abstract">@for (s of d.summary; track $index) { <li>{{ s }}</li> }</ul>
+  </section>
+
+  @if (totals(); as t) {
+    <div class="kpis">
+      <div class="kpi2"><span>Progress added</span><b>{{ fmt.pct(d.gainPct, 3) }}</b><small>{{ fmt.crore(d.gainRs) }} of work</small></div>
+      <div class="kpi2"><span>Project at end of day</span><b>{{ fmt.pct(d.evEndOfDay) }}</b><small>planned {{ fmt.pct(d.pvEndOfDay) }}</small></div>
+      <div class="kpi2"><span>Workers</span><b>{{ t.crew }}</b><small>from {{ d.diaries.length }} diar{{ d.diaries.length === 1 ? 'y' : 'ies' }}</small></div>
+      <div class="kpi2"><span>Machines</span><b>{{ t.machines }}</b><small>&nbsp;</small></div>
+      <div class="kpi2"><span>Rain</span><b>{{ t.rain != null ? t.rain + ' mm' : '-' }}</b><small>{{ t.lost ? t.lost + ' h lost' : 'no hours lost' }}</small></div>
+      <div class="kpi2"><span>Progress entries</span><b>{{ t.entries }}</b><small>&nbsp;</small></div>
+      <div class="kpi2"><span>Safety</span><b>{{ t.incidents ? t.incidents + ' incident(s)' : 'No incidents' }}</b><small>{{ t.near }} near miss(es)</small></div>
+    </div>
+  }
+
+  <div class="mgrid c21">
+    <section class="mcard">
+      <h2><i class="bi bi-activity"></i> Daily trend
+        <span class="hint no-print">
+          <select class="form-select form-select-sm d-inline-block w-auto" [value]="span()" (change)="span.set(+$any($event.target).value)" aria-label="Period">
+            <option value="30">30 days</option><option value="60">60 days</option><option value="120">120 days</option><option value="365">1 year</option></select>
+          click a day to open it</span></h2>
+      <div class="chart-h"><canvas [mChart]="trend()"></canvas></div>
+    </section>
+    <section class="mcard">
+      <h2><i class="bi bi-cloud-rain"></i> Weather and lost time</h2>
+      <div class="chart-h sm"><canvas [mChart]="weather()"></canvas></div>
+      @if (productivity(); as p) {
+        <p class="small text-muted mt-2 mb-0">Over these {{ p.days }} days: diary filled on {{ p.diaryDays }} days; average {{ p.avgCrew.toFixed(0) }} workers on days with a diary
+          @if (p.perWorkerDay) { ; about {{ fmt.crore(p.perWorkerDay * 100) }} of work per 100 worker-days }.</p>
+      }
+    </section>
+  </div>
+
+  @for (x of d.diaries; track x.id) {
+    <section class="mcard" [style.border-left]="'4px solid ' + (x.state === 'Verified' ? '#1a8f4c' : '#e0a100')">
+      <h2><i class="bi bi-journal-text"></i> Site diary · {{ x.organisation }}
+        <span class="pill ms-1" [class.verified]="x.state === 'Verified'" [class.draft]="x.state === 'Draft'">{{ x.state }}</span>
+        <span class="hint">by {{ x.enteredBy }}{{ x.verifiedBy && x.state === 'Verified' ? ' · verified by ' + x.verifiedBy : '' }}</span></h2>
+      <div class="mgrid c3">
+        <div>
+          <div class="small"><b>Weather:</b> {{ x.weather ?? '-' }}{{ x.rainMm ? ', ' + x.rainMm + ' mm rain' : '' }}{{ x.tempMaxC ? ', ' + x.tempMaxC + ' °C' : '' }}</div>
+          <div class="small"><b>Shift / hours:</b> {{ x.shift ?? '-' }} · {{ x.workingHours ?? '-' }} h worked{{ x.hoursLost ? ', ' + x.hoursLost + ' h lost (' + (x.lostReason ?? '') + ')' : '' }}</div>
+          <table class="table table-sm mt-2 mb-0"><thead><tr><th>Trade</th><th class="text-end">Workers</th></tr></thead><tbody>
+            @for (m of x.manpower; track $index) { <tr><td>{{ m.trade }}</td><td class="text-end">{{ m.count }}</td></tr> }
+            <tr class="fw-bold"><td>Total</td><td class="text-end">{{ x.totalManpower }}</td></tr></tbody></table>
+        </div>
+        <div>
+          <table class="table table-sm mb-2"><thead><tr><th>Machine</th><th class="text-end">No.</th><th class="text-end">Hours</th><th class="text-end">Idle</th></tr></thead><tbody>
+            @for (m of x.machinery; track $index) { <tr><td>{{ m.type }}</td><td class="text-end">{{ m.count }}</td><td class="text-end">{{ m.hours ?? '' }}</td><td class="text-end">{{ m.idleHours ?? '' }}</td></tr> }
+            @empty { <tr><td colspan="4" class="text-muted">No machines recorded</td></tr> }</tbody></table>
+          <table class="table table-sm mb-0"><thead><tr><th>Material received</th><th class="text-end">Qty</th><th>Supplier</th></tr></thead><tbody>
+            @for (m of x.materials; track $index) { <tr><td>{{ m.material }}</td><td class="text-end">{{ fmt.num(m.qty) }} {{ m.unit }}</td><td>{{ m.supplier }}</td></tr> }
+            @empty { <tr><td colspan="3" class="text-muted">None</td></tr> }</tbody></table>
+        </div>
+        <div class="small d-flex flex-column gap-1">
+          @if (x.workSummary) { <div><b>Work done:</b> {{ x.workSummary }}</div> }
+          @if (x.hindrances) { <div><b>Hindrances:</b> {{ x.hindrances }}</div> }
+          <div><b>Safety:</b> {{ x.safetyIncidents }} incident(s), {{ x.nearMisses }} near miss(es){{ x.toolboxTalk ? ', toolbox talk held' : '' }}{{ x.safetyNotes ? ' · ' + x.safetyNotes : '' }}</div>
+          @if (x.qualityTests) { <div><b>Quality tests:</b> {{ x.qualityTests }}</div> }
+          @if (x.visitors) { <div><b>Visitors:</b> {{ x.visitors }}</div> }
+          @if (x.instructions) { <div><b>Instructions given:</b> {{ x.instructions }}</div> }
+          @if (x.planTomorrow) { <div><b>Plan for tomorrow:</b> {{ x.planTomorrow }}</div> }
+          @if (x.rejectReason) { <div class="text-danger"><b>Rejected:</b> {{ x.rejectReason }}</div> }
+          @if (x.state === 'Draft' && auth.canVerify() && x.enteredBy !== auth.user()?.userName) {
+            <div class="no-print"><button class="btn btn-sm btn-success py-0" (click)="verifyDiary(x.id, true)">Verify diary</button>
+              <button class="btn btn-sm btn-outline-danger py-0 ms-1" (click)="verifyDiary(x.id, false)">Reject</button></div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <div class="mgrid c2">
+    <section class="mcard flush">
+      <h2><i class="bi bi-list-check"></i> Progress recorded on this day ({{ d.entries.length }})</h2>
+      <table class="mt">
+        <thead><tr><th>Activity</th><th class="num">Qty / stage</th><th>Remarks</th><th>Status</th></tr></thead>
+        <tbody>
+          @for (e of d.entries; track e.id) {
+            <tr [class.draft]="e.state === 'Draft'">
+              <td class="nm"><a [routerLink]="['/phase', e.workItemId]">{{ e.itemCode }} {{ e.itemName }}</a></td>
+              <td class="num">{{ e.qty != null ? fmt.num(e.qty) + ' ' + fmt.unit(e.unit) : e.step }}</td>
+              <td>{{ e.remarks }}</td>
+              <td><span class="pill" [class.verified]="e.state === 'Verified'" [class.draft]="e.state === 'Draft'">{{ e.opening ? 'Opening balance' : e.state }}</span></td>
+            </tr>
+          } @empty { <tr><td colspan="4" class="empty px-3">Nothing recorded.</td></tr> }
+        </tbody>
+      </table>
+    </section>
+    <section class="mcard">
+      <h2><i class="bi bi-pie-chart"></i> Where the progress came from</h2>
+      @for (p of d.phases; track p.id) {
+        <div class="d-flex justify-content-between border-bottom py-1 small"><a [routerLink]="['/phase', p.id]">{{ p.code }}. {{ p.name }}</a><span>+{{ fmt.pct(p.gainPct, 2) }} of phase · {{ fmt.crore(p.gainRs) }}</span></div>
+      } @empty { <div class="empty">No verified progress on this day.</div> }
+      @if (d.issuesRaised.length || d.issuesClosed.length) {
+        <h2 class="mt-3"><i class="bi bi-flag"></i> Issues</h2>
+        @for (i of d.issuesRaised; track i.id) { <div class="small">Raised: <b>{{ i.title }}</b> ({{ i.owner }})</div> }
+        @for (i of d.issuesClosed; track i.id) { <div class="small">Closed: <b>{{ i.title }}</b></div> }
+      }
+    </section>
+  </div>
+
+  @if (d.photos.length) {
+    <section class="mcard">
+      <h2><i class="bi bi-images"></i> Photos of the day</h2>
+      <div class="photos">@for (p of d.photos; track p.id) { <a class="lb" [href]="api.attachmentUrl(p.id)" [attr.data-cap]="p.caption ?? ''"><img [src]="api.attachmentUrl(p.id)" [alt]="p.caption ?? 'Site photo'" loading="lazy"></a> }</div>
+    </section>
+  }
+}

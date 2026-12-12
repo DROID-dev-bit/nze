@@ -1,0 +1,23 @@
+{
+  "note": "Extra labels for the 3D twin (loaded by twin/index.html). E/N in UTM 43N metres; roof: true writes the label on the roof of the building at (or nearest to) the point. details: extra 1:500 detail-sheet centres for the PDF export.",
+  "labels": [
+    {
+      "t": "Baiyappanahalli Railway Station",
+      "kn": "ಬೈಯಪ್ಪನಹಳ್ಳಿ ರೈಲು ನಿಲ್ದಾಣ",
+      "E": 786475.31,
+      "N": 1438574.69,
+      "lat": 12.999576,
+      "lon": 77.640902,
+      "k": "place",
+      "roof": true,
+      "size": 18
+    }
+  ],
+  "details": [
+    {
+      "name": "Rotary",
+      "E": 785996,
+      "N": 1439084
+    }
+  ]
+}

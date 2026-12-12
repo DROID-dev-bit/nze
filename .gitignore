@@ -1,0 +1,17 @@
+# Secrets: keep the real file local
+appsettings.Development.json
+.env*
+.vercel/
+
+# Build output and dependencies
+node_modules/
+dist/
+bin/
+obj/
+.angular/
+.vs/
+*.user
+
+# Runtime data written by the API
+API/PMCSSP/PMCSSP/uploads/
+API/PMCSSP/PMCSSP/drawings/

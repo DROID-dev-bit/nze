@@ -1,0 +1,38 @@
+@if (isOpen() && department(); as dept) {
+<div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true"
+  style="background: rgba(15, 23, 42, 0.55);">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+    <div class="modal-content border-0 shadow-lg rounded-3">
+      <div class="modal-header text-white py-2 px-3 d-flex align-items-center"
+        style="background: linear-gradient(90deg, #23435a 0%, #2f5d7c 100%);">
+        <h6 class="modal-title fw-semibold mb-0 lh-sm">Department Details</h6>
+        <button type="button" class="btn-close btn-close-white ms-auto p-1" aria-label="Close"
+          (click)="onClose()"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <div class="row g-3 mb-3">
+          <div class="col-12">
+            <label class="form-label fw-medium">Serial No</label>
+            <input type="text" class="form-control bg-light" [value]="dept.slNo" readonly />
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-medium">Department Name</label>
+            <input type="text" class="form-control bg-light" [value]="dept.departmentName || 'Not available'"
+              readonly />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer px-4 py-3">
+        <button type="button" class="btn btn-outline-secondary" (click)="onClose()">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+}

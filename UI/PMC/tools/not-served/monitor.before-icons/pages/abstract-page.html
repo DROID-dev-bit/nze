@@ -1,0 +1,115 @@
+<div class="hx">
+<!-- the client and the work -->
+<a class="hb-client" routerLink="/about" title="About the project">
+  <img class="gk" src="assets/img/image1.png" alt="Government of Karnataka">
+  <div class="mid">
+    <p class="work"><b>Name of Work:</b> Construction of Elevated Rotary Flyover at IOC Junction and Construction of Additional 2 Lane ROB at Baiyyappanahalli Railway Level crossing on EPC Mode-Lumpsum, Turnkey with Allowable Price Escalation basis</p>
+    <h2>Bengaluru Smart Infrastructure Limited</h2>
+    <span class="spv">A special-purpose vehicle (SPV) established by the Government of Karnataka</span>
+  </div>
+  <img class="bs" src="assets/img/image2.jpg" alt="B-SMILE">
+</a>
+
+<!-- the two contracts -->
+<div class="hb-parties">
+  @for (c of parties(); track c.role) {
+    <a class="hb-party" [routerLink]="c.link">
+      <div class="hd"><img [src]="c.logo" alt=""><div><small>{{ c.role }}</small><b>{{ c.name }}</b></div></div>
+      <dl>
+        <div><dt>Contract value</dt><dd>{{ c.value }}</dd></div>
+        <div><dt>Contract period</dt><dd>{{ c.period }}</dd></div>
+        <div><dt>Appointment date</dt><dd>{{ c.start }}</dd></div>
+        <div><dt>Days left</dt><dd>{{ c.left }}</dd></div>
+      </dl>
+    </a>
+  }
+</div>
+
+<m-view-tabs />
+
+<div class="mon-page">
+@if (error()) { <div class="err"><i class="bi bi-exclamation-triangle"></i> {{ error() }}</div> }
+@if (!data() && !error()) { <div class="loading"><span class="spinner-border spinner-border-sm"></span> Calculating progress…</div> }
+
+@if (data(); as d) {
+  <!-- headline -->
+  <section class="mhero">
+    <m-ring [value]="d.overall.ev" [planned]="d.overall.pv" [rag]="d.overall.rag" [size]="130" caption="complete" />
+    <div>
+      <h1>Overall progress {{ fmt.pct(d.overall.ev) }} · Planned {{ fmt.pct(d.overall.pv) }} · {{ fmt.delay(d.overall.delayDays) }}</h1>
+      <div class="mt-2"><m-rag [rag]="d.overall.rag" /> <small class="ms-2 note">Measured on {{ fmt.long(d.asOf) }} from verified site entries, weighted by contract value.</small></div>
+    </div>
+    <div class="hfacts">
+      <a class="t-data" [routerLink]="['/phase', phaseId('9')]" title="Work done, phase by phase"><span>Work done (value)<b>{{ fmt.crore(d.overall.earnedRs) }}</b></span></a>
+      <a class="t-data" routerLink="/gantt" title="Project schedule"><span>Contract time used<b>{{ fmt.pct(elapsedPct()) }} · {{ daysLeft() ?? '-' }} days left</b></span></a>
+      <a class="t-neutral" routerLink="/gantt" title="Project schedule"><span>Planned finish<b>{{ fmt.date(d.worksPlannedFinish) }}</b></span></a>
+      <a [class]="d.counts.overdue ? 't-bad' : 't-ok'" routerLink="/gantt" fragment="unfinished" title="Activities past their planned finish and still open"><span>Past due, unfinished<b>{{ d.counts.overdue }} {{ d.counts.overdue === 1 ? 'activity' : 'activities' }}</b></span></a>
+      <a class="t-ok" routerLink="/reports" [queryParams]="{ type: 'status' }" title="Every activity and its status"><span>Activities complete<b>{{ d.counts.completed }} of {{ d.counts.total }}</b></span></a>
+      <a [class]="d.openIssues ? 't-warn' : 't-ok'" routerLink="/issues" title="Open issues and hindrances"><span>Open issues<b>{{ d.openIssues }}</b></span></a>
+    </div>
+  </section>
+
+  @if (auth.canVerify() && d.pendingVerification) {
+    <a class="waiting" routerLink="/manage" [queryParams]="{ tab: 'verify' }"><i class="bi bi-inbox"></i> <b>{{ d.pendingVerification }}</b> entries are waiting for your verification <i class="bi bi-chevron-right"></i></a>
+  }
+
+}
+</div>
+
+<!-- the agencies the work depends on: one quiet strip -->
+<section class="hx-stk" aria-label="Stakeholders">
+  <h6>Stakeholders</h6>
+  <div class="row-x">
+    @for (k of stakeholders; track k.s) {
+      <a class="it" routerLink="/stakeholder" [queryParams]="{ s: k.s }"><img [src]="k.img" alt=""><span><b>{{ k.name }}</b><small>{{ k.role }}</small></span></a>
+    }
+  </div>
+</section>
+
+@if (data(); as d) {
+<div class="mon-page h-table">
+  <section class="plist" id="progress" aria-label="Progress by phase">
+    <header class="plist-h"><h2><button type="button" class="ttl" (click)="toTop()" title="Back to the top">Progress by phase</button></h2></header>
+    <div class="prow phead" aria-hidden="true">
+      <span>#</span><span>Phase</span><span>Unit</span><span>Total</span><span>Completed</span><span>Balance</span><span>Progress</span><span>Status</span><span>Target date</span><span></span>
+    </div>
+    @for (p of ordered(); track p.id) {
+      <a class="prow" [routerLink]="['/phase', p.id]">
+        <span class="no">{{ p.code }}</span>
+        <span class="who"><b>{{ p.name }}</b></span>
+        @if (p.code === '10') {
+          <span class="q">₹ Cr</span>
+          <span class="q n">{{ cr(d.overall.budgetRs) }}</span>
+          <span class="q n">{{ cr(d.money.billedRs) }}</span>
+          <span class="q n">{{ cr(d.overall.budgetRs - d.money.billedRs) }}</span>
+        } @else if (p.code === '9') {
+          <span class="q">₹ Cr</span>
+          <span class="q n">{{ cr(d.overall.budgetRs) }}</span>
+          <span class="q n">{{ cr(d.overall.earnedRs) }}</span>
+          <span class="q n">{{ cr(d.overall.budgetRs - d.overall.earnedRs) }}</span>
+        } @else if (p.headline; as h) {
+          <span class="q" [title]="h.basis">{{ unitLabel(h.unit) }}</span>
+          <span class="q n">{{ qn(h.total) }}</span>
+          <span class="q n">{{ qn(h.done) }}</span>
+          <span class="q n">{{ qn(h.total - h.done) }}</span>
+        } @else {
+          <span class="q">-</span><span class="q n">-</span><span class="q n">-</span><span class="q n">-</span>
+        }
+        <span class="prog">
+          @let ev = p.code === '10' ? d.money.billedPct : p.code === '9' ? d.overall.ev : p.ev;
+          <span class="track"><i [style.width.%]="ev * 100" [class.full]="ev >= 1"></i></span>
+          <em>{{ fmt.pct1(ev) }}</em>
+        </span>
+        <span class="st">
+          @if (p.code === '10') { <m-rag [rag]="'NotDue'" label="In progress" /> }
+          @else if (p.code === '9') { <m-rag [rag]="d.overall.rag" [label]="fmt.delay(d.overall.delayDays)" /> }
+          @else { <m-rag [rag]="p.rag" [label]="schedule(p)" /> }
+        </span>
+        <span class="due">{{ fmt.long(p.kind === 'Summary' ? d.worksPlannedFinish : p.plannedFinish) }}</span>
+        <i class="bi bi-chevron-right go"></i>
+      </a>
+    }
+  </section>
+</div>
+}
+</div>

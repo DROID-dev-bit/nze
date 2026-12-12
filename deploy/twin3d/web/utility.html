@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/twin3d/web/static-shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utility shifting – 3D view · Corridor Twin Studio</title>
+<link rel="icon" type="image/png" href="/twin3d/web/siddi-mark-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F1;--surface:#fff;--ink:#1a1a1a;--ink2:#4a4a46;--mut:#7a776e;--line:#E6E3DA;--line2:#D6D2C6;
+  --acc:#FFC400;--acc-d:#E5B000;--acc-soft:#FFF6D6;
+  --ok:#3F7D4E;--ok-soft:#E8F1EA;--warn:#B7791F;--warn-soft:#FBF0DC;--bad:#B42318;--bad-soft:#FBE9E7;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow:hidden}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.topbar{background:var(--surface);border-top:3px solid var(--acc);border-bottom:1px solid var(--line);z-index:20}
+.topbar .in{padding:0 16px;height:52px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand .wm{display:flex;flex-direction:column;line-height:1.15}.brand .wm b{font-size:14px}.brand .wm span{font-size:11px;color:var(--mut)}
+.nav{display:flex;gap:2px;height:100%}
+.nav a{display:flex;align-items:center;padding:0 12px;text-decoration:none;color:var(--ink2);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.topbar .sp{flex:1}
+.btn{font:inherit;font-size:12.5px;font-weight:500;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:4px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#bdb8a9;background:#FBFAF7}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
+.btn.pri:hover{background:var(--acc-d)}
+.btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.app{flex:1;display:flex;min-height:0}
+aside{width:330px;flex:none;background:var(--surface);border-right:1px solid var(--line);overflow:auto}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec h4{margin:0 0 10px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:8px}
+.sec h4 .sp{flex:1}
+.crumb{font-size:11px;color:var(--mut);letter-spacing:.02em}
+h1{font-size:17px;margin:2px 0 4px;letter-spacing:-.01em;line-height:1.25}
+.meta{font-size:11.5px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.kpis div{background:var(--surface);padding:9px 11px}
+.kpis b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.kpis small{color:var(--mut);font-size:11px}
+.kpis .warn b{color:var(--bad)}
+.lyr{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;user-select:none}
+.lyr input{margin:0;accent-color:#111}
+.lyr .sw{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.lyr .sw.sq{border-radius:2px}.lyr .sw.ln{height:4px;border-radius:2px}
+.lyr .n{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}
+.lyr .n b{color:var(--ink);font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg .btn{height:26px;font-size:12px;padding:0 8px}
+.row2{display:flex;align-items:center;gap:8px;margin-top:8px}
+.row2 label{color:var(--ink2)}
+input[type=range]{flex:1;accent-color:#111}
+.search{width:100%;height:30px;border:1px solid var(--line2);border-radius:4px;padding:0 8px;font:inherit}
+.search:focus{outline:none;border-color:var(--ink)}
+.res{margin-top:6px;max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+.res div{padding:5px 8px;border-top:1px solid var(--line);cursor:pointer;display:flex;gap:8px;align-items:center}
+.res div:first-child{border-top:0}
+.res div:hover{background:var(--acc-soft)}
+.res .sw{width:9px;height:9px;border-radius:50%;flex:none}
+.res small{margin-left:auto;color:var(--mut)}
+.zt{width:100%;border-collapse:collapse;font-size:12px}
+.zt th,.zt td{padding:4px 4px;border-bottom:1px solid var(--line);text-align:right}
+.zt th:first-child,.zt td:first-child{text-align:left}
+.zt th{color:var(--mut);font-weight:500;font-size:11px}
+.zt tr{cursor:pointer}.zt tbody tr:hover{background:var(--acc-soft)}
+.flag{font-size:11.5px;color:var(--ink2);margin:0 0 6px;padding-left:10px;border-left:2px solid var(--line2)}
+.stage{flex:1;position:relative;min-width:0}
+canvas{display:block}
+.hud{position:absolute;left:12px;top:12px;display:flex;gap:6px}
+.hud .btn{box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.legend{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:5px;padding:8px 10px;font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;max-width:calc(100% - 380px)}
+.legend span{display:flex;align-items:center;gap:6px;color:var(--ink2)}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legend i.ln{width:18px;height:3px;border-radius:2px}
+.compass{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:11px}
+.compass svg{position:absolute;inset:0}
+.info{position:absolute;right:12px;top:12px;width:320px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:5px;box-shadow:0 6px 24px rgba(0,0,0,.08);display:none}
+.info.show{display:block}
+.info .hd{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.info .hd b{font-size:14px}
+.info .hd .x{margin-left:auto;border:0;background:none;cursor:pointer;color:var(--mut);font-size:18px;line-height:1}
+.info dl{margin:0;padding:8px 12px;display:grid;grid-template-columns:118px 1fr;gap:5px 8px;font-size:12px}
+.info dt{color:var(--mut)}.info dd{margin:0;word-break:break-word}
+.act{margin:4px 12px 12px;padding:8px 10px;border-radius:4px;font-size:12px;font-weight:600}
+.act.bad{background:var(--bad-soft);color:var(--bad)}.act.warn{background:var(--warn-soft);color:var(--warn)}.act.ok{background:var(--ok-soft);color:var(--ok)}
+.keys{position:absolute;right:12px;bottom:70px;max-width:330px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:5px;padding:6px 10px;font-size:11px;color:var(--ink2);line-height:1.6}
+.goto{display:inline-flex;gap:4px;align-items:center}.goto input{font:inherit;font-size:12px;height:30px;width:230px;padding:0 8px;border:1px solid var(--line2);border-radius:4px;background:var(--surface)}
+.gbtn{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border:1px solid var(--line2);border-radius:4px;text-decoration:none;color:var(--ink);font-size:11.5px;background:var(--surface)}.gbtn.pri{background:#1a73e8;border-color:#1a73e8;color:#fff;font-weight:600}
+.coord{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;background:rgba(17,17,17,.82);color:#fff;font-size:11.5px;padding:5px 10px;border-radius:4px;pointer-events:none;white-space:nowrap}
+.tip{position:absolute;pointer-events:none;background:#111;color:#fff;font-size:11.5px;padding:4px 7px;border-radius:3px;display:none;white-space:nowrap}
+.clr-bar{height:10px;border-radius:5px;background:#EEE;overflow:hidden;display:flex;margin:6px 0 8px}.clr-bar i{display:block;height:100%}
+.clr-n{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11px;color:var(--mut);text-align:center}.clr-n b{display:block;font-size:17px;color:var(--ink)}
+.live{margin-left:auto;font-size:10.5px;letter-spacing:.04em;color:var(--mut);display:inline-flex;align-items:center;gap:4px;text-transform:none}.live i{width:8px;height:8px;border-radius:50%;background:#bbb;display:inline-block}.live.on i{background:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.2);animation:lp 1.6s infinite}@keyframes lp{50%{box-shadow:0 0 0 6px rgba(22,163,74,0)}}
+.btn.pri{background:#111;color:#fff;border-color:#111}.btn.sm{height:26px;font-size:12px;padding:0 8px}
+.tl{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px}.tl input{flex:1}.tl .num{min-width:74px;text-align:right}
+.feed{max-height:340px;overflow:auto;margin-top:4px}.rp{border:1px solid var(--line);border-radius:5px;padding:8px 9px;margin-bottom:7px;cursor:pointer;background:#fff}.rp:hover{border-color:var(--line2)}.rp.fut{opacity:.4}
+.rp .h{display:flex;gap:6px;font-size:11.5px;color:var(--mut)}.rp .h b{color:var(--ink)}.rp p{margin:4px 0;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:3px}.chip{font-size:10.5px;padding:1px 6px;border-radius:9px;background:#F1F1EF;color:#333}
+.th{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}.th img,.th .v{width:54px;height:38px;object-fit:cover;border-radius:3px;border:1px solid var(--line);background:#222;color:#fff;display:grid;place-items:center;font-size:15px}
+.st{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:9px}.st.done{background:#DCFCE7;color:#166534}.st.prog{background:#FEF3C7;color:#92400E}.st.blk{background:#FEE2E2;color:#991B1B}.st.open{background:#F1F1EF;color:#444}
+.hist{font-size:11.5px;margin:0;padding-left:14px}.hist li{margin:2px 0}
+.repP{position:absolute;right:12px;top:12px;bottom:12px;width:360px;background:#fff;border:1px solid var(--line);border-top:3px solid #111;border-radius:5px;box-shadow:0 6px 24px rgba(0,0,0,.12);display:none;flex-direction:column;z-index:6}.repP.show{display:flex}
+.repP .bd{padding:10px 12px;overflow:auto;flex:1;font-size:12px}.repP label.f{display:block;color:var(--mut);margin:8px 0 3px;font-size:11.5px}.repP input[type=text],.repP input[type=date],.repP textarea,.repP select{font:inherit;font-size:12px;width:100%;box-sizing:border-box;padding:5px 7px;border:1px solid var(--line2);border-radius:4px}
+.ri{border:1px solid var(--line);border-radius:4px;padding:6px 7px;margin-bottom:5px}.ri .t{display:flex;gap:6px;align-items:center}.ri .t b{flex:1;font-size:12px}.ri .t button{border:0;background:none;cursor:pointer;color:var(--mut);font-size:16px}.ri .r{display:flex;gap:5px;margin-top:5px;align-items:center}.ri .r select{flex:1}
+.pickhint{background:#FEF3C7;border:1px solid #FCD34D;border-radius:4px;padding:6px 8px;margin:6px 0;font-size:11.5px}
+.repP .ft{padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:6px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:50}.lb.show{display:grid}.lb img,.lb video{max-width:90vw;max-height:80vh;border-radius:4px}.lb .cap{color:#eee;text-align:center;margin-top:8px;font-size:13px}.lb .x{position:absolute;right:20px;top:14px;color:#fff;font-size:30px;cursor:pointer;background:none;border:0}
+.toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:#111;color:#fff;padding:9px 14px;border-radius:5px;font-size:12.5px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:7}.toast.show{opacity:1}
+.cmpBadge{position:absolute;left:12px;top:56px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:4px;padding:5px 9px;font-size:12px;font-weight:600}
+.dp{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:5px;padding:7px 9px;margin-bottom:6px;cursor:pointer;background:#fff}.dp.on{box-shadow:0 0 0 2px var(--c) inset}
+.dp .t{display:flex;align-items:baseline;gap:6px;font-size:12.5px}.dp .t b{font-size:12.5px}.dp .t .v{margin-left:auto;font-weight:700;font-size:13px}.dp .bar{height:6px;border-radius:3px;background:#EEE;overflow:hidden;display:flex;margin:5px 0 4px}.dp .bar i{display:block;height:100%}
+.dp .s{font-size:11px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap}.dp .due{font-weight:600}.due.late{color:#B91C1C}.due.ok{color:#166534}.due.wait{color:#475569}.due.risk{color:#B45309}
+.sc{width:100%;border-collapse:collapse;font-size:11.5px}.sc td,.sc th{border-bottom:1px solid var(--line);padding:4px 3px;vertical-align:top;text-align:left}.sc th{color:var(--mut);font-weight:600}.sc .ok{color:#166534}.sc .bad{color:#B91C1C}.sc .warn{color:#B45309}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);background:var(--bg);z-index:20;transition:opacity .7s}.load.out{opacity:0;pointer-events:none}
+.load .bx{width:320px;text-align:center}.load .bx b{display:block;color:var(--ink);font-size:15px;margin-bottom:10px}.load .pb{height:6px;background:#E7E5E0;border-radius:3px;overflow:hidden;margin:10px 0 6px}.load .pb i{display:block;height:100%;width:0;background:#111;transition:width .4s}.load small{font-size:12px}
+</style>
+<link rel="stylesheet" href="/twin3d/web/site-theme.css">
+<style>.topbar .nav,#csvBtn,#pdfBtn,#cmpBadge{display:none!important}aside .sec:has(#clr),aside .sec:has(#feed),aside .sec:has(#sched){display:none!important}</style>
+</head>
+<body>
+<script src="/assets/protect.js"></script>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-top" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></symbol>
+</svg>
+<header class="topbar"><div class="in">
+  <a class="brand"><img src="/twin3d/web/siddi-mark-64.png" alt="" width="30" height="30"><span class="wm"><b>Siddi Shakthi Projects</b><span>Corridor Twin Studio</span></span></a>
+  <nav class="nav"><a href="/">Projects</a><a class="on" href="#">Utility shifting</a></nav>
+  <div class="sp"></div>
+  <a class="btn" id="csvBtn" download><svg class="i"><use href="#i-file"/></svg>Inventory CSV</a>
+  <a class="btn" id="pdfBtn" target="_blank" rel="noopener"><svg class="i"><use href="#i-file"/></svg>Drawing PDF</a>
+</div></header>
+
+<div class="lb" id="lb"><button class="x" id="lbx">×</button><div><div id="lbm"></div><div class="cap" id="lbc"></div></div></div>
+<div class="app">
+<aside>
+  <div class="sec">
+    <div class="crumb">Projects / Utility shifting</div>
+    <h1 id="title">Utility shifting</h1>
+    <div class="meta" id="meta"></div>
+  </div>
+  <div class="sec">
+    <h4>Obstacle clearance<span class="live" id="liveDot" title="Live link to the site reports server"><i></i><span id="liveTx">offline</span></span></h4>
+    <div id="clr"></div>
+    <div id="depts" style="margin-top:8px"></div>
+    <div class="seg" id="deptSeg" style="margin-bottom:6px"></div>
+    <div class="seg" id="viewSeg"><button class="btn" data-v="before">Before (drawing)</button><button class="btn on" data-v="now">Site status</button></div>
+    <div class="tl"><button class="btn sm" id="playBtn" title="Play the clearance day by day">▶</button><input type="range" id="asof" min="0" max="0" value="0"><span class="num" id="asofV">–</span></div>
+    <div class="row2"><button class="btn pri" id="repBtn">+ Daily site report</button><button class="btn sm" id="demoBtn" title="Replace reports with a demo story">Load demo</button></div>
+  </div>
+  <div class="sec">
+    <h4>Schedule check<span class="sp"></span><a id="schedLink" href="#" target="_blank" style="text-transform:none;letter-spacing:0;font-weight:500">xlsx</a></h4>
+    <div id="sched" style="font-size:12px;color:var(--mut)">No schedule imported.</div>
+  </div>
+  <div class="sec">
+    <h4>Site reports<span class="sp"></span><span id="feedN" style="text-transform:none;letter-spacing:0;font-weight:500"></span></h4>
+    <div class="feed" id="feed"></div>
+  </div>
+  <div class="sec">
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="sec">
+    <h4>Utilities<span class="sp"></span><a href="#" id="allOn" style="text-transform:none;letter-spacing:0;font-weight:500">All</a> · <a href="#" id="allOff" style="text-transform:none;letter-spacing:0;font-weight:500">None</a></h4>
+    <div id="layers"></div>
+  </div>
+  <div class="sec">
+    <h4>Context</h4>
+    <div id="ctx"></div>
+    <div class="row2"><label for="scale">Symbol size</label><input type="range" id="scale" min="1" max="5" step="0.5" value="2.5"><span class="num" id="scaleV">2.5×</span></div>
+  </div>
+  <div class="sec">
+    <h4>Filter</h4>
+    <div class="seg" id="rowSeg"><button class="btn on" data-v="all">All</button><button class="btn" data-v="in">Inside ROW</button><button class="btn" data-v="out">Outside ROW</button><button class="btn" data-v="clash">Pile-cap clash</button></div>
+  </div>
+  <div class="sec">
+    <h4>By zone</h4>
+    <table class="zt" id="zt"></table>
+  </div>
+  <div class="sec">
+    <h4>Find</h4>
+    <input class="search" id="q" placeholder="Tree no., type, pier (e.g. 114, transformer, PM30)">
+    <div class="res" id="res"></div>
+  </div>
+  <div class="sec">
+    <h4><svg class="i" style="width:13px;height:13px"><use href="#i-alert"/></svg>Drawing checks</h4>
+    <div id="flags"></div>
+  </div>
+</aside>
+<div class="stage" id="stage">
+  <div class="load" id="load"><div class="bx"><b>Preparing site status</b><div class="pb"><i id="loadBar"></i></div><small id="loadTx">Loading drawing data…</small></div></div>
+  <div class="hud">
+    <button class="btn" id="fitBtn"><svg class="i"><use href="#i-home"/></svg>Fit</button>
+    <button class="btn on" id="ugBtn" title="See-through ground and road to show buried pipeline, pile caps and piles">Underground view</button>
+    <button class="btn" id="topBtn"><svg class="i"><use href="#i-top"/></svg>Top view</button>
+    <div class="seg" id="zoneBtns"></div>
+    <div class="goto" title="Paste lat, lon · UTM E N · or a Google Maps link, then Enter"><input id="gotoIn" placeholder="Go to: lat, lon · E N · Google Maps link"><button class="btn" id="gotoBtn">Go</button></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="keys"><b>Mouse</b> left-drag rotate · right-drag pan · wheel zoom to cursor · double-click zoom in<br><b>U</b> underground view · <b>Keys</b> ←↑↓→ / WASD move · Shift+arrows or Q/E rotate, R/F tilt · +/− zoom · T top · Home fit</div>
+  <div class="compass" title="North"><svg viewBox="0 0 46 46" id="cmp"><path d="M23 6 27 23 23 20 19 23z" fill="#111"/></svg><span style="margin-top:22px">N</span></div>
+  <div class="info" id="info"></div>
+  <div class="tip" id="tip"></div>
+  <div class="repP" id="repP"></div>
+  <div class="toast" id="toast"></div>
+  <div class="cmpBadge" id="cmpBadge"></div>
+  <div class="coord num" id="coord">Tap anywhere to get its coordinates</div>
+</div>
+</div>
+
+<script>addEventListener("error",e=>{const l=document.getElementById("load");if(l)l.textContent="Could not load the 3D view: "+(e.message||e);});addEventListener("unhandledrejection",e=>{const l=document.getElementById("load");if(l)l.textContent="Could not load the 3D view: "+(e.reason&&e.reason.message||e.reason);});</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pid = new URLSearchParams(location.search).get('p') || 'utility-shifting-omr';
+$('csvBtn').href = `/twin3d/projects/${encodeURIComponent(pid)}/utility_inventory.csv`;
+$('pdfBtn').href = `/twin3d/projects/${encodeURIComponent(pid)}/source.pdf`;
+
+const TYPES = {
+  ep:     { name: 'Electric pole',            col: '#0EA5E9' },
+  ep_s:   { name: 'Electric pole (survey)',   col: '#38BDF8' },
+  tr:     { name: 'Transformer',              col: '#DC2626' },
+  sb:     { name: 'Traffic signal board',     col: '#F43F5E' },
+  nb:     { name: 'Name board',               col: '#475569' },
+  tp:     { name: 'Telephone pole',           col: '#92400E' },
+  stlp:   { name: 'Street light pole',        col: '#F59E0B' },
+  slp:    { name: 'Signal light pole',        col: '#A16207' },
+  cctv:   { name: 'CCTV on light pole',       col: '#7C3AED' },
+  tree:   { name: 'Tree',                     col: '#2F8F3A' },
+  tree_o: { name: 'Tree (orange tag)',        col: '#E39B2D' },
+  pm:     { name: '300 mm pipe marker',       col: '#1D4ED8' },
+};
+const PILE = { done: ['#16A34A', 'Pile finished'], done84: ['#94A3B8', 'Pile – dark green (tree colour), no status'], blocked: ['#DC2626', 'Pile cannot be done'], ready: ['#F59E0B', 'Pile can be done'], none: ['#A8A29E', 'Pile – no status'] };
+const ZONES = { 1: 'West (PM)', 2: 'Rotary', 3: 'East (PDM)', 4: 'South leg' };
+
+const setLoad = (t, p) => { const x = document.getElementById('loadTx'), b = document.getElementById('loadBar'); if (x) x.textContent = t; if (b) b.style.width = p + '%'; };
+setLoad('Loading drawing data…', 10);
+const D = await (await fetch(new URLSearchParams(location.search).get('data') || `/twin3d/projects/${encodeURIComponent(pid)}/utility.json`, { cache: 'no-store' })).json();
+$('title').textContent = D.meta.name;
+$('meta').innerHTML = `${esc(D.meta.source)}<br>${esc(D.meta.crs)} · built ${esc(D.meta.built)}`;
+document.title = D.meta.name + ' – 3D utility view';
+
+// ------------------------------------------------------------------ renderer / scene
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+{ const c = document.createElement('canvas'); c.width = 4; c.height = 256; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0, '#6FA3D8'); g.addColorStop(0.55, '#BFD6EA'); g.addColorStop(1, '#E9EEF0'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t; }
+scene.fog = new THREE.Fog('#DDE6EC', 2200, 6500);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.3, 20000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.12; controls.maxPolarAngle = Math.PI * 0.495; controls.screenSpacePanning = false;
+controls.minDistance = 3; controls.maxDistance = 9000; controls.zoomToCursor = true; controls.zoomSpeed = 1.6; controls.rotateSpeed = 0.8; controls.panSpeed = 1.2;
+controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+scene.add(new THREE.HemisphereLight('#EAF2FF', '#8A7F62', 1.25));
+const sun = new THREE.DirectionalLight('#FFF4E0', 2.1); sun.position.set(-60, 110, 50); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 400 }); sun.shadow.bias = -0.0005;
+scene.add(sun, sun.target);
+const W = (p, h = 0) => new THREE.Vector3(p[0], h, -p[1]);   // local E/N -> three (x, up, -north)
+
+// ground
+function noiseTex(base, spots, n, rep) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  x.fillStyle = base; x.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < n; i++) { x.fillStyle = spots[i % spots.length]; x.globalAlpha = 0.25 + Math.random() * 0.35; const r = Math.random() * 2.2 + 0.4; x.fillRect(Math.random() * 256, Math.random() * 256, r, r); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshLambertMaterial({ color: '#ffffff', map: noiseTex('#B7B48E', ['#9DA374', '#C9BE97', '#A89A72', '#8E9663'], 6000, 900), transparent: true, opacity: 0.55, depthWrite: false }));
+ground.receiveShadow = true;
+ground.renderOrder = 2;
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
+
+
+// ------------------------------------------------------------------ roads (light colour)
+const ctxGroups = {};
+function group(k) { return ctxGroups[k] || (ctxGroups[k] = (() => { const g = new THREE.Group(); scene.add(g); return g; })()); }
+const ROAD = new THREE.MeshLambertMaterial({ color: '#C77DFF', transparent: true, opacity: 0.32, depthWrite: false });   // proposed ROW corridor (purple)
+function ribbon(pts, w, y) {
+  const v = [], idx = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+    const nx = -dy * w / 2, ny = dx * w / 2;
+    v.push(pts[i][0] + nx, y, -(pts[i][1] + ny), pts[i][0] - nx, y, -(pts[i][1] - ny));
+    if (i) { const k = 2 * i; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const roadGeos = D.roads.map(r => ribbon(r.pts, r.w, 0.02));
+const rot = new THREE.RingGeometry(D.rotary.r - 7, D.rotary.r + 7, 96); rot.rotateX(-Math.PI / 2); rot.translate(D.rotary.c[0], 0.03, -D.rotary.c[1]);
+rot.deleteAttribute('uv'); roadGeos.push(rot);
+if (D.roadPolys && D.roadPolys.length) {      // road surface traced from the drawn edges (replaces fixed-width ribbons)
+  roadGeos.length = 0;
+  for (const r of D.roadPolys) {
+    const sh = new THREE.Shape(r.outer.map(p => new THREE.Vector2(p[0], p[1])));
+    for (const hh of r.holes) sh.holes.push(new THREE.Path(hh.map(p => new THREE.Vector2(p[0], p[1]))));
+    const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); g.translate(0, 0.02, 0); g.deleteAttribute('uv'); roadGeos.push(g);
+  }
+}
+const roadMesh = new THREE.Mesh(mergeGeometries(roadGeos.map(g => g.index ? g.toNonIndexed() : g)), ROAD);
+roadMesh.material.side = THREE.DoubleSide; roadMesh.renderOrder = 3; group('road').add(roadMesh);
+const LINE_STYLE = { row: ['#9333EA', true], edge: ['#B4B8BF', false], wall: ['#8C887C', false], culvert: ['#6B6B6B', false], tiles: ['#C9C3B3', false] };
+// 3D: retaining walls (2.5 m high), culverts (box below road), ROW (1.2 m see-through curtain)
+const shapeOf = pts => new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+function prism(pts, y0, h) { const g = new THREE.ExtrudeGeometry(shapeOf(pts), { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, y0, 0); g.deleteAttribute('uv'); return g.toNonIndexed(); }
+function wallGeo(pts, h, t, y0 = 0) {
+  const gs = [];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 0.05) continue;
+    const g = new THREE.BoxGeometry(L, h, t); g.rotateY(Math.atan2(b[1] - a[1], b[0] - a[0])); g.translate((a[0] + b[0]) / 2, y0 + h / 2, -(a[1] + b[1]) / 2); g.deleteAttribute('uv'); gs.push(g.toNonIndexed());
+  }
+  return gs;
+}
+const walls = [];   // grey 'Retaining Wall' lines are the existing road edges – built as existing roads below
+if (walls.length) group('struct').add(new THREE.Mesh(mergeGeometries(walls), new THREE.MeshLambertMaterial({ color: '#A8A396' })));
+const culv = D.lines.filter(l => l.kind === 'culvert' && l.pts.length >= 4).map(l => prism(l.pts, -2.4, 2.2));
+if (culv.length) group('struct').add(new THREE.Mesh(mergeGeometries(culv), new THREE.MeshLambertMaterial({ color: '#7D7A72' })));
+const rowC = D.lines.filter(l => l.kind === 'row').flatMap(l => wallGeo(l.pts, 1.2, 0.05));
+if (rowC.length) group('row').add(new THREE.Mesh(mergeGeometries(rowC), new THREE.MeshBasicMaterial({ color: '#9333EA', transparent: true, opacity: 0.22, depthWrite: false })));
+// ------------------------------------------------------------------ existing roads (grey): ramps + loop rising to the bridge deck over the rotary
+const DECK_H = 6.5, GRADE = 0.035;   // deck level and approach gradient are assumptions (not in the drawing)
+const brSegs = (D.bridge || []).flatMap(b => b.slice(1).map((q, i) => [b[i], q]));
+function segDist(x, y, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1; let t = ((x - a[0]) * dx + (y - a[1]) * dy) / L2; t = Math.max(0, Math.min(1, t)); return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); }
+const FLAT_EXISTING = true;   // existing roads are at grade (flat)
+const exH = (x, y) => { if (FLAT_EXISTING) return 0.05; if (!brSegs.length) return 0; const d = Math.min(...brSegs.map(s => segDist(x, y, s[0], s[1]))); return Math.max(0, DECK_H - Math.max(0, d - 6) * GRADE); };
+if (D.existing && D.existing.length) {
+  const tops = [], sides = [];
+  for (const r of D.existing) {
+    const sh = new THREE.Shape(r.outer.map(p => new THREE.Vector2(p[0], p[1])));
+    for (const hh of r.holes) sh.holes.push(new THREE.Path(hh.map(p => new THREE.Vector2(p[0], p[1]))));
+    const g = new THREE.ShapeGeometry(sh); const P = g.attributes.position;
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setXYZ(i, x, exH(x, y) + 0.06, -y); }
+    g.deleteAttribute('uv'); g.computeVertexNormals(); tops.push(g.index ? g.toNonIndexed() : g);
+    // retaining-wall faces down to the ground along every edge that is raised (not under the bridge span)
+    for (const ring of [r.outer, ...r.holes]) {
+      const v = [];
+      for (let i = 0; i < ring.length; i++) {
+        const a = ring[i], b = ring[(i + 1) % ring.length], ha = exH(a[0], a[1]), hb = exH(b[0], b[1]);
+        if (FLAT_EXISTING || (ha < 0.2 && hb < 0.2)) continue;
+        const onDeck = Math.min(...brSegs.map(s => segDist((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, s[0], s[1]))) < 7;
+        const lo = onDeck ? Math.min(ha, hb) - 1.4 : 0;   // bridge span: 1.4 m deck edge only, road stays open below
+        v.push(a[0], ha + 0.06, -a[1], b[0], hb + 0.06, -b[1], b[0], onDeck ? hb - 1.4 : lo, -b[1], a[0], ha + 0.06, -a[1], b[0], onDeck ? hb - 1.4 : lo, -b[1], a[0], onDeck ? ha - 1.4 : lo, -a[1]);
+      }
+      if (v.length) { const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); sg.computeVertexNormals(); sides.push(sg); }
+    }
+  }
+  const exTop = new THREE.Mesh(mergeGeometries(tops), new THREE.MeshLambertMaterial({ color: '#8C9097', side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }));
+  group('existing').add(exTop);
+  if (sides.length) group('existing').add(new THREE.Mesh(mergeGeometries(sides), new THREE.MeshLambertMaterial({ color: '#6E7178', side: THREE.DoubleSide })));
+  // bridge columns: pairs every 18 m along each bridge edge
+  const colG = []; for (const [a, b] of brSegs) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let d = 9; d < L - 4; d += 18) { const t = d / L, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, h = exH(x, y) - 1.4; if (!FLAT_EXISTING && h > 1) colG.push(new THREE.CylinderGeometry(0.6, 0.6, h, 14).translate(x, h / 2, -y).toNonIndexed()); } }
+  colG.forEach(g => g.deleteAttribute('uv'));
+  if (colG.length) group('existing').add(new THREE.Mesh(mergeGeometries(colG), new THREE.MeshLambertMaterial({ color: '#9A9DA3' })));
+}
+for (const l of D.lines) {
+  const [col, dashed] = LINE_STYLE[l.kind];
+  if (l.kind === 'wall') continue;
+  const g = new THREE.BufferGeometry().setFromPoints(l.pts.map(p => W(p, l.kind === 'row' ? 0.12 : 0.08)));
+  const m = dashed ? new THREE.LineDashedMaterial({ color: col, dashSize: 6, gapSize: 4 }) : new THREE.LineBasicMaterial({ color: col });
+  const line = new THREE.Line(g, m); if (dashed) line.computeLineDistances();
+  group(l.kind === 'row' ? 'row' : 'road').add(line);
+}
+
+// ------------------------------------------------------------------ BWSSB pipeline – buried (centre 1.6 m below road, ~1.2 m cover; depth assumed)
+const PIPE_Y = -1.6;
+const pipeMat = new THREE.MeshLambertMaterial({ color: '#1D4ED8', emissive: '#0B2A7A', emissiveIntensity: 0.35 });
+const traceMat = new THREE.LineDashedMaterial({ color: '#1D4ED8', dashSize: 3, gapSize: 3 });
+const riserMat = new THREE.LineBasicMaterial({ color: '#1D4ED8', transparent: true, opacity: 0.6 });
+for (const p of D.pipes) {
+  const curve = new THREE.CurvePath();
+  for (let i = 1; i < p.pts.length; i++) curve.add(new THREE.LineCurve3(W(p.pts[i - 1], PIPE_Y), W(p.pts[i], PIPE_Y)));
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(8, p.pts.length * 4), 0.45, 8, false), pipeMat);
+  tube.userData.pipe = p; group('pipe').add(tube);
+  const tr = new THREE.Line(new THREE.BufferGeometry().setFromPoints(p.pts.map(q => W(q, 0.09))), traceMat); tr.computeLineDistances(); group('pipe').add(tr);   // surface alignment mark
+  const rs = []; let acc = 0;
+  for (let i = 1; i < p.pts.length; i++) { const a = p.pts[i - 1], b = p.pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let d = (60 - acc % 60) % 60; d < L; d += 60) { const t = d / L, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; rs.push(W([x, y], 0.09), W([x, y], PIPE_Y)); } acc += L; }
+  if (rs.length) group('pipe').add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(rs), riserMat));   // depth ticks every 60 m
+}
+
+// ------------------------------------------------------------------ piles + caps
+const capPts = [];
+for (const c of D.caps) for (let i = 1; i < c.pts.length; i++) capPts.push(W(c.pts[i - 1], 0.1), W(c.pts[i], 0.1));
+group('piles').add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(capPts), new THREE.LineBasicMaterial({ color: '#7C8AA5' })));
+// ---- pier foundations from the drawing: pile cap (oriented to the pile layout), short pile stubs, status disc, column + pier cap
+// Piles are drawn SHORT (4 m, not their real ~18 m) so the view stays readable; their status shows as a coloured disc on the cap.
+const CONC = new THREE.MeshStandardMaterial({ color: '#C9C6BE', roughness: 0.85, metalness: 0 });
+const CAPM = new THREE.MeshStandardMaterial({ color: '#A9A79F', roughness: 0.9 });
+const STUBM = new THREE.MeshStandardMaterial({ color: '#8F8C84', roughness: 0.95 });
+const COL_H = 2.5, COL_D = 0.5, CAP_T = 1.5;   // pillar = small marker only (not to scale)
+const fGroup = group('piles'), colGroup = group('columns'); const footLabels = [];
+const colliders = [];
+for (const f of D.foundations || []) {
+  const c = W(f.c), ang = f.ang || 0, ca = Math.cos(ang), sa = Math.sin(ang);
+  let ex = 1.2, ey = 1.2, dmax = 1.6;
+  for (const p of f.piles) { const dx = p.p[0] - f.c[0], dy = p.p[1] - f.c[1]; ex = Math.max(ex, Math.abs(dx * ca + dy * sa)); ey = Math.max(ey, Math.abs(-dx * sa + dy * ca)); dmax = Math.max(dmax, p.d); }
+  const m = f.piles.length ? dmax * 0.75 + 0.3 : 1.4;
+  if (f.piles.length || f.col) {
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(2 * (ex + m), CAP_T, 2 * (ey + m)), CAPM);
+    cap.position.set(c.x, -CAP_T / 2 + 0.02, c.z); cap.rotation.y = ang; cap.castShadow = cap.receiveShadow = true; cap.userData.found = f; fGroup.add(cap); colliders.push(cap);
+  }
+  for (const p of f.piles) {
+    const r = p.d / 2, stub = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.92, 4, 16), STUBM);
+    stub.position.set(p.p[0], -CAP_T - 2, -p.p[1]); fGroup.add(stub);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.05, r * 1.05, 0.12, 24), new THREE.MeshStandardMaterial({ color: PILE[p.s][0], roughness: 0.6, emissive: PILE[p.s][0], emissiveIntensity: 0.25 }));
+    disc.position.set(p.p[0], 0.09, -p.p[1]); disc.userData.found = f; fGroup.add(disc); colliders.push(disc);
+  }
+  // column: drawn RCC1 circle where present, otherwise a standard 1.6 m column at the cap centre
+  const cp = f.colP ? W(f.colP) : c, cd = COL_D;
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(cd / 2, cd / 2, COL_H, 28), CONC);
+  col.position.set(cp.x, COL_H / 2, cp.z); col.castShadow = col.receiveShadow = true; col.userData.found = f; colGroup.add(col); colliders.push(col);
+  if (f.n) { const s = label(f.n, 1.6, 'rgba(17,17,17,.85)', '#fff'); s.userData.w0 = s.scale.x; s.position.set(cp.x, COL_H + 1.6, cp.z); colGroup.add(s); footLabels.push(s); }
+}
+function label(text, size, bg = 'rgba(255,255,255,.92)', fg = '#111') {
+  const c = document.createElement('canvas'), x = c.getContext('2d'); const f = 44;
+  x.font = `600 ${f}px Inter, Arial`; const w = x.measureText(text).width + 28; c.width = w; c.height = f + 22;
+  x.fillStyle = bg; x.fillRect(0, 0, w, c.height); x.strokeStyle = 'rgba(0,0,0,.25)'; x.strokeRect(1, 1, w - 2, c.height - 2);
+  x.font = `600 ${f}px Inter, Arial`; x.fillStyle = fg; x.textBaseline = 'middle'; x.fillText(text, 14, c.height / 2 + 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false }));
+  s.scale.set(size * w / c.height, size, 1); s.renderOrder = 10; return s;
+}
+const pierLabels = [];
+for (const p of D.piers) { const s = label(p.n, 4); s.userData.w0 = s.scale.x; s.position.copy(W(p.p, 14)); group('piers').add(s); pierLabels.push(s); }
+
+// ------------------------------------------------------------------ utility 3D models (built in metres, merged with vertex colours)
+function part(geo, col, x = 0, y = 0, z = 0, rx = 0, rz = 0) {
+  const g = geo.clone(); if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); g.translate(x, y, z);
+  const c = new THREE.Color(col), n = g.attributes.position.count, a = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g.index ? g.toNonIndexed() : g;
+}
+const cyl = (r1, r2, h, s = 10) => new THREE.CylinderGeometry(r1, r2, h, s);
+const box = (x, y, z) => new THREE.BoxGeometry(x, y, z);
+const sph = r => new THREE.IcosahedronGeometry(r, 1);
+const CON = '#9A9DA3', STEEL = '#6E737B', DARK = '#2B2F36';
+const MODELS = {
+  ep: () => [part(cyl(0.12, 0.18, 9), CON, 0, 4.5), part(box(2.0, 0.12, 0.12), STEEL, 0, 8.4), part(box(1.4, 0.1, 0.1), STEEL, 0, 7.6),
+    ...[-0.9, 0, 0.9].map(x => part(cyl(0.06, 0.06, 0.3, 6), '#E5E7EB', x, 8.6)), part(cyl(0.2, 0.2, 0.6), TYPES.ep.col, 0, 6.8)],
+  ep_s: () => MODELS.ep().map((g, i, a) => i === a.length - 1 ? part(cyl(0.2, 0.2, 0.6), TYPES.ep_s.col, 0, 6.8) : g),
+  tr: () => [part(cyl(0.14, 0.18, 8), CON, -1, 4), part(cyl(0.14, 0.18, 8), CON, 1, 4), part(box(2.6, 0.15, 1.2), STEEL, 0, 3.2),
+    part(box(1.3, 1.5, 0.9), '#5B6470', 0, 4.05), part(box(1.35, 0.2, 0.95), TYPES.tr.col, 0, 4.9), ...[-0.4, 0, 0.4].map(x => part(cyl(0.08, 0.1, 0.5, 6), '#D6D3D1', x, 5.15))],
+  sb: () => [part(cyl(0.05, 0.05, 3.2, 8), STEEL, 0, 1.6), part(box(1.3, 0.9, 0.06), TYPES.sb.col, 0, 2.8), part(box(1.1, 0.7, 0.07), '#FFFFFF', 0, 2.8)],
+  nb: () => [part(cyl(0.06, 0.06, 3.4, 8), STEEL, -1.1, 1.7), part(cyl(0.06, 0.06, 3.4, 8), STEEL, 1.1, 1.7), part(box(2.6, 1.1, 0.08), TYPES.nb.col, 0, 2.9), part(box(2.4, 0.9, 0.09), '#E2E8F0', 0, 2.9)],
+  tp: () => [part(cyl(0.1, 0.13, 7), '#7A5230', 0, 3.5), part(box(0.9, 0.08, 0.08), '#5B3A20', 0, 6.6), part(cyl(0.18, 0.18, 0.4), TYPES.tp.col, 0, 5.5)],
+  stlp: () => [part(cyl(0.07, 0.12, 10), STEEL, 0, 5), part(box(2.2, 0.07, 0.07), STEEL, 1.1, 9.9), part(box(0.7, 0.15, 0.3), '#F8FAFC', 2.2, 9.8), part(cyl(0.18, 0.18, 0.5), TYPES.stlp.col, 0, 7.5)],
+  slp: () => [part(cyl(0.08, 0.1, 5.5), STEEL, 0, 2.75), part(box(0.45, 1.3, 0.35), DARK, 0, 4.9), part(sph(0.13), '#EF4444', 0, 5.3, 0.2), part(sph(0.13), '#F59E0B', 0, 4.9, 0.2), part(sph(0.13), '#22C55E', 0, 4.5, 0.2)],
+  cctv: () => [part(cyl(0.08, 0.11, 7), STEEL, 0, 3.5), part(box(1.4, 0.07, 0.07), STEEL, 0, 6.8), part(box(0.25, 0.25, 0.55), TYPES.cctv.col, -0.7, 6.6), part(box(0.25, 0.25, 0.55), TYPES.cctv.col, 0.7, 6.6), part(box(0.9, 0.4, 0.4), '#F8FAFC', 0.6, 9.5)].slice(0, 4),
+  tree: () => [part(cyl(0.22, 0.32, 3.2, 8), '#6B4A2E', 0, 1.6), part(sph(2.7), '#3D9A46', 0, 5.2), part(sph(1.9), '#4FAE57', 0.6, 6.6, 0.4)],
+  tree_o: () => [part(cyl(0.22, 0.32, 3.2, 8), '#6B4A2E', 0, 1.6), part(sph(2.7), '#E39B2D', 0, 5.2), part(sph(1.9), '#EFB357', 0.6, 6.6, 0.4)],
+  pm: () => [part(cyl(0.12, 0.12, 1.4, 8), TYPES.pm.col, 0, 0.7), part(box(0.6, 0.4, 0.05), '#FFFFFF', 0, 1.3)],
+};
+const modelMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+const ringGeo = new THREE.RingGeometry(2.2, 3.0, 28).rotateX(-Math.PI / 2).translate(0, 0.15, 0);
+const haloGeo = new THREE.RingGeometry(4.2, 5.2, 36).rotateX(-Math.PI / 2).translate(0, 0.2, 0);
+const byType = {};
+for (const [k, t] of Object.entries(TYPES)) {
+  const items = D.util.map((u, i) => ({ ...u, i })).filter(u => u.k === k);
+  if (!items.length) continue;
+  const geo = mergeGeometries(MODELS[k]());
+  const mesh = new THREE.InstancedMesh(geo, modelMat, items.length);
+  const ring = new THREE.InstancedMesh(ringGeo, new THREE.MeshBasicMaterial({ color: t.col, side: THREE.DoubleSide }), items.length);
+  const yaw = items.map(() => Math.random() * Math.PI);
+  mesh.userData = ring.userData = { k, items };
+  scene.add(mesh, ring);
+  byType[k] = { mesh, ring, items, yaw, on: true };
+}
+const halo = new THREE.InstancedMesh(haloGeo, new THREE.MeshBasicMaterial({ color: '#DC2626', side: THREE.DoubleSide, transparent: true, opacity: 0.85 }), D.util.length);
+scene.add(halo);
+const selRing = new THREE.Mesh(new THREE.RingGeometry(5.5, 6.6, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#FFC400', side: THREE.DoubleSide }));
+selRing.visible = false; scene.add(selRing);
+
+// ------------------------------------------------------------------ filters
+let ST = {}, VIEW = 'now', SHOW_RINGS = new URLSearchParams(location.search).has('rings');   // ground rings off by default   // site status per DXF handle (replayed from reports) / 'before' = drawing only
+const RESOLVED = new Set(['cut', 'transplanted', 'shifted', 'removed']);
+const goneOnSite = u => VIEW === 'now' && RESOLVED.has(ST[u.h]?.action);
+let rowFilter = 'all', symScale = 2.5, effScale = 2.5;   // effScale shrinks to true size (1x) when zoomed in
+const passes = u => rowFilter === 'all' || (rowFilter === 'in' && u.row) || (rowFilter === 'out' && !u.row) || (rowFilter === 'clash' && u.clash);
+const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+function applyFilters() {
+  let h = 0;
+  for (const t of Object.values(byType)) {
+    t.items.forEach((u, j) => {
+      const vis = t.on && passes(u) && !goneOnSite(u), s = vis ? effScale : 0;
+      P.set(u.p[0], 0, -u.p[1]);
+      Q.setFromAxisAngle(UP, t.yaw[j]); S.set(s, s, s); t.mesh.setMatrixAt(j, M.compose(P, Q, S));
+      S.set(vis && SHOW_RINGS ? Math.max(1, effScale * 0.8) : 0, 1, vis && SHOW_RINGS ? Math.max(1, effScale * 0.8) : 0); t.ring.setMatrixAt(j, M.compose(P, new THREE.Quaternion(), S));
+      if (vis && u.clash && SHOW_RINGS) { S.set(Math.max(1, effScale * 0.8), 1, Math.max(1, effScale * 0.8)); halo.setMatrixAt(h++, M.compose(P, new THREE.Quaternion(), S)); }
+    });
+    t.mesh.instanceMatrix.needsUpdate = t.ring.instanceMatrix.needsUpdate = true;
+    t.mesh.computeBoundingSphere(); t.ring.computeBoundingSphere();
+  }
+  halo.count = h; halo.instanceMatrix.needsUpdate = true;
+  renderLayers(); renderZones(); if (window.__progBuild) window.__progBuild();
+}
+
+// ------------------------------------------------------------------ sidebar
+const visibleUtil = () => D.util.filter(u => byType[u.k]?.on && passes(u));
+function renderKPIs() {
+  const nonTree = D.util.filter(u => !u.k.startsWith('tree')).length, trees = D.util.length - nonTree;
+  const inRow = D.util.filter(u => u.row).length, pb = D.summary.piles['cannot be done (red)'] || 0;
+  $('kpis').innerHTML = `
+    <div><b class="num">${D.util.length}</b><small>Utilities mapped<br>${nonTree} structures · ${trees} trees</small></div>
+    <div class="warn"><b class="num">${inRow}</b><small>Inside proposed ROW<br>to shift / remove</small></div>
+    <div><b class="num">${Math.round(D.summary.pipe.total).toLocaleString('en-IN')} m</b><small>BWSSB pipeline<br>${Math.round(D.summary.pipe.inRow).toLocaleString('en-IN')} m inside ROW</small></div>
+    <div class="warn"><b class="num">${D.summary.pipe.capsCrossed.length}</b><small>Pile caps crossed<br>by the pipeline</small></div>
+    <div class="warn"><b class="num">${pb}</b><small>Piles blocked<br>(cannot be done)</small></div>
+    <div><b class="num">${D.summary.statusTable['TOTAL COMPLETED']} / ${D.summary.statusTable['WORK FRONT TOWARDS SMVT']}</b><small>Piles completed<br>work front to SMVT</small></div>`;
+}
+function renderLayers() {
+  $('layers').innerHTML = Object.entries(byType).map(([k, t]) => {
+    const all = t.items.length, vis = t.items.filter(passes).length, inR = t.items.filter(u => u.row).length;
+    return `<label class="lyr"><input type="checkbox" data-k="${k}" ${t.on ? 'checked' : ''}><span class="sw" style="background:${TYPES[k].col}"></span>${esc(TYPES[k].name)}<span class="n" title="shown / total · inside ROW"><b>${vis}</b> / ${all} · ${inR} in ROW</span></label>`;
+  }).join('');
+  $('layers').querySelectorAll('input').forEach(c => c.onchange = () => { byType[c.dataset.k].on = c.checked; applyFilters(); });
+}
+const CTX = [['existing', 'Existing roads', '#8C9097', 'sq'], ['road', 'Proposed ROW corridor', '#C77DFF', 'sq'], ['row', 'Proposed ROW boundary', '#9333EA', 'ln'], ['pipe', 'BWSSB pipeline (buried 1.6 m)', '#1D4ED8', 'ln'], ['struct', 'Culverts', '#7D7A72', 'sq'], ['piles', 'Pile caps & piles (short)', '#16A34A', ''], ['columns', 'Proposed piers (columns)', '#C9C6BE', 'sq'], ['piers', 'Pier labels', '#111', 'sq']];
+$('ctx').innerHTML = CTX.map(([k, n, c, s]) => `<label class="lyr"><input type="checkbox" data-g="${k}" checked><span class="sw ${s}" style="background:${c}"></span>${n}</label>`).join('');
+$('ctx').querySelectorAll('input').forEach(c => c.onchange = () => { group(c.dataset.g).visible = c.checked; });
+$('ctx').insertAdjacentHTML('beforeend', `<label class="lyr" title="Coloured rings on the ground under utilities, pile-cap clash rings and work-status rings"><input type="checkbox" id="ringsOn" ${SHOW_RINGS ? 'checked' : ''}><span class="sw" style="background:none;border:2px solid #16A34A;border-radius:50%"></span>Ground rings (status / clash)</label>`);
+$('ringsOn').onchange = e => { SHOW_RINGS = e.target.checked; applyFilters(); };
+$('allOn').onclick = e => { e.preventDefault(); Object.values(byType).forEach(t => t.on = true); applyFilters(); };
+$('allOff').onclick = e => { e.preventDefault(); Object.values(byType).forEach(t => t.on = false); applyFilters(); };
+$('scale').oninput = e => { symScale = +e.target.value; $('scaleV').textContent = symScale + '×'; applyFilters(); };
+$('rowSeg').querySelectorAll('button').forEach(b => b.onclick = () => { $('rowSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); rowFilter = b.dataset.v; applyFilters(); });
+function renderZones() {
+  const V = visibleUtil();
+  const rows = Object.entries(ZONES).map(([z, n]) => {
+    const u = V.filter(x => x.z === z);
+    return `<tr data-z="${z}"><td>${z}. ${n}</td><td class="num">${u.filter(x => !x.k.startsWith('tree')).length}</td><td class="num">${u.filter(x => x.k.startsWith('tree')).length}</td><td class="num">${u.filter(x => x.row).length}</td></tr>`;
+  }).join('');
+  $('zt').innerHTML = `<thead><tr><th>Zone</th><th>Struct.</th><th>Trees</th><th>In ROW</th></tr></thead><tbody>${rows}</tbody>`;
+  $('zt').querySelectorAll('tbody tr').forEach(r => r.onclick = () => flyZone(r.dataset.z));
+}
+$('flags').innerHTML = [
+  (() => { const r = D.summary.reconciliation || {}, t = r.total_completed || r.total_completed_23 || {}, w = r.work_front || {}; return `Table <b>TOTAL COMPLETED ${t.table ?? '–'}</b> = ${t.extracted ?? '–'} legend-green piles (${t.match === false ? '<b>does not match</b>' : 'matches'}).` + (w.table != null ? ` <b>WORK FRONT ${w.table}</b> = ${w.pdm_piers} PDM piers × 3 piles.` : ''); })(),
+  `${D.summary.reconciliation.red_piles_near_pipeline?.within_1m ?? '–'} of ${D.summary.reconciliation.red_piles_near_pipeline?.red_total ?? '–'} blocked piles lie within 1 m of the BWSSB pipeline.`,
+  `Stacked duplicate symbols removed: ${Object.entries(D.summary.duplicatesRemoved).map(([k, v]) => `${k} ${v}`).join(', ')}.`,
+  'Drain, boundary wall, railway and fencing layers exist only in an un-inserted block – not plotted.',
+  `Foundations drawn: <b>${(D.foundations||[]).length}</b> caps / <b>${(D.foundations||[]).reduce((a, f) => a + f.piles.length, 0)}</b> piles. PDM2–PDM6 are multi-column piers (caps -A/-B/-C on one cross line).`,
+  `No pile group in the drawing for: <b>${(D.noFoundation||[]).join(', ') || '–'}</b>.`,
+  'Piles are drawn as short 4 m stubs for readability; status = coloured disc on the cap. Pillars are small markers (0.5 m × 2.5 m) only to show where a pier is – not to scale.',
+  '32 trees carry an orange tag not explained by any legend; confirm meaning with survey.',
+].map(t => `<p class="flag">${t}</p>`).join('');
+
+// search
+function findResults() {
+  const q = $('q').value.trim().toLowerCase();
+  if (!q) { $('res').innerHTML = '<div style="color:var(--mut);cursor:default">Type to search ' + D.util.length + ' utilities</div>'; return; }
+  const hits = D.util.filter(u => (TYPES[u.k].name + ' ' + (u.no ? 'tree ' + u.no : '') + ' ' + u.pier + ' ' + u.h).toLowerCase().includes(q) || (u.no && u.no.toLowerCase() === q)).slice(0, 60);
+  $('res').innerHTML = hits.length ? hits.map(u => `<div data-i="${D.util.indexOf(u)}"><span class="sw" style="background:${TYPES[u.k].col}"></span>${esc(TYPES[u.k].name)}${u.no ? ' ' + esc(u.no) : ''}<small>${esc(u.pier)} · Z${u.z}</small></div>`).join('') : '<div style="color:var(--mut)">No match</div>';
+  $('res').querySelectorAll('[data-i]').forEach(r => r.onclick = () => select(D.util[+r.dataset.i], true));
+}
+$('q').oninput = findResults;
+
+// legend
+$('legend').innerHTML = Object.values(PILE).filter((_, i) => i !== 3).map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')
+  + `<span><i class="ln" style="background:#1D4ED8"></i>BWSSB pipeline</span><span><i style="background:#8C9097;border-radius:2px"></i>Existing road</span><span><i style="background:#C77DFF;border-radius:2px"></i>Proposed ROW corridor</span><span><i style="border:2px solid #DC2626;background:#fff"></i>Clash with pile cap</span>`;
+
+// ------------------------------------------------------------------ selection / info panel
+// UTM zone 43N (EPSG:32643) -> WGS84 lat/lon (Krüger series, sub-mm accuracy)
+function utmToLatLon(E, N, zone = 43) {
+  const a = 6378137, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+  const x = E - 500000, y = N, M = y / k0;
+  const mu = M / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256));
+  const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+  const p1 = mu + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + (21 * e1 * e1 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu) + (151 * e1 ** 3 / 96) * Math.sin(6 * mu) + (1097 * e1 ** 4 / 512) * Math.sin(8 * mu);
+  const C1 = ep2 * Math.cos(p1) ** 2, T1 = Math.tan(p1) ** 2, N1 = a / Math.sqrt(1 - e2 * Math.sin(p1) ** 2), R1 = a * (1 - e2) / (1 - e2 * Math.sin(p1) ** 2) ** 1.5, D = x / (N1 * k0);
+  const lat = p1 - (N1 * Math.tan(p1) / R1) * (D * D / 2 - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * D ** 4 / 24 + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * D ** 6 / 720);
+  const lon = (D - (1 + 2 * T1 + C1) * D ** 3 / 6 + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * D ** 5 / 120) / Math.cos(p1);
+  return [lat * 180 / Math.PI, (zone - 1) * 6 - 180 + 3 + lon * 180 / Math.PI];
+}
+const toUTM = (lx, ly) => [lx + D.meta.origin[0], ly + D.meta.origin[1]];
+function latLonToUTM(lat, lon, zone = 43) {
+  const a = 6378137, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+  const phi = lat * Math.PI / 180, lam = lon * Math.PI / 180, lam0 = ((zone - 1) * 6 - 180 + 3) * Math.PI / 180;
+  const Nn = a / Math.sqrt(1 - e2 * Math.sin(phi) ** 2), T = Math.tan(phi) ** 2, C = ep2 * Math.cos(phi) ** 2, A = Math.cos(phi) * (lam - lam0);
+  const M = a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256) * phi - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 ** 3 / 1024) * Math.sin(2 * phi) + (15 * e2 * e2 / 256 + 45 * e2 ** 3 / 1024) * Math.sin(4 * phi) - (35 * e2 ** 3 / 3072) * Math.sin(6 * phi));
+  const E = 500000 + k0 * Nn * (A + (1 - T + C) * A ** 3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A ** 5 / 120);
+  const N = k0 * (M + Nn * Math.tan(phi) * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * A ** 4 / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A ** 6 / 720));
+  return [E, N];
+}
+const gmaps = (lat, lon) => `https://www.google.com/maps?q=${lat.toFixed(7)},${lon.toFixed(7)}`;
+function locHTML(E, N) {
+  const [lat, lon] = utmToLatLon(E, N);
+  return `<dt>UTM 43N</dt><dd class="num">E ${E.toFixed(3)}<br>N ${N.toFixed(3)}</dd>
+    <dt>Lat / Lon</dt><dd class="num">${lat.toFixed(7)}, ${lon.toFixed(7)}</dd>
+    <dt>Google Maps</dt><dd><a class="gbtn pri" href="${gmaps(lat, lon)}" target="_blank" rel="noopener">Open in Google Maps ↗</a><br>
+      <a class="gbtn" href="https://www.google.com/maps/@?api=1&map_action=map&center=${lat.toFixed(7)},${lon.toFixed(7)}&zoom=20&basemap=satellite" target="_blank" rel="noopener">Satellite</a><a class="gbtn" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat.toFixed(7)},${lon.toFixed(7)}" target="_blank" rel="noopener">Street View</a><a class="gbtn" href="https://www.google.com/maps/dir/?api=1&destination=${lat.toFixed(7)},${lon.toFixed(7)}" target="_blank" rel="noopener">Directions</a><br>
+      <a href="#" data-copy="${lat.toFixed(7)}, ${lon.toFixed(7)}">Copy lat, lon</a> · <a href="#" data-copy="E ${E.toFixed(2)}  N ${N.toFixed(2)} (UTM 43N)">Copy UTM</a></dd>`;
+}
+function wireCopy() { $('info').querySelectorAll('[data-copy]').forEach(a => a.onclick = e => { e.preventDefault(); navigator.clipboard?.writeText(a.dataset.copy); a.textContent = 'Copied'; }); }
+const fmtEN = u => { const e = u.p[0] + D.meta.origin[0], n = u.p[1] + D.meta.origin[1]; return `E ${e.toFixed(2)}<br>N ${n.toFixed(2)}`; };
+function action(u) {
+  if (u.clash) return ['bad', `Conflicts with pile cap at ${u.pier} – shift before foundation work`];
+  if (u.row) return [u.k.startsWith('tree') ? 'warn' : 'bad', u.k.startsWith('tree') ? 'Inside proposed ROW – tree removal / transplant permission needed' : 'Inside proposed ROW – shift before construction'];
+  return ['ok', 'Outside proposed ROW – retain, protect during works'];
+}
+function select(u, fly) {
+  const [cls, txt] = action(u);
+  $('info').innerHTML = `<div class="hd"><span class="sw" style="width:12px;height:12px;border-radius:50%;background:${TYPES[u.k].col}"></span><b>${esc(TYPES[u.k].name)}${u.no ? ' no. ' + esc(u.no) : ''}</b><button class="x" aria-label="Close">×</button></div>
+    <dl><dt>Zone</dt><dd>${u.z}. ${esc(D.meta.zones[u.z])}</dd>
+    <dt>Proposed ROW</dt><dd>${u.row ? '<b>Inside</b>' : 'Outside'}</dd>
+    <dt>Nearest pier</dt><dd>${esc(u.pier)} · ${u.d} m</dd>
+    <dt>Pile-cap clash</dt><dd>${u.clash ? '<b style="color:var(--bad)">Yes (≤ 1 m)</b>' : 'No'}</dd>
+    ${locHTML(...toUTM(u.p[0], u.p[1]))}
+    <dt>DXF block / layer</dt><dd>${esc(u.b)}</dd>
+    <dt>DXF handle</dt><dd class="num">${esc(u.h)}</dd></dl>
+    <div class="act ${cls}">${esc(txt)}</div>`;
+  if (window.__statusHTML) $('info').querySelector('dl').insertAdjacentHTML('afterbegin', window.__statusHTML(u));
+  $('info').classList.add('show'); wireCopy(); pin.visible = false;
+  $('info').querySelector('[data-rep]')?.addEventListener('click', () => window.__openReport([u]));
+  $('info').querySelector('.x').onclick = () => { $('info').classList.remove('show'); selRing.visible = false; };
+  selRing.position.set(u.p[0], 0.25, -u.p[1]); selRing.scale.setScalar(Math.max(1, effScale * 0.8)); selRing.visible = true;
+  if (fly) flyTo(new THREE.Vector3(u.p[0], 0, -u.p[1]), 90);
+}
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+function pick(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const objs = Object.values(byType).flatMap(t => t.on ? [t.mesh, t.ring] : []);
+  const hit = ray.intersectObjects(objs, false)[0];
+  return hit ? hit.object.userData.items[hit.instanceId] : null;
+}
+const pin = new THREE.Group();
+pin.add(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 6, 8).translate(0, 3, 0), new THREE.MeshBasicMaterial({ color: '#111' })));
+pin.add(new THREE.Mesh(new THREE.SphereGeometry(1.1, 16, 12).translate(0, 6.6, 0), new THREE.MeshBasicMaterial({ color: '#FFC400' })));
+pin.visible = false; scene.add(pin);
+const gPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+function groundAt(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera); const v = new THREE.Vector3(); return ray.ray.intersectPlane(gPlane, v) ? v : null;
+}
+function showPoint(v, title = 'Selected location', extra = '') {
+  const [E, N] = toUTM(v.x, -v.z);
+  const near = D.util.map(u => [u, Math.hypot(u.p[0] - v.x, u.p[1] + v.z)]).sort((a, b) => a[1] - b[1])[0];
+  $('info').innerHTML = `<div class="hd"><span class="sw" style="width:12px;height:12px;border-radius:50%;background:#FFC400"></span><b>${esc(title)}</b><button class="x" aria-label="Close">×</button></div>
+    <dl>${extra}${locHTML(E, N)}
+    <dt>Nearest utility</dt><dd>${near ? `${esc(TYPES[near[0].k].name)}${near[0].no ? ' ' + esc(near[0].no) : ''} · ${near[1].toFixed(1)} m` : '–'}</dd></dl>`;
+  $('info').classList.add('show'); wireCopy(); selRing.visible = false;
+  $('info').querySelector('.x').onclick = () => { $('info').classList.remove('show'); pin.visible = false; };
+  pin.position.set(v.x, 0, v.z); pin.scale.setScalar(Math.max(1, effScale * 0.8)); pin.visible = true;
+}
+function pickFound(ev) {           // pier column / pile cap / pile disc -> its coordinates
+  const vis = colliders.filter(o => { let p = o; while (p) { if (!p.visible) return false; p = p.parent; } return true; });
+  const h = ray.intersectObjects(vis, false)[0]; if (!h) return false;     // ray already set by pick()
+  const f = h.object.userData.found, c = f.colP || f.c, st = {};
+  for (const p of f.piles) st[p.s] = (st[p.s] || 0) + 1;
+  const extra = `<dt>Piles</dt><dd>${f.piles.length || '–'}${f.piles.length ? ' · ' + Object.entries(st).map(([k, n]) => `${n} ${esc((PILE[k] || [, k])[1])}`).join(', ') : ''}</dd>${f.col ? `<dt>Column</dt><dd>Ø ${f.col} m (drawn)</dd>` : ''}`;
+  showPoint(new THREE.Vector3(c[0], 0, -c[1]), (f.n || 'Pier') + ' – pier / pile cap', extra); return true;
+}
+function gotoCoords() {
+  const raw = $('gotoIn').value.trim();
+  const m = raw.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || raw.match(/[?&](?:q|query|ll|center|destination|viewpoint)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/);
+  const nums = m ? [+m[1], +m[2]] : (raw.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+  if (nums.length < 2) { $('gotoIn').style.borderColor = 'var(--bad)'; return; }
+  const [E, N] = Math.abs(nums[0]) <= 90 && Math.abs(nums[1]) <= 180 ? latLonToUTM(nums[0], nums[1]) : nums;
+  const x = E - D.meta.origin[0], y = N - D.meta.origin[1];
+  $('gotoIn').style.borderColor = '';
+  if (Math.hypot(x, y) > 6000) { $('gotoIn').style.borderColor = 'var(--bad)'; $('gotoIn').value = 'Outside this project (' + (Math.hypot(x, y) / 1000).toFixed(1) + ' km away)'; return; }
+  const v = new THREE.Vector3(x, 0, -y); showPoint(v); flyTo(v, 80);
+}
+$('gotoBtn').onclick = gotoCoords;
+{ const g = new URLSearchParams(location.search).get('goto'); if (g) setTimeout(() => { $('gotoIn').value = g; gotoCoords(); }, 300); } $('gotoIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') gotoCoords(); });
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) { const u = pick(e); if (u) select(u, false); else if (window.__pickProg && window.__pickProg(e)) {} else if (!pickFound(e)) { const g = groundAt(e); if (g) showPoint(g); } } });
+renderer.domElement.addEventListener('pointermove', e => {
+  { const g = groundAt(e); if (g) { const [E, N] = toUTM(g.x, -g.z), [la, lo] = utmToLatLon(E, N); $('coord').textContent = `UTM 43N  E ${E.toFixed(2)}  N ${N.toFixed(2)}   ·   ${la.toFixed(6)}, ${lo.toFixed(6)}`; } }
+  const u = pick(e), tip = $('tip');
+  if (u) { const r = stage.getBoundingClientRect(); tip.style.display = 'block'; tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; tip.textContent = TYPES[u.k].name + (u.no ? ' ' + u.no : '') + ' · ' + (u.row ? 'inside ROW' : 'outside ROW'); renderer.domElement.style.cursor = 'pointer'; }
+  else { tip.style.display = 'none'; renderer.domElement.style.cursor = ''; }
+});
+
+// ------------------------------------------------------------------ website: the utility corridor in full 3D
+// The buildings along the corridor (OpenStreetMap, the same set and colours as the existing-road twin), overhead
+// lines strung pole to pole, solid ground by default and an oblique opening view. The drawing's own models
+// (poles, transformers, trees, boards, piles, pile caps, pipeline) are unchanged.
+{
+  const ER = await fetch('/twin3d/projects/existing-road-3d/existing_road.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  if (ER && ER.buildings && ER.meta && ER.meta.origin[0] === D.meta.origin[0] && ER.meta.origin[1] === D.meta.origin[1]) {
+    const PAL = ['#f4f5f7', '#eceef2', '#e6e9ee', '#f1f1ee', '#e9ecf0', '#f6f6f4', '#e3e7ec', '#eef0f3'];
+    // keep the corridor clear: no building on the proposed road
+    const inPoly = (x, y, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+    const rows = (D.roadPolys || []).map(r => r.outer);
+    const byC = PAL.map(() => []), roofs = [];
+    for (const b of ER.buildings) {
+      const c = b.p.reduce((a, p) => [a[0] + p[0] / b.p.length, a[1] + p[1] / b.p.length], [0, 0]);
+      if (rows.some(r => inPoly(c[0], c[1], r))) continue;
+      const g = new THREE.ExtrudeGeometry(new THREE.Shape(b.p.map(p => new THREE.Vector2(p[0], p[1]))), { depth: b.h, bevelEnabled: false });
+      g.rotateX(-Math.PI / 2); g.deleteAttribute('uv'); byC[b.c % PAL.length].push(g.index ? g.toNonIndexed() : g);
+    }
+    byC.forEach((gs, i) => { if (!gs.length) return; const m = new THREE.Mesh(mergeGeometries(gs), new THREE.MeshLambertMaterial({ color: PAL[i] })); m.castShadow = m.receiveShadow = true; group('city').add(m); });
+  }
+  // overhead lines: each electric pole strung to its nearest neighbours (within 55 m), three conductors with sag
+  const poles = D.util.filter(u => u.k === 'ep' || u.k === 'ep_s' || u.k === 'tr');
+  const seen = new Set(), wpos = [];
+  for (let i = 0; i < poles.length; i++) {
+    const p = poles[i].p;
+    const near = poles.map((q, j) => [j, Math.hypot(q.p[0] - p[0], q.p[1] - p[1])]).filter(([j, d]) => j !== i && d > 4 && d < 55).sort((a, b) => a[1] - b[1]).slice(0, 2);
+    for (const [j, d] of near) {
+      const key = i < j ? i + ':' + j : j + ':' + i; if (seen.has(key)) continue; seen.add(key);
+      const q = poles[j].p, ux = (q[0] - p[0]) / d, uy = (q[1] - p[1]) / d, nx = -uy, ny = ux;
+      for (const off of [-0.9, 0, 0.9]) {
+        let prev = null;
+        for (let k = 0; k <= 10; k++) {
+          const t = k / 10, sag = Math.sin(Math.PI * t) * d * 0.014;
+          const v = new THREE.Vector3(p[0] + (q[0] - p[0]) * t + nx * off, 8.6 - sag, -(p[1] + (q[1] - p[1]) * t + ny * off));
+          if (prev) wpos.push(prev.x, prev.y, prev.z, v.x, v.y, v.z); prev = v;
+        }
+      }
+    }
+  }
+  if (wpos.length) { const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wpos, 3)); group('wires').add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: '#2b2b2b' }))); }
+  // the models cast shadows, so the scene reads in depth
+  for (const t of Object.values(byType)) t.mesh.castShadow = true;
+  sun.shadow.camera.left = sun.shadow.camera.bottom = -260; sun.shadow.camera.right = sun.shadow.camera.top = 260; sun.shadow.camera.far = 900; sun.shadow.mapSize.set(4096, 4096); sun.shadow.camera.updateProjectionMatrix();
+}
+
+// ------------------------------------------------------------------ camera helpers
+let anim = null;
+function flyTo(target, dist, pitch = 0.9, yaw = -0.6) {
+  const to = target.clone().add(new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(dist));
+  anim = { t0: performance.now(), p0: camera.position.clone(), c0: controls.target.clone(), p1: to, c1: target.clone() };
+}
+function bounds(pts) { const b = new THREE.Box3(); pts.forEach(p => b.expandByPoint(new THREE.Vector3(p[0], 0, -p[1]))); return b; }
+const allBox = bounds(D.roadPolys && D.roadPolys.length ? D.roadPolys.flatMap(r => r.outer) : D.roads.flatMap(r => r.pts));
+function fitBox(b, pitch = 0.9) { const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()); flyTo(c, Math.max(s.x, s.z) * 0.95 + 80, pitch); }
+function flyZone(z) { const u = D.util.filter(x => x.z === z); if (u.length) fitBox(bounds(u.map(x => x.p)), 0.85); }
+$('fitBtn').onclick = () => fitBox(allBox);
+let ug = true;
+function setUG(v) { ug = v; $('ugBtn').classList.toggle('on', v);
+  ground.material.opacity = v ? 0.55 : 1; ground.material.depthWrite = !v; ROAD.opacity = v ? 0.62 : 1; ROAD.depthWrite = !v;
+  ground.material.needsUpdate = ROAD.needsUpdate = true; controls.maxPolarAngle = v ? Math.PI * 0.62 : Math.PI * 0.495; }
+$('ugBtn').onclick = () => setUG(!ug); setUG(false);   // website: solid ground first, underground on request
+$('topBtn').onclick = () => { const c = allBox.getCenter(new THREE.Vector3()), s = allBox.getSize(new THREE.Vector3()); anim = { t0: performance.now(), p0: camera.position.clone(), c0: controls.target.clone(), p1: c.clone().add(new THREE.Vector3(0, Math.max(s.x, s.z) * 1.15, 0.01)), c1: c }; };
+$('zoneBtns').innerHTML = Object.entries(ZONES).map(([z, n]) => `<button class="btn" data-z="${z}">${n}</button>`).join('');
+$('zoneBtns').querySelectorAll('button').forEach(b => b.onclick = () => flyZone(b.dataset.z));
+
+// ------------------------------------------------------------------ loop
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+{ const c = allBox.getCenter(new THREE.Vector3()), s = allBox.getSize(new THREE.Vector3()); controls.target.copy(c); camera.position.copy(c).add(new THREE.Vector3(-0.45, 0.8, 0.6).normalize().multiplyScalar(Math.max(s.x, s.z) * 0.75)); }
+// website: open on an oblique bird's-eye view of the rotary (poles, wires, trees, pile caps and buildings in depth),
+// with the sun and its shadows centred there; ?view=top looks straight down, ?zone=1..4 opens on a stretch
+{
+  const q = new URLSearchParams(location.search), rc = D.rotary && D.rotary.c ? D.rotary.c : [0, 0];
+  const t = new THREE.Vector3(rc[0], 0, -rc[1]);
+  sun.position.set(t.x - 90, 160, t.z + 70); sun.target.position.copy(t); sun.target.updateMatrixWorld();
+  if (q.get('view') === 'top') { controls.target.copy(t); camera.position.set(t.x, 520, t.z + 1); }
+  else if (q.get('zone')) { const u = D.util.filter(x => x.z === q.get('zone')); if (u.length) { const b = bounds(u.map(x => x.p)), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), r = Math.max(s.x, s.z) * 0.6 + 60; controls.target.copy(c); camera.position.copy(c).add(new THREE.Vector3(-0.55, 0.55, 0.62).normalize().multiplyScalar(r)); } }
+  else { controls.target.copy(t); camera.position.set(t.x - 150, 95, t.z + 175); }
+  controls.update();
+}
+
+renderKPIs(); applyFilters(); findResults();
+{ const at = new URLSearchParams(location.search).get('at'); const pr = at && D.piers.find(x => x.n.toLowerCase() === at.toLowerCase());
+  if (pr) { const t = new THREE.Vector3(pr.p[0], -2, -pr.p[1]); controls.target.copy(t); camera.position.copy(t).add(new THREE.Vector3(-30, 22, 38)); } }
+setLoad('Building roads, piers and utilities…', 55);
+
+// ------------------------------------------------------------------ keyboard: arrows/WASD pan, Shift+arrows or Q/E/R/F rotate & tilt, +/- zoom
+const keys = new Set();
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  const k = e.key.toLowerCase();
+  if (['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d','q','e','r','f','+','=','-','_','pageup','pagedown'].includes(k)) { keys.add(k); e.preventDefault(); anim = null; }
+  if (k === 'home') fitBox(allBox);
+  if (k === 't') $('topBtn').click();
+  if (k === 'u') setUG(!ug);
+});
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+addEventListener('blur', () => keys.clear());
+renderer.domElement.addEventListener('dblclick', e => { const r = renderer.domElement.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(mouse, camera); const h = ray.intersectObject(ground)[0]; if (h) flyTo(h.point, Math.max(40, camera.position.distanceTo(controls.target) * 0.4)); });
+const _off = new THREE.Vector3(), _sph = new THREE.Spherical(), _fw = new THREE.Vector3(), _rt = new THREE.Vector3();
+function keyStep(dt) {
+  if (!keys.size) return;
+  const dist = camera.position.distanceTo(controls.target), sh = keys.has('shift');
+  _off.copy(camera.position).sub(controls.target); _sph.setFromVector3(_off);
+  const up = keys.has('arrowup') || keys.has('w'), dn = keys.has('arrowdown') || keys.has('s'), lf = keys.has('arrowleft') || keys.has('a'), rg = keys.has('arrowright') || keys.has('d');
+  let rot = (keys.has('q') ? 1 : 0) - (keys.has('e') ? 1 : 0), tilt = (keys.has('f') ? 1 : 0) - (keys.has('r') ? 1 : 0);
+  let fwd = 0, side = 0;
+  if (shiftHeld) { rot += (lf ? 1 : 0) - (rg ? 1 : 0); tilt += (dn ? 1 : 0) - (up ? 1 : 0); }
+  else { fwd = (up ? 1 : 0) - (dn ? 1 : 0); side = (rg ? 1 : 0) - (lf ? 1 : 0); }
+  if (fwd || side) {
+    camera.getWorldDirection(_fw); _fw.y = 0; _fw.normalize(); _rt.crossVectors(_fw, camera.up).normalize();
+    const sp = Math.max(8, dist * 0.9) * dt;
+    const mv = _fw.multiplyScalar(fwd * sp).add(_rt.multiplyScalar(side * sp));
+    camera.position.add(mv); controls.target.add(mv); _off.copy(camera.position).sub(controls.target); _sph.setFromVector3(_off);
+  }
+  _sph.theta += rot * 1.4 * dt; _sph.phi = THREE.MathUtils.clamp(_sph.phi + tilt * 1.0 * dt, 0.02, controls.maxPolarAngle);
+  const z = (keys.has('+') || keys.has('=') || keys.has('pageup') ? 1 : 0) - (keys.has('-') || keys.has('_') || keys.has('pagedown') ? 1 : 0);
+  if (z) _sph.radius = THREE.MathUtils.clamp(_sph.radius * Math.pow(0.25, z * dt), controls.minDistance, controls.maxDistance);
+  camera.position.copy(controls.target).add(_off.setFromSpherical(_sph));
+}
+let shiftHeld = false;
+addEventListener('keydown', e => shiftHeld = e.shiftKey); addEventListener('keyup', e => shiftHeld = e.shiftKey);
+let lastT = performance.now();
+const cmp = $('cmp'), tmpV = new THREE.Vector3();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; keyStep(dt);
+  if (anim) {
+    const k = Math.min(1, (now - anim.t0) / 900), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.c0, anim.c1, e); if (k >= 1) anim = null;
+  }
+  controls.update();
+  const dist = camera.position.distanceTo(controls.target);
+  { const e = Math.round(Math.max(1, symScale * Math.min(1, dist / 350)) * 4) / 4; if (e !== effScale) { effScale = e; applyFilters(); } }
+  for (const s of pierLabels) s.visible = dist < 700;
+  sun.target.position.copy(controls.target); sun.position.copy(controls.target).add(new THREE.Vector3(-60, 110, 50));
+  for (const s of footLabels) s.visible = dist < 450;
+  for (const s of footLabels) { const k = Math.min(2.5, Math.max(0.6, dist / 120)); s.scale.set(s.userData.w0 * k, 1.6 * k, 1); }
+  for (const s of pierLabels) s.scale.set(s.userData.w0 * Math.min(1, Math.max(0.25, dist / 300)), 4 * Math.min(1, Math.max(0.25, dist / 300)), 1);
+  halo.material.opacity = 0.55 + 0.4 * Math.sin(now / 300);
+  if (window.__progTick) window.__progTick(now, dist);
+  camera.getWorldDirection(tmpV); cmp.style.transform = `rotate(${Math.atan2(tmpV.x, -tmpV.z) * -180 / Math.PI}deg)`;
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(loop);
+// ================================================================== SITE PROGRESS: obstacle clearance (daily reports, live)
+// Each report says what happened to which obstacle. The 3D shows the result:
+//   cut / removed -> completely gone (tree incl. stump & roots grubbed out, pole pit backfilled): only a levelled earth patch
+//   shifted / transplanted -> old spot backfilled, the item stands at its new spot OUTSIDE the ROW boundary + arrow + green ring
+//   started -> obstacle still there, amber pulsing ring + safety cones      blocked -> red pulsing ring + "on hold" tag
+const byH = Object.fromEntries(D.util.map(u => [u.h, u]));
+const ROWP = (D.roadPolys || []).map(r => r.outer);
+const inROW = (x, y) => ROWP.some(ring => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = ring[i], [e, f] = ring[j]; if ((b > y) !== (f > y) && x < (e - a) * (y - b) / (f - b) + a) c = !c; } return c; });
+async function suggestSpot(it) { const r = await fetch(`/api/projects/${encodeURIComponent(pid)}/relocate/${encodeURIComponent(it.u.h)}`); if (r.ok) it.to = (await r.json()).to; }
+const ACT = { cut: ['Cut', 'done'], transplanted: ['Transplanted', 'done'], shifted: ['Shifted', 'done'], removed: ['Removed', 'done'], started: ['Work started', 'prog'], blocked: ['On hold', 'blk'] };
+const actsFor = u => u.k.startsWith('tree') ? ['cut', 'transplanted', 'started', 'blocked'] : ['shifted', 'removed', 'started', 'blocked'];
+const fmtD = d => new Date(d + 'T00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+const itemName = u => `${TYPES[u.k].name}${u.no ? ' ' + u.no : ''}`;
+let OBS = { reports: [] }, DATES = [], asIdx = 0;
+function replay() {
+  const lim = DATES[asIdx]; ST = {};
+  for (const r of OBS.reports) { if (lim && r.date > lim) continue;
+    for (const it of r.items) { const prev = ST[it.h]; ST[it.h] = { ...it, date: r.date, author: r.author, rid: r.id, hist: [...(prev?.hist || []), { d: r.date, a: it.action, by: r.author, note: it.note }] }; } }
+}
+// ---------- 3D overlays
+const progG = new THREE.Group(); scene.add(progG);
+const geoCache = {}; const G = k => geoCache[k] || (geoCache[k] = mergeGeometries(MODELS[k]()));
+const ghostMat = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: 0.22, depthWrite: false });
+const STUMP = mergeGeometries([part(cyl(0.38, 0.45, 0.7, 12), '#6B4A2E', 0, 0.35), part(cyl(0.36, 0.36, 0.04, 12), '#D9B98C', 0, 0.72)]);
+const LOG = mergeGeometries([part(cyl(0.22, 0.3, 3.4, 8), '#6B4A2E', 0, 0.3, 0, 0, Math.PI / 2), part(sph(0.9), '#6E8F4E', 2.1, 0.7), part(sph(0.7), '#7FA05A', 2.6, 0.5, 0.5)]);
+const PATCH = new THREE.CircleGeometry(1.6, 24).rotateX(-Math.PI / 2).translate(0, 0.07, 0);
+const PATCHM = new THREE.MeshLambertMaterial({ color: '#B59A74', transparent: true, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -2 });
+const CONE = mergeGeometries([part(new THREE.ConeGeometry(0.22, 0.7, 10), '#F97316', 0, 0.35), part(cyl(0.16, 0.19, 0.12, 10), '#FFFFFF', 0, 0.38), part(box(0.5, 0.05, 0.5), '#222', 0, 0.025)]);
+const ringM = c => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, transparent: true, opacity: 0.9 });
+const RM = { done: ringM('#16A34A'), prog: ringM('#F59E0B'), blk: ringM('#DC2626') };
+const HOLEM = new THREE.MeshBasicMaterial({ color: '#4A3626' });
+const arrowM = new THREE.LineDashedMaterial({ color: '#16A34A', dashSize: 1.2, gapSize: 0.8 });
+const progLabels = [], pulses = [];
+function addM(geo, mat, x, y, z, s, u, ry = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.setScalar(s); m.rotation.y = ry; m.userData.u = u; progG.add(m); return m; }
+function tag(text, bg, x, z, h) { const s = label(text, 1.4, bg, '#fff'); s.userData.w0 = s.scale.x; s.position.set(x, h, z); progG.add(s); progLabels.push(s); }
+function buildProg() {
+  progG.clear(); progLabels.length = 0; pulses.length = 0;
+  if (VIEW !== 'now') return;
+  const s = effScale, rs = Math.max(1, effScale * 0.8);
+  for (const [h, st] of Object.entries(ST)) {
+    const u = byH[h]; if (!u || !byType[u.k]?.on || !passes(u)) continue;
+    const x = u.p[0], z = -u.p[1], kind = ACT[st.action][1], ry = (u.p[0] * 7.3) % Math.PI;
+    if (kind === 'done') addM(PATCH, PATCHM, x, 0, z, u.k.startsWith('tree') ? Math.max(1, s * 0.8) : Math.max(0.7, s * 0.5), u);   // backfilled & levelled
+    if (st.to) {
+      const nx = st.to[0], nz = -st.to[1];
+      addM(G(u.k), modelMat, nx, 0, nz, s, u, ry);
+      if (SHOW_RINGS) addM(ringGeo, RM.done, nx, 0, nz, 1, u).scale.set(rs, 1, rs);
+      const pts = [new THREE.Vector3(x, 0.4, z), new THREE.Vector3(nx, 0.4, nz)], L = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), arrowM); L.computeLineDistances(); progG.add(L);
+      const dir = pts[1].clone().sub(pts[0]), head = new THREE.Mesh(new THREE.ConeGeometry(0.45 * rs, 1.3 * rs, 10), new THREE.MeshBasicMaterial({ color: '#16A34A' }));
+      head.position.copy(pts[1]).addScaledVector(dir.clone().normalize(), -2.4 * rs); head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize()); progG.add(head);
+    }
+    if (st.action === 'started') for (const [a, b] of [[1.6, 0.4], [-1.2, 1.3], [0.3, -1.7]]) addM(CONE, modelMat, x + a * rs, 0, z + b * rs, Math.min(2, rs), u);
+    if (kind !== 'done' && SHOW_RINGS) { const ring = addM(ringGeo, RM[kind], x, 0.02, z, 1, u); ring.scale.set(rs * 1.25, 1, rs * 1.25); pulses.push(ring); }
+    tag(`${kind === 'done' ? '✓' : kind === 'blk' ? '⚠' : '⛏'} ${ACT[st.action][0]}${st.to ? ' – outside ROW' : ''} · ${fmtD(st.date)}`, kind === 'done' ? 'rgba(22,101,52,.92)' : kind === 'blk' ? 'rgba(185,28,28,.92)' : 'rgba(180,83,9,.92)', st.to ? st.to[0] : x, st.to ? -st.to[1] : z, 7 * Math.min(1.6, s / 1.5) + 3);
+  }
+}
+window.__progBuild = () => { buildProg(); if (typeof buildPipeProg === 'function') { pipeBuiltFor = -1; buildPipeProg(); } };
+window.__progTick = (now, dist) => {
+  const k = 0.55 + 0.4 * Math.sin(now / 260); RM.prog.opacity = RM.blk.opacity = k;
+  for (const sp of progLabels) { sp.visible = dist < 320; const f = Math.min(2.2, Math.max(0.5, dist / 120)); sp.scale.set(sp.userData.w0 * f, 1.4 * f, 1); }
+};
+window.__pickProg = ev => {
+  if (VIEW !== 'now' || !progG.children.length) return false;
+  const h = ray.intersectObjects(progG.children.filter(o => o.isMesh && o.userData.u), false)[0];   // ray already set by pick()
+  if (!h) return false; select(h.object.userData.u, false); return true;
+};
+window.__statusHTML = u => {
+  const st = ST[u.h], [txt, cls] = st ? ACT[st.action] : [u.row ? 'Not started' : 'No action needed', 'open'];
+  const hist = st ? `<ul class="hist">${st.hist.map(x => `<li>${fmtD(x.d)} – <b>${ACT[x.a][0]}</b> · ${esc(x.by)}${x.note ? ' – ' + esc(x.note) : ''}</li>`).join('')}</ul>` : '';
+  return `<dt>Site status</dt><dd><span class="st ${cls}">${txt}</span>${st?.to ? ' → moved ' + Math.hypot(st.to[0] - u.p[0], st.to[1] - u.p[1]).toFixed(1) + ' m' : ''}${hist}<button class="btn sm" data-rep style="margin-top:5px">Report work on this</button></dd>`;
+};
+// ---------- sidebar: clearance KPIs, timeline, feed
+// ---------- departments (who clears what) + the contractor's schedule (Shedule of Rotary project 4-12-26.xlsx)
+const DEPTS = {
+  tree:   { name: 'Trees – Tree Committee / Forest', short: 'Trees', col: '#2F8F3A', kinds: ['tree', 'tree_o'], sched: [27, 28] },
+  bescom: { name: 'BESCOM – electricity', short: 'BESCOM', col: '#0EA5E9', kinds: ['ep', 'ep_s', 'tr', 'stlp'], sched: [29] },
+  bwssb:  { name: 'BWSSB – water & sewerage', short: 'BWSSB', col: '#1D4ED8', kinds: ['pm'], sched: [30, 31] },
+  other:  { name: 'Police / BBMP / BSNL – boards, signals, telecom', short: 'Others', col: '#64748B', kinds: ['sb', 'nb', 'slp', 'cctv', 'tp'], sched: [] },
+};
+const deptOf = k => Object.keys(DEPTS).find(d => DEPTS[d].kinds.includes(k)) || 'other';
+let SCHED = null, DEPT = 'all';
+const sAct = n => SCHED?.activities.find(a => a.no === n);
+const asOfDate = () => DATES[asIdx] || new Date().toISOString().slice(0, 10);
+const dayDiff = (a, b) => Math.round((new Date(a + 'T00:00') - new Date(b + 'T00:00')) / 864e5);
+function dueTxt(act, frac) {                       // schedule status of an activity on the "as of" date
+  if (!act) return ['', 'wait'];
+  const t = asOfDate();
+  if (frac >= 1) return ['Done', 'ok'];
+  if (t < act.start) return frac > 0 ? [`Started early – ${Math.round(frac * 100)}% before the ${fmtD(act.start)} start`, 'ok'] : [`Starts ${fmtD(act.start)}`, 'wait'];
+  if (t > act.end) return [`Overdue ${dayDiff(t, act.end)} days (due ${fmtD(act.end)})`, 'late'];
+  const exp = Math.min(1, (dayDiff(t, act.start) + 1) / (dayDiff(act.end, act.start) + 1));
+  return [`Due ${fmtD(act.end)} · plan ${Math.round(exp * 100)}% / actual ${Math.round(frac * 100)}%`, frac + 0.05 >= exp ? 'ok' : 'risk'];
+}
+const pipeDone = k => OBS.reports.filter(r => !DATES[asIdx] || r.date <= DATES[asIdx]).reduce((a, r) => a + (r.pipe?.[k] || 0), 0);
+function renderClr() {
+  const obs = D.util.filter(u => u.row); let done = 0, prog = 0, blk = 0;
+  const kind = u => ST[u.h] ? ACT[ST[u.h].action][1] : '';
+  for (const u of obs) { const k = kind(u); if (k === 'done') done++; else if (k === 'prog') prog++; else if (k === 'blk') blk++; }
+  const open = obs.length - done - prog - blk, pc = v => (v / obs.length * 100).toFixed(1) + '%';
+  $('clr').innerHTML = `<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:24px">${Math.round(done / obs.length * 100)}%</b><span style="color:var(--mut);font-size:12px">of ${obs.length} obstacles in the new road cleared${DATES.length ? ' · as of ' + fmtD(DATES[asIdx]) : ''}</span></div>
+    <div class="clr-bar"><i style="width:${pc(done)};background:#16A34A"></i><i style="width:${pc(prog)};background:#F59E0B"></i><i style="width:${pc(blk)};background:#DC2626"></i></div>
+    <div class="clr-n"><div><b style="color:#166534">${done}</b>Cleared</div><div><b style="color:#B45309">${prog}</b>In progress</div><div><b style="color:#B91C1C">${blk}</b>On hold</div><div><b>${open}</b>Not started</div></div>`;
+  // per department
+  const card = (key, title, val, parts, sub, due) => `<div class="dp ${DEPT === key ? 'on' : ''}" data-d="${key}" style="--c:${DEPTS[key].col}"><div class="t"><b>${title}</b><span class="v">${val}</span></div>
+    <div class="bar">${parts.map(([w, c]) => `<i style="width:${(w * 100).toFixed(1)}%;background:${c}"></i>`).join('')}</div><div class="s">${sub}</div>${due ? `<div class="s"><span class="due ${due[1]}">${due[0]}</span></div>` : ''}</div>`;
+  let html = '';
+  for (const [key, dp] of Object.entries(DEPTS)) {
+    if (key === 'bwssb') {
+      const w = pipeDone('water'), sw = pipeDone('sewer'), aw = sAct(30), as = sAct(31), Lw = aw?.qty || D.summary.pipe.inRow, Ls = as?.qty || 0;
+      html += card(key, dp.name, `${Math.round(w)} / ${Lw.toLocaleString('en-IN')} m`, [[Math.min(1, w / Lw), '#1D4ED8']],
+        `Water line laid. Diversion route: ${Math.round(DIV_TOTAL).toLocaleString('en-IN')} m new line, 3 m outside ROW, replacing ${Math.round(DIV.reduce((a, d) => a + d.lenOld, 0)).toLocaleString('en-IN')} m of old pipe inside ROW (${D.summary.pipe.capsCrossed.length} pile caps crossed)`, dueTxt(aw, w / Lw));
+      if (as) html += card(key, 'BWSSB – sewage line', `${Math.round(sw)} / ${Ls.toLocaleString('en-IN')} m`, [[Math.min(1, sw / Ls), '#7C3AED']], 'Sewer line is not in the drawing – tracked by metres only', dueTxt(as, sw / Ls));
+      continue;
+    }
+    const its = obs.filter(u => dp.kinds.includes(u.k)), n = its.length; if (!n) continue;
+    const c = { done: 0, prog: 0, blk: 0 }; its.forEach(u => { const k = kind(u); if (c[k] != null) c[k]++; });
+    const act = dp.sched.length ? sAct(dp.sched[dp.sched.length - 1]) : null;
+    const tc = key === 'tree' && act ? ` · schedule: ${act.qty} trees` : key === 'bescom' && act ? ' · schedule: 1 lot incl. 11 kV line' : '';
+    html += card(key, dp.name, `${c.done} / ${n}`, [[c.done / n, '#16A34A'], [c.prog / n, '#F59E0B'], [c.blk / n, '#DC2626']],
+      `${c.done} cleared · ${c.prog} in progress · ${c.blk} on hold${tc}`, act ? dueTxt(act, c.done / n) : null);
+  }
+  $('depts').innerHTML = html;
+  $('depts').querySelectorAll('.dp').forEach(el => el.onclick = () => setDept(DEPT === el.dataset.d ? 'all' : el.dataset.d));
+  $('cmpBadge').textContent = VIEW === 'now' ? `Site status${DATES.length ? ' · ' + fmtD(DATES[asIdx]) : ''}${DEPT !== 'all' ? ' · ' + DEPTS[DEPT].short : ''} – ${done} cleared, ${prog + blk} in work` : 'Before – as in the drawing (all obstacles)';
+}
+$('deptSeg').innerHTML = [['all', 'All'], ...Object.entries(DEPTS).map(([k, d]) => [k, d.short])].map(([k, n]) => `<button class="btn ${k === 'all' ? 'on' : ''}" data-d="${k}">${n}</button>`).join('');
+$('deptSeg').querySelectorAll('button').forEach(b => b.onclick = () => setDept(b.dataset.d));
+function setDept(d) {                               // show only one department's obstacles in 3D (BWSSB = the pipeline)
+  DEPT = d; $('deptSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
+  for (const [k, t] of Object.entries(byType)) t.on = d === 'all' || DEPTS[d].kinds.includes(k);
+  group('pipe').visible = d === 'all' || d === 'bwssb'; pipeProgG.visible = group('pipe').visible;
+  refresh();
+}
+// ---------- BWSSB pipeline in 3D: the shifted length = old stretch decommissioned (grey) + new line laid 3 m outside the ROW (green)
+const pipeProgG = new THREE.Group(); scene.add(pipeProgG);
+const ROWR = ROWP[0] || [];
+function outsideOf(x, y, off = 3) {               // nearest ROW-boundary point, pushed `off` m outward
+  let best = null, bd = 1e18;
+  for (let i = 1; i < ROWR.length; i++) { const [ax, ay] = ROWR[i - 1], [bx, by] = ROWR[i], dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L2)), px = ax + t * dx, py = ay + t * dy, d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; best = [px, py]; } }
+  const dx = best[0] - x, dy = best[1] - y, L = Math.hypot(dx, dy) || 1; return [best[0] + dx / L * off, best[1] + dy / L * off];
+}
+// D.pipeDiv (tools/pipe_diversion.py): each in-ROW stretch of the old pipe + its new route parallel to the ROW, 3 m outside
+const DIV = D.pipeDiv || [];
+const PIPE_RUNS = DIV.map(d => d.old);
+const DIV_TOTAL = DIV.reduce((a, d) => a + d.lenNew, 0);
+const oldPipeM = new THREE.MeshLambertMaterial({ color: '#9CA3AF', transparent: true, opacity: 0.95 });
+const newPipeM = new THREE.MeshLambertMaterial({ color: '#16A34A', emissive: '#0B5A2A', emissiveIntensity: 0.4 });
+const abandonM = new THREE.LineDashedMaterial({ color: '#6B7280', dashSize: 3, gapSize: 3 });
+const planM = new THREE.LineDashedMaterial({ color: '#16A34A', dashSize: 2, gapSize: 2, transparent: true, opacity: 0.55 });
+const cut = (pts, len) => { const o = [pts[0]]; let acc = 0;               // first `len` metres of a polyline
+  for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i], L = Math.hypot(bx - ax, by - ay);
+    if (acc + L >= len) { const t = (len - acc) / L; o.push([ax + (bx - ax) * t, ay + (by - ay) * t]); return o; } o.push(pts[i]); acc += L; } return o; };
+const plen = pts => pts.reduce((a, p, i) => i ? a + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0, 0);
+function tubeOf(pts, y, r, mat) { if (pts.length < 2 || plen(pts) < 0.5) return; const c = new THREE.CurvePath();
+  for (let i = 1; i < pts.length; i++) c.add(new THREE.LineCurve3(W(pts[i - 1], y), W(pts[i], y)));
+  pipeProgG.add(new THREE.Mesh(new THREE.TubeGeometry(c, Math.max(4, pts.length * 3), r, 10, false), mat)); }
+function surf(pts, mat) { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(q => W(q, 0.12))), mat); l.computeLineDistances(); pipeProgG.add(l); }
+let pipeBuiltFor = -1;
+function buildPipeProg() {
+  const sched = sAct(30)?.qty || DIV_TOTAL, done = VIEW === 'now' ? pipeDone('water') : 0;
+  const key = VIEW + ':' + done; if (key === pipeBuiltFor) return; pipeBuiltFor = key;
+  pipeProgG.clear(); if (VIEW !== 'now' || !DIV.length) return;
+  let left = Math.min(1, done / sched) * DIV_TOTAL;                     // laid length, mapped onto the diversion routes in work order
+  for (const d of DIV) {
+    surf(d.new, planM);                                                   // planned route (pegged on ground)
+    const lay = Math.max(0, Math.min(d.lenNew, left)); left -= lay;
+    if (lay <= 0) continue;
+    const full = lay >= d.lenNew - 0.5;
+    tubeOf(cut(d.new, lay), PIPE_Y, 0.45, newPipeM);                    // new 300 mm line laid
+    surf(cut(d.new, lay), arrowM);
+    if (full) {                                                           // hooked up -> old stretch inside ROW decommissioned
+      tubeOf(d.old, PIPE_Y, 0.52, oldPipeM);
+      { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(d.old.map(q => W(q, 0.14))), abandonM); l.computeLineDistances(); pipeProgG.add(l); }
+      const m = d.new[Math.floor(d.new.length / 2)];
+      tag(`✓ BWSSB new line ${Math.round(d.lenNew)} m – 3 m outside ROW · old ${Math.round(d.lenOld)} m abandoned`, 'rgba(29,78,216,.92)', m[0], -m[1], 4);
+    } else {                                                              // work front
+      const e = cut(d.new, lay).at(-1); addM(CONE, modelMat, e[0], 0, -e[1], 2.2, null);
+      tag(`⛏ BWSSB work front – ${Math.round(lay)} of ${Math.round(d.lenNew)} m laid`, 'rgba(180,83,9,.92)', e[0], -e[1], 4);
+    }
+  }
+}
+// ---------- schedule check: the xlsx against the drawing
+async function loadSchedule() {
+  SCHED = await fetch(`/twin3d/projects/${encodeURIComponent(pid)}/schedule_rotary.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!SCHED) return;
+  $('schedLink').href = `/twin3d/projects/${encodeURIComponent(pid)}/schedule_rotary.xlsx`; $('schedLink').textContent = SCHED.source;
+  const nTree = D.util.filter(u => u.k.startsWith('tree')).length, nTreeR = D.util.filter(u => u.row && u.k.startsWith('tree')).length;
+  const bes = D.util.filter(u => u.row && DEPTS.bescom.kinds.includes(u.k)), bc = k => bes.filter(u => u.k === k).length;
+  const piles = (D.foundations || []).reduce((a, f) => a + f.piles.length, 0), done = D.summary.statusTable['TOTAL COMPLETED'], blocked = D.summary.piles['cannot be done (red)'] || 0;
+  const a = n => sAct(n) || {}, win = x => x.start ? `${fmtD(x.start)} – ${fmtD(x.end)}` : '';
+  const rows = [
+    [a(27), `${a(27).qty} trees`, 'No progress entered in the schedule', 'bad'],
+    [a(28), `${a(28).qty} trees`, `Drawing: ${nTree} trees, ${nTreeR} inside ROW → schedule ${a(28).qty} ≠ drawing (${a(28).qty - nTreeR > 0 ? '+' : ''}${a(28).qty - nTreeR} vs ROW)`, 'warn'],
+    [a(29), '1 lot', `Drawing inside ROW: ${bc('ep') + bc('ep_s')} electric poles, ${bc('tr')} transformers, ${bc('stlp')} lamp posts. 11 kV line not plotted in the utility drawing`, 'warn'],
+    [a(30), `${a(30).qty} m`, `Drawing: old 300 mm pipe inside ROW ${Math.round(DIV.reduce((a, d) => a + d.lenOld, 0)).toLocaleString('en-IN')} m (the 633 m east stretch is drawn twice – counted once). Diversion route 3 m outside ROW = ${Math.round(DIV_TOTAL).toLocaleString('en-IN')} m incl. tie-ins → schedule ${a(30).qty} m is ${a(30).qty >= DIV_TOTAL ? 'enough' : 'SHORT'}`, a(30).qty >= DIV_TOTAL ? 'ok' : 'bad'],
+    [a(31), `${a(31).qty} m`, 'Sewer line is not shown in the utility drawing – need BWSSB sewer survey', 'bad'],
+    [a(34), `${a(34).qty} piles`, `Done ${a(34).progress} = drawing “TOTAL COMPLETED ${done}” ✓ (Nov plan ${a(34).plan?.['2026-11'] ?? '–'}). Dec plan ${a(34).plan?.['2026-12'] ?? '–'} piles, but ${blocked} piles are blocked by utilities still to be shifted in Dec`, 'warn'],
+    [a(35), `${a(35).qty} caps`, `Utility drawing covers ${(D.foundations || []).length} pile caps / ${piles} piles (rest of the 492 piles outside this sheet)`, 'warn'],
+  ].filter(r => r[0].no);
+  $('sched').innerHTML = `<table class="sc"><thead><tr><th>#</th><th>Activity · window</th><th>Qty</th><th>Check vs drawing</th></tr></thead><tbody>${rows.map(([x, q, note, cls]) =>
+    `<tr><td>${x.no}</td><td><b style="color:var(--ink)">${esc(x.activity.replace(/Utility Shifting works of /, '').slice(0, 60))}</b><br>${win(x)}</td><td class="num">${q}</td><td class="${cls}">${esc(note)}</td></tr>`).join('')}</tbody></table>
+    <p class="flag" style="margin-top:6px">Sequencing: piling started 1 Nov while tree cutting (Nov) and BESCOM / BWSSB shifting (1–30 Dec) are still open – the ${blocked} blocked piles and ${D.summary.pipe.capsCrossed.length} pile caps on the water line depend on these departments.</p>`;
+  renderClr();
+}
+function renderFeed() {
+  const lim = DATES[asIdx];
+  $('feedN').textContent = OBS.reports.length ? OBS.reports.length + ' reports' : '';
+  $('feed').innerHTML = OBS.reports.length ? [...OBS.reports].reverse().map(r => {
+    const cnt = {}; r.items.forEach(i => cnt[i.action] = (cnt[i.action] || 0) + 1);
+    return `<div class="rp ${lim && r.date > lim ? 'fut' : ''}" data-r="${r.id}"><div class="h"><b>${fmtD(r.date)}</b>${esc(r.time || '')} · ${esc(r.author)}</div>
+      ${r.note ? `<p>${esc(r.note)}</p>` : ''}<div class="chips">${Object.entries(cnt).map(([a, n]) => `<span class="chip">${n} ${ACT[a][0].toLowerCase()}</span>`).join('')}${r.pipe?.water ? `<span class="chip" style="background:#DBEAFE">BWSSB water ${r.pipe.water} m</span>` : ''}${r.pipe?.sewer ? `<span class="chip" style="background:#EDE9FE">BWSSB sewer ${r.pipe.sewer} m</span>` : ''}</div>
+      ${r.media.length ? `<div class="th">${r.media.map((m, i) => m.kind === 'video' ? `<span class="v" data-m="${i}">▶</span>` : `<img src="${esc(m.url)}" data-m="${i}" loading="lazy" alt="">`).join('')}</div>` : ''}</div>`;
+  }).join('') : '<div style="color:var(--mut);font-size:12px">No site reports yet. Use “+ Daily site report”, or “Load demo”.</div>';
+  $('feed').querySelectorAll('.rp').forEach(el => el.onclick = e => {
+    const r = OBS.reports.find(x => x.id === el.dataset.r);
+    if (e.target.dataset.m != null) { openMedia(r.media[+e.target.dataset.m]); return; }
+    const i = DATES.indexOf(r.date); if (i >= 0) setAsOf(i);
+    const pts = r.items.flatMap(it => [byH[it.h].p, ...(it.to ? [it.to] : [])]); if (pts.length) fitBox(bounds(pts), 0.8);
+    else if (r.pipe && DIV.length) { setDept('bwssb'); fitBox(bounds(DIV.flatMap(d => d.new)), 0.8); }
+  });
+}
+function openMedia(m) {
+  $('lbm').innerHTML = m.kind === 'video' ? `<video src="${esc(m.url)}" controls autoplay playsinline></video>` : `<img src="${esc(m.url)}" alt="">`;
+  $('lbc').textContent = m.cap || ''; $('lb').classList.add('show');
+}
+$('lbx').onclick = $('lb').onclick = e => { if (e.target === $('lb') || e.target === $('lbx')) { $('lb').classList.remove('show'); $('lbm').innerHTML = ''; } };
+function setAsOf(i) { asIdx = Math.max(0, Math.min(DATES.length - 1, i)); $('asof').value = asIdx; $('asofV').textContent = DATES.length ? fmtD(DATES[asIdx]) : '–'; refresh(); }
+function refresh() { replay(); applyFilters(); renderClr(); renderFeed(); }
+$('asof').oninput = e => setAsOf(+e.target.value);
+let playT = null;
+$('playBtn').onclick = () => {
+  if (playT) { clearInterval(playT); playT = null; $('playBtn').textContent = '▶'; return; }
+  if (!DATES.length) return; VIEW = 'now'; syncView(); setAsOf(0); $('playBtn').textContent = '❚❚';
+  playT = setInterval(() => { if (asIdx >= DATES.length - 1) { clearInterval(playT); playT = null; $('playBtn').textContent = '▶'; return; } setAsOf(asIdx + 1); }, 1400);
+};
+function syncView() { $('viewSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === VIEW)); }
+$('viewSeg').querySelectorAll('button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; syncView(); refresh(); });
+const toast = t => { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('show'), 3500); };
+async function loadObs(latest = true) {
+  OBS = await fetch(`/twin3d/apidata/${encodeURIComponent(pid)}/obstacles.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : { reports: [] }).catch(() => ({ reports: [] }));
+  DATES = [...new Set(OBS.reports.map(r => r.date))].sort();
+  $('asof').max = Math.max(0, DATES.length - 1); if (latest) asIdx = DATES.length - 1; setAsOf(asIdx);
+}
+$('demoBtn').onclick = async () => {
+  if (OBS.reports.length && !confirm(`Replace the ${OBS.reports.length} existing reports with demo data?`)) return;
+  const r = await fetch(`/api/projects/${encodeURIComponent(pid)}/obstacles/demo?force=1`, { method: 'POST' }); if (!r.ok) { toast('Demo failed: ' + r.status); return; }
+  VIEW = 'now'; syncView(); await loadObs(); toast('Demo loaded – press ▶ to replay the clearance day by day');
+};
+// ---------- live link (websocket push from the server when anyone posts a report)
+function connectLive() { return;             // Server-Sent Events: the server pushes an event whenever any team posts a report
+  const es = new EventSource(`/api/projects/${encodeURIComponent(pid)}/obstacles/stream`);
+  es.addEventListener('hello', () => { $('liveDot').classList.add('on'); $('liveTx').textContent = 'LIVE'; });
+  es.onerror = () => { $('liveDot').classList.remove('on'); $('liveTx').textContent = 'reconnecting…'; };
+  es.onmessage = async e => { let m; try { m = JSON.parse(e.data); } catch { return; } if (m.type !== 'obstacles') return;
+    $('liveDot').classList.add('on'); $('liveTx').textContent = 'LIVE';
+    await loadObs(true);
+    if (m.report && !REP.justSent) { toast(`New site report – ${m.report.author}: ${m.report.items.length} obstacle(s) updated`); const p = m.report.items[0]; if (p && VIEW === 'now') { const u = byH[p.h]; selRing.position.set(u.p[0], 0.25, -u.p[1]); selRing.visible = true; } }
+    REP.justSent = false; };
+}
+// ---------- report form (side panel; the 3D stays clickable to add obstacles / set new locations)
+const REP = { items: [], media: [], awaiting: null, open: false };
+window.__openReport = (pre = []) => {
+  REP.open = true; REP.awaiting = null; $('info').classList.remove('show');
+  for (const u of pre) addRepItem(u);
+  drawRep(); $('repP').classList.add('show');
+};
+function addRepItem(u) { if (REP.items.some(i => i.u.h === u.h)) return; const a = actsFor(u); REP.items.push({ u, action: ST[u.h]?.action === 'started' ? a[0] : a[0], to: null }); }
+function drawRep() {
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const keep = id => $(id)?.value;
+  const vals = { date: keep('rDate') || today, by: keep('rBy') ?? (localStorage.utilAuthor || ''), note: keep('rNote') || '' };
+  $('repP').innerHTML = `<div class="info" style="display:contents"><div class="hd"><b>Daily site report</b><button class="x" id="rX">×</button></div></div>
+  <div class="bd">
+    <label class="f">Date</label><input type="date" id="rDate" value="${vals.date}">
+    <label class="f">Team / reported by</label><input type="text" id="rBy" placeholder="e.g. BESCOM crew A" value="${esc(vals.by)}">
+    <label class="f">Obstacles worked on (${REP.items.length})</label>
+    <div class="pickhint">${REP.awaiting ? `<b>Click the new location</b> on the ground for ${esc(itemName(REP.awaiting.u))}.` : '<b>Click obstacles in the 3D view</b> to add them here. Shifted items get an automatic spot ≥ 3 m outside the ROW – use “Pick new spot” to change it.'}</div>
+    ${REP.items.map((it, i) => `<div class="ri"><div class="t"><span class="sw" style="width:10px;height:10px;border-radius:50%;background:${TYPES[it.u.k].col}"></span><b>${esc(itemName(it.u))} <small style="color:var(--mut);font-weight:400">${esc(it.u.pier)}</small></b><button data-del="${i}" title="Remove">×</button></div>
+      <div class="r"><select data-a="${i}">${actsFor(it.u).map(a => `<option value="${a}" ${a === it.action ? 'selected' : ''}>${ACT[a][0]}</option>`).join('')}</select>
+      ${['shifted', 'transplanted'].includes(it.action) ? `<button class="btn sm" data-to="${i}" title="Click, then click the new spot on the ground">${it.to ? `New spot ✓ ${Math.hypot(it.to[0] - it.u.p[0], it.to[1] - it.u.p[1]).toFixed(1)} m` : 'Pick new spot'}</button><button class="btn sm" data-auto="${i}" title="Nearest spot ≥ 3 m outside the ROW, clear of pile caps and other utilities">Auto</button>` : ''}</div></div>`).join('')}
+    <label class="f">BWSSB – metres shifted today</label><div style="display:flex;gap:6px"><input type="text" inputmode="decimal" id="rWater" placeholder="Water line (m)" value="${esc(keep('rWater') || '')}"><input type="text" inputmode="decimal" id="rSewer" placeholder="Sewer line (m)" value="${esc(keep('rSewer') || '')}"></div>
+    <label class="f">What was done today / problems</label><textarea id="rNote" rows="3" placeholder="e.g. Shutdown 10–3 pm, 5 poles shifted; tree 114 on hold (owner objection)">${esc(vals.note)}</textarea>
+    <label class="f">Photos / videos from site</label><input type="file" id="rFiles" multiple accept="image/*,video/*" capture="environment">
+    <div class="th" id="rTh">${REP.media.map(m => m.kind === 'video' ? '<span class="v">▶</span>' : `<img src="${esc(m.url)}" alt="">`).join('')}</div>
+    <div id="rMsg" style="color:var(--bad);margin-top:6px"></div>
+  </div>
+  <div class="ft"><button class="btn pri" id="rSend">Submit report</button><button class="btn" id="rCancel">Cancel</button></div>`;
+  const close = () => { REP.open = false; REP.items = []; REP.media = []; REP.awaiting = null; $('repP').classList.remove('show'); };
+  $('rX').onclick = $('rCancel').onclick = close;
+  $('repP').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { REP.items.splice(+b.dataset.del, 1); drawRep(); });
+  $('repP').querySelectorAll('[data-a]').forEach(sl => sl.onchange = async () => { const it = REP.items[+sl.dataset.a]; it.action = sl.value; if (['shifted', 'transplanted'].includes(it.action) && !it.to) await suggestSpot(it); drawRep(); });
+  $('repP').querySelectorAll('[data-auto]').forEach(b => b.onclick = async () => { await suggestSpot(REP.items[+b.dataset.auto]); REP.awaiting = null; drawRep(); });
+  $('repP').querySelectorAll('[data-to]').forEach(b => b.onclick = () => { REP.awaiting = REP.items[+b.dataset.to]; drawRep(); });
+  $('rFiles').onchange = async e => {
+    for (const f of e.target.files) {
+      $('rMsg').style.color = 'var(--mut)'; $('rMsg').textContent = `Uploading ${f.name}…`;
+      const r = await fetch(`/api/projects/${encodeURIComponent(pid)}/site_media?name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f });
+      if (!r.ok) { $('rMsg').style.color = 'var(--bad)'; $('rMsg').textContent = `${f.name}: ${(await r.json().catch(() => ({}))).detail || r.status}`; continue; }
+      REP.media.push({ ...(await r.json()), cap: f.name });
+    }
+    $('rMsg').textContent = ''; drawRep();
+  };
+  $('rSend').onclick = async () => {
+    const miss = REP.items.find(it => ['shifted', 'transplanted'].includes(it.action) && !it.to);
+    if (miss) { $('rMsg').textContent = `Set the new location for ${itemName(miss.u)} (click on the ground).`; REP.awaiting = miss; return; }
+    localStorage.utilAuthor = $('rBy').value;
+    const body = { date: $('rDate').value, author: $('rBy').value, note: $('rNote').value, media: REP.media, pipe: { water: $('rWater').value.trim(), sewer: $('rSewer').value.trim() }, items: REP.items.map(it => ({ h: it.u.h, action: it.action, ...(it.to ? { to: it.to } : {}) })) };
+    const r = await fetch(`/api/projects/${encodeURIComponent(pid)}/obstacles`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) { $('rMsg').textContent = (await r.json().catch(() => ({}))).detail || 'Could not save (' + r.status + ')'; return; }
+    REP.justSent = true; close(); VIEW = 'now'; syncView(); await loadObs(true); toast('Report saved – 3D updated');
+  };
+}
+$('repBtn').onclick = () => window.__openReport([]);
+// while the report panel is open, clicks go to the report (capture phase, before the normal selection)
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!REP.open || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) >= 5) return;
+  e.stopImmediatePropagation();
+  if (REP.awaiting) { const g = groundAt(e); if (g) {
+      if (inROW(g.x, -g.z)) { toast('That spot is still inside the new road (ROW). A shifted utility must go outside the boundary.'); return; }
+      REP.awaiting.to = [+g.x.toFixed(2), +(-g.z).toFixed(2)]; REP.awaiting = null; drawRep(); } return; }
+  const u = pick(e) || (VIEW === 'now' && progG.children.length ? ray.intersectObjects(progG.children.filter(o => o.isMesh && o.userData.u), false)[0]?.object.userData.u : null);
+  if (u) { addRepItem(u); const it = REP.items.find(i => i.u.h === u.h); if (['shifted', 'transplanted'].includes(it.action) && !it.to) suggestSpot(it).then(drawRep); else drawRep(); }
+}, true);
+$('repP').addEventListener('keydown', e => e.stopPropagation());
+if (!new URLSearchParams(location.search).has("nolive")) connectLive();
+setLoad('Loading site reports…', 75);
+await loadObs(true);
+await loadSchedule();
+{ const qs = new URLSearchParams(location.search), dq = qs.get('dept'), ao = qs.get('asof'); if (ao) { const i = DATES.findLastIndex(d => d <= ao); if (i >= 0) setAsOf(i); } if (dq && DEPTS[dq]) setDept(dq); }
+// ---------- reveal only when everything is built and drawn: compile shaders, render a few frames, then fade in
+setLoad('Rendering 3D…', 90);
+try { renderer.compile(scene, camera); renderer.render(scene, camera); } catch (e) { console.warn(e); }
+await Promise.race([new Promise(r => { let n = 0; const f = () => (++n >= 12 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), new Promise(r => setTimeout(r, 1500))]);
+setLoad('Ready', 100);
+await new Promise(r => setTimeout(r, 250));
+$('load').classList.add('out'); setTimeout(() => $('load').remove(), 800);
+{ const qs = new URLSearchParams(location.search);
+  if (!qs.has('at') && !qs.has('goto') && OBS.reports.length) {          // intro: overview of the whole corridor, then the summary
+    fitBox(allBox);
+    const obs = D.util.filter(u => u.row), done = obs.filter(u => ST[u.h] && ACT[ST[u.h].action][1] === 'done').length;
+    setTimeout(() => toast(`Site status ${fmtD(DATES[asIdx])}: ${done} of ${obs.length} obstacles cleared (${Math.round(done / obs.length * 100)}%) – press ▶ to replay`), 900);
+  } }
+
+window.__util = { D, byType };
+</script>
+</body>
+</html>

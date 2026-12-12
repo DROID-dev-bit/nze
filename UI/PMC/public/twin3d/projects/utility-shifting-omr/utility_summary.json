@@ -1,0 +1,1532 @@
+{
+  "source": {
+    "dxf": "source.dxf",
+    "pdf": "source.pdf"
+  },
+  "coordinate_system": {
+    "units": "metres ($MEASUREMENT=1, $INSUNITS=0 unitless; coordinates are UTM-scale E/N, consistent with WGS84/UTM 43N for Bengaluru)",
+    "pdf_scale": "0.9442 pt per m (~1:3000 on 3370x2384 pt A0 sheet), rotation 0.0005 deg, fit on 207 labels"
+  },
+  "legend_modelspace": [
+    "Pile concreting finished",
+    "Pile concreting can be done",
+    "Pile concreting cannot be done",
+    "BWSSB Waterline pipe"
+  ],
+  "status_table": {
+    "WORK FRONT TOWARDS SMVT": 108,
+    "TOTAL COMPLETED": 23
+  },
+  "legend_paperspace": [
+    "Trees",
+    "Electric Poles",
+    "Transformer",
+    "Name Board",
+    "Traffic Signal Board",
+    "BWSSB Pipeline"
+  ],
+  "field_counts_raw": {
+    "CCTV on light pole": 1,
+    "Electric pole": 103,
+    "Electric pole (survey block)": 5,
+    "Name board": 40,
+    "Signal light pole": 1,
+    "Street light pole": 2,
+    "Telephone pole": 3,
+    "Traffic signal board": 62,
+    "Transformer": 11,
+    "Tree": 140,
+    "300 mm metallic pipe marker": 1
+  },
+  "field_counts": {
+    "CCTV on light pole": 1,
+    "Electric pole": 96,
+    "Electric pole (survey block)": 5,
+    "Name board": 36,
+    "Signal light pole": 1,
+    "Street light pole": 2,
+    "Telephone pole": 3,
+    "Traffic signal board": 60,
+    "Transformer": 11,
+    "Tree": 140,
+    "300 mm metallic pipe marker": 1
+  },
+  "duplicates_removed": {
+    "Electric pole": 7,
+    "Name board": 4,
+    "Traffic signal board": 2
+  },
+  "legend_instances_in_modelspace_symbols": 0,
+  "off_sheet_symbol_instances": 0,
+  "by_zone": {
+    "1-West stretch (PM)": {
+      "CCTV on light pole": 1,
+      "Electric pole": 80,
+      "Electric pole (survey block)": 5,
+      "Name board": 14,
+      "Signal light pole": 1,
+      "Street light pole": 2,
+      "Telephone pole": 3,
+      "Traffic signal board": 32,
+      "Transformer": 9,
+      "Tree": 98
+    },
+    "2-Rotary interchange (+N/NE arms)": {
+      "Name board": 7,
+      "Traffic signal board": 17,
+      "Tree": 7
+    },
+    "3-East stretch (PDM)": {
+      "300 mm metallic pipe marker": 1,
+      "Electric pole": 8,
+      "Name board": 9,
+      "Traffic signal board": 1,
+      "Transformer": 1,
+      "Tree": 26
+    },
+    "4-Southern leg": {
+      "Electric pole": 8,
+      "Name board": 6,
+      "Traffic signal board": 10,
+      "Transformer": 1,
+      "Tree": 9
+    }
+  },
+  "in_proposed_row": {
+    "CCTV on light pole": {
+      "inside": 1
+    },
+    "Electric pole": {
+      "inside": 91,
+      "outside": 5
+    },
+    "Electric pole (survey block)": {
+      "inside": 5
+    },
+    "Name board": {
+      "inside": 30,
+      "outside": 6
+    },
+    "Signal light pole": {
+      "inside": 1
+    },
+    "Street light pole": {
+      "inside": 2
+    },
+    "Telephone pole": {
+      "inside": 3
+    },
+    "Traffic signal board": {
+      "outside": 5,
+      "inside": 55
+    },
+    "Transformer": {
+      "inside": 10,
+      "outside": 1
+    },
+    "Tree": {
+      "inside": 122,
+      "outside": 18
+    },
+    "300 mm metallic pipe marker": {
+      "outside": 1
+    }
+  },
+  "trees": {
+    "polylines": 140,
+    "texts": 136,
+    "unique_after_clustering": 140,
+    "cluster_tol_m": 1.0,
+    "min_centre_separation_m": 1.11,
+    "by_aci_color": {
+      "84": 108,
+      "40": 32
+    },
+    "duplicate_numbers": {
+      "19": 2,
+      "20": 2,
+      "22": 2,
+      "21": 2,
+      "23": 2,
+      "24": 2,
+      "25": 2,
+      "26": 2,
+      "27": 2,
+      "28": 2,
+      "83": 2
+    },
+    "ranged_labels": [
+      "70 to 81"
+    ]
+  },
+  "duplicate_symbol_pairs_lt_1m": [
+    [
+      "NB",
+      "A$C4EE10A13",
+      785660.18,
+      1438844.61
+    ],
+    [
+      "NB",
+      "NB",
+      785660.18,
+      1438844.61
+    ],
+    [
+      "A$C4EE10A13",
+      "A$C2C5814C9",
+      784935.37,
+      1438696.17
+    ],
+    [
+      "A$C4EE10A13",
+      "A$C4EE10A13",
+      784964.33,
+      1438714.37
+    ],
+    [
+      "A$C4EE10A13",
+      "A$C4EE10A13",
+      785194.75,
+      1438762.56
+    ],
+    [
+      "A$C4EE10A13",
+      "A$C4EE10A13",
+      785258.93,
+      1438770.49
+    ],
+    [
+      "A$C4EE10A13",
+      "A$C4EE10A13",
+      785519.7,
+      1438812.06
+    ],
+    [
+      "A$C4EE10A13",
+      "A$C4EE10A13",
+      785557.94,
+      1438836.6
+    ],
+    [
+      "A$C4EE10A13",
+      "NB",
+      785557.94,
+      1438836.6
+    ],
+    [
+      "A$C4EE10A13",
+      "NB",
+      785659.69,
+      1438843.97
+    ],
+    [
+      "A$C4EE10A13",
+      "A$C4EE10A13",
+      785642.29,
+      1438854.98
+    ],
+    [
+      "A$C4EE10A13",
+      "A$C4EE10A13",
+      785625.53,
+      1438851.21
+    ],
+    [
+      "A$C4EE10A13",
+      "NB",
+      786681.85,
+      1438151.44
+    ],
+    [
+      "NB",
+      "NB",
+      784621.4,
+      1438447.37
+    ],
+    [
+      "NB",
+      "NB",
+      785184.12,
+      1438748.18
+    ],
+    [
+      "NB",
+      "SB",
+      786382.56,
+      1438621.18
+    ],
+    [
+      "NB",
+      "NB",
+      785947.59,
+      1439316.41
+    ],
+    [
+      "SB",
+      "SB",
+      785509.85,
+      1438826.48
+    ],
+    [
+      "SB",
+      "SB",
+      785938.11,
+      1439154.6
+    ]
+  ],
+  "piles": {
+    "total": 551,
+    "duplicates_removed": 323,
+    "by_status": {
+      "finished? (dark green ACI 84, not in legend)": 156,
+      "cannot be done (red)": 100,
+      "no status fill (outline only)": 272,
+      "finished (green, legend ACI 3)": 23
+    },
+    "by_pier_series": {
+      "PM": {
+        "finished? (dark green ACI 84, not in legend)": 128,
+        "cannot be done (red)": 64
+      },
+      "PML": {
+        "no status fill (outline only)": 4
+      },
+      "PMR": {
+        "no status fill (outline only)": 4
+      },
+      "PDM": {
+        "no status fill (outline only)": 264,
+        "finished (green, legend ACI 3)": 23,
+        "finished? (dark green ACI 84, not in legend)": 28,
+        "cannot be done (red)": 36
+      }
+    },
+    "drawn_as": {
+      "RCC2 in *U20 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U31 | finished? (dark green ACI 84, not in legend)": 3,
+      "RCC2 in *U31 | cannot be done (red)": 1,
+      "RCC2 in *U32 | finished? (dark green ACI 84, not in legend)": 3,
+      "RCC2 in *U32 | cannot be done (red)": 1,
+      "RCC2 in *U33 | cannot be done (red)": 2,
+      "RCC2 in *U33 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U784 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U21 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U22 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U23 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U24 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U25 | finished? (dark green ACI 84, not in legend)": 1,
+      "RCC2 in *U25 | cannot be done (red)": 3,
+      "RCC2 in *U532 | cannot be done (red)": 3,
+      "RCC2 in *U532 | finished? (dark green ACI 84, not in legend)": 9,
+      "RCC2 in *U26 | cannot be done (red)": 2,
+      "RCC2 in *U26 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U533 | finished? (dark green ACI 84, not in legend)": 8,
+      "RCC2 in *U533 | cannot be done (red)": 4,
+      "RCC2 in *U27 | cannot be done (red)": 2,
+      "RCC2 in *U27 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U28 | cannot be done (red)": 2,
+      "RCC2 in *U28 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U29 | cannot be done (red)": 2,
+      "RCC2 in *U29 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U30 | cannot be done (red)": 2,
+      "RCC2 in *U30 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U534 | finished? (dark green ACI 84, not in legend)": 5,
+      "RCC2 in *U534 | cannot be done (red)": 3,
+      "RCC2 in *U17 | cannot be done (red)": 2,
+      "RCC2 in *U17 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U34 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U34 | cannot be done (red)": 2,
+      "RCC2 in *U35 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U36 | finished? (dark green ACI 84, not in legend)": 16,
+      "RCC2 in A$C7d5cf8d2 | no status fill (outline only)": 8,
+      "RCC2 in *U744 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U738 | cannot be done (red)": 2,
+      "RCC2 in *U738 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U741 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U726 | cannot be done (red)": 2,
+      "RCC2 in *U726 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U729 | cannot be done (red)": 4,
+      "RCC2 in *U732 | cannot be done (red)": 4,
+      "RCC2 in *U735 | cannot be done (red)": 2,
+      "RCC2 in *U735 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U785 | cannot be done (red)": 2,
+      "RCC2 in *U785 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U788 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U791 | cannot be done (red)": 4,
+      "RCC2 in *U757 | cannot be done (red)": 3,
+      "RCC2 in *U757 | finished? (dark green ACI 84, not in legend)": 1,
+      "RCC2 in *U760 | cannot be done (red)": 2,
+      "RCC2 in *U760 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U763 | cannot be done (red)": 2,
+      "RCC2 in *U763 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U766 | cannot be done (red)": 2,
+      "RCC2 in *U766 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U769 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U769 | cannot be done (red)": 2,
+      "RCC2 in *U745 | cannot be done (red)": 2,
+      "RCC2 in *U745 | finished? (dark green ACI 84, not in legend)": 2,
+      "RCC2 in *U748 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U751 | finished? (dark green ACI 84, not in legend)": 4,
+      "RCC2 in *U566 | no status fill (outline only)": 20,
+      "RCC2 in *U579 | no status fill (outline only)": 20,
+      "RCC2 in *U592 | no status fill (outline only)": 20,
+      "RCC2 in *U605 | no status fill (outline only)": 20,
+      "RCC2 in *U631 | no status fill (outline only)": 20,
+      "RCC2 in *U618 | no status fill (outline only)": 20,
+      "RCC2 in *U644 | no status fill (outline only)": 20,
+      "RCC2 in *U657 | no status fill (outline only)": 20,
+      "RCC2 in *U670 | no status fill (outline only)": 20,
+      "RCC2 in *U683 | no status fill (outline only)": 20,
+      "RCC2 in *U847 | no status fill (outline only)": 4,
+      "RCC2 in *U696 | no status fill (outline only)": 20,
+      "RCC2 (modelspace) | finished (green, legend ACI 3)": 23,
+      "RCC2 (modelspace) | finished? (dark green ACI 84, not in legend)": 28,
+      "RCC2 (modelspace) | cannot be done (red)": 15,
+      "RCC2 in Pile cap Plan-OLD MADRAS_PDM1 | no status fill (outline only)": 40,
+      "RCC2 in PDM18_26 & 32 | cannot be done (red)": 21
+    },
+    "by_zone": {
+      "1-West stretch (PM)": {
+        "finished? (dark green ACI 84, not in legend)": 120,
+        "cannot be done (red)": 64
+      },
+      "2-Rotary interchange (+N/NE arms)": {
+        "finished? (dark green ACI 84, not in legend)": 8,
+        "no status fill (outline only)": 48
+      },
+      "3-East stretch (PDM)": {
+        "no status fill (outline only)": 224,
+        "finished (green, legend ACI 3)": 23,
+        "finished? (dark green ACI 84, not in legend)": 28,
+        "cannot be done (red)": 36
+      }
+    },
+    "caps": {
+      "all finished": 30,
+      "partly finished": 36,
+      "none finished": 18
+    },
+    "cap_status": {
+      "PM2": "all finished",
+      "PM37": "partly finished",
+      "PM38": "partly finished",
+      "PM36": "partly finished",
+      "PM4": "all finished",
+      "PM5": "all finished",
+      "PM6": "all finished",
+      "PM7": "all finished",
+      "PM9": "all finished",
+      "PM17": "partly finished",
+      "PM21": "partly finished",
+      "PM22": "partly finished",
+      "PM23": "all finished",
+      "PM24": "partly finished",
+      "PM25": "all finished",
+      "PM26": "partly finished",
+      "PM27": "partly finished",
+      "PM29": "partly finished",
+      "PM33": "partly finished",
+      "PM34": "partly finished",
+      "PM35": "partly finished",
+      "PM39": "partly finished",
+      "PM40": "partly finished",
+      "PM41": "partly finished",
+      "PM42": "partly finished",
+      "PM44": "all finished",
+      "PM46": "all finished",
+      "PML1": "none finished",
+      "PMR1": "none finished",
+      "PM3": "all finished",
+      "PM8": "partly finished",
+      "PM10": "all finished",
+      "PM12": "partly finished",
+      "PM13": "none finished",
+      "PM14": "none finished",
+      "PM16": "partly finished",
+      "PM18": "partly finished",
+      "PM20": "all finished",
+      "PM28": "none finished",
+      "PM30": "partly finished",
+      "PM32": "partly finished",
+      "PM11": "partly finished",
+      "PM15": "partly finished",
+      "PM19": "partly finished",
+      "PM31": "partly finished",
+      "PM43": "all finished",
+      "PM45": "all finished",
+      "PM47": "all finished",
+      "PM48": "all finished",
+      "PM49": "all finished",
+      "PDM6": "none finished",
+      "PDM2": "none finished",
+      "PDM3": "none finished",
+      "PDM4": "none finished",
+      "PDM5": "none finished",
+      "PDM26": "all finished",
+      "PDM15": "partly finished",
+      "PDM32": "all finished",
+      "PDM21": "all finished",
+      "PDM8": "none finished",
+      "PDM18": "partly finished",
+      "PDM24": "all finished",
+      "PDM16": "partly finished",
+      "PDM17": "partly finished",
+      "PDM23": "all finished",
+      "PDM28": "all finished",
+      "PDM29": "all finished",
+      "PDM30": "all finished",
+      "PDM22": "all finished",
+      "PDM31": "all finished",
+      "PDM14": "none finished",
+      "PDM20": "all finished",
+      "PDM7": "none finished",
+      "PDM9": "none finished",
+      "PDM10": "none finished",
+      "PDM11": "none finished",
+      "PDM12": "none finished",
+      "PDM13": "none finished",
+      "PDM19": "partly finished",
+      "PDM27": "all finished",
+      "PDM33": "partly finished",
+      "PDM34": "partly finished",
+      "PDM35": "partly finished",
+      "PDM36": "partly finished"
+    },
+    "piles_per_cap": {
+      "4": 50,
+      "60": 3,
+      "40": 1,
+      "44": 1,
+      "3": 29
+    }
+  },
+  "bwssb_pipeline": {
+    "polylines": 11,
+    "total_length_m": 2489.42,
+    "parallel_duplicate_pairs": [
+      [
+        0,
+        1,
+        632.6,
+        2.45
+      ]
+    ],
+    "length_by_zone": {
+      "1-West stretch (PM)": 1198.11,
+      "3-East stretch (PDM)": 1291.31
+    },
+    "length_inside_proposed_row_m": 1307.89,
+    "pile_caps_crossed": [
+      "PDM14",
+      "PDM15",
+      "PDM16",
+      "PDM17",
+      "PDM18",
+      "PDM19",
+      "PDM20",
+      "PDM21",
+      "PDM22",
+      "PDM23",
+      "PDM24",
+      "PDM25",
+      "PDM26",
+      "PDM27",
+      "PDM28",
+      "PDM29",
+      "PDM30",
+      "PDM31",
+      "PDM32",
+      "PDM33",
+      "PDM34",
+      "PDM35",
+      "PDM36",
+      "PM9",
+      "PM10",
+      "PM11",
+      "PM13",
+      "PM14",
+      "PM15",
+      "PM16",
+      "PM17",
+      "PM18",
+      "PM19",
+      "PM20",
+      "PM21",
+      "PM22",
+      "PM24",
+      "PM25",
+      "PM26",
+      "PM27",
+      "PM28",
+      "PM29",
+      "PM30",
+      "PM31",
+      "PM32",
+      "PM33",
+      "PM34",
+      "PM35",
+      "PM36",
+      "PM37",
+      "PM38",
+      "PM39",
+      "PM40",
+      "PM41",
+      "PM42",
+      "PM43"
+    ],
+    "piles_within_1m_of_pipeline": [
+      [
+        "PDM14",
+        0.93,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM14",
+        0.99,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM15",
+        0.2,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM15",
+        0.71,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM16",
+        0.46,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM17",
+        0.25,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM18",
+        0.06,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM18",
+        0.26,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM19",
+        0.07,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM19",
+        0.1,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM20",
+        0.54,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM20",
+        0.79,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM21",
+        0.68,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM22",
+        0.74,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM22",
+        0.75,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM22",
+        0.84,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM23",
+        0.47,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM23",
+        0.64,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM24",
+        0.76,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM26",
+        0.93,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM27",
+        0.34,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM27",
+        0.98,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM28",
+        0.41,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM28",
+        0.46,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM29",
+        0.43,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM29",
+        0.47,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM30",
+        0.51,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM30",
+        0.62,
+        "finished (green, legend ACI 3)"
+      ],
+      [
+        "PDM31",
+        0.72,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM32",
+        0.08,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM32",
+        0.78,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM33",
+        0.43,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM33",
+        0.72,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM34",
+        0.2,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM34",
+        0.34,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM35",
+        0.49,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM35",
+        0.51,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PDM36",
+        0.1,
+        "cannot be done (red)"
+      ],
+      [
+        "PDM36",
+        0.68,
+        "cannot be done (red)"
+      ],
+      [
+        "PM11",
+        0.12,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM11",
+        0.15,
+        "cannot be done (red)"
+      ],
+      [
+        "PM13",
+        0.23,
+        "cannot be done (red)"
+      ],
+      [
+        "PM13",
+        0.32,
+        "cannot be done (red)"
+      ],
+      [
+        "PM14",
+        0.3,
+        "cannot be done (red)"
+      ],
+      [
+        "PM14",
+        0.43,
+        "cannot be done (red)"
+      ],
+      [
+        "PM15",
+        0.49,
+        "cannot be done (red)"
+      ],
+      [
+        "PM15",
+        0.5,
+        "cannot be done (red)"
+      ],
+      [
+        "PM16",
+        0.51,
+        "cannot be done (red)"
+      ],
+      [
+        "PM16",
+        0.6,
+        "cannot be done (red)"
+      ],
+      [
+        "PM17",
+        0.38,
+        "cannot be done (red)"
+      ],
+      [
+        "PM17",
+        0.56,
+        "cannot be done (red)"
+      ],
+      [
+        "PM18",
+        0.05,
+        "cannot be done (red)"
+      ],
+      [
+        "PM18",
+        0.08,
+        "cannot be done (red)"
+      ],
+      [
+        "PM19",
+        0.24,
+        "cannot be done (red)"
+      ],
+      [
+        "PM19",
+        0.26,
+        "cannot be done (red)"
+      ],
+      [
+        "PM20",
+        0.43,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM20",
+        0.45,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM21",
+        0.38,
+        "cannot be done (red)"
+      ],
+      [
+        "PM21",
+        0.4,
+        "cannot be done (red)"
+      ],
+      [
+        "PM22",
+        0.09,
+        "cannot be done (red)"
+      ],
+      [
+        "PM22",
+        0.78,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM24",
+        0.26,
+        "cannot be done (red)"
+      ],
+      [
+        "PM24",
+        0.29,
+        "cannot be done (red)"
+      ],
+      [
+        "PM25",
+        0.86,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM26",
+        0.06,
+        "cannot be done (red)"
+      ],
+      [
+        "PM26",
+        0.41,
+        "cannot be done (red)"
+      ],
+      [
+        "PM27",
+        0.37,
+        "cannot be done (red)"
+      ],
+      [
+        "PM27",
+        0.38,
+        "cannot be done (red)"
+      ],
+      [
+        "PM27",
+        0.94,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM28",
+        0.26,
+        "cannot be done (red)"
+      ],
+      [
+        "PM28",
+        0.3,
+        "cannot be done (red)"
+      ],
+      [
+        "PM28",
+        0.39,
+        "cannot be done (red)"
+      ],
+      [
+        "PM28",
+        0.41,
+        "cannot be done (red)"
+      ],
+      [
+        "PM29",
+        0.1,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM29",
+        0.19,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM29",
+        0.21,
+        "cannot be done (red)"
+      ],
+      [
+        "PM29",
+        0.39,
+        "cannot be done (red)"
+      ],
+      [
+        "PM30",
+        0.31,
+        "cannot be done (red)"
+      ],
+      [
+        "PM30",
+        0.39,
+        "cannot be done (red)"
+      ],
+      [
+        "PM30",
+        0.45,
+        "cannot be done (red)"
+      ],
+      [
+        "PM30",
+        0.7,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM31",
+        0.03,
+        "cannot be done (red)"
+      ],
+      [
+        "PM31",
+        0.2,
+        "cannot be done (red)"
+      ],
+      [
+        "PM31",
+        0.89,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM32",
+        0.41,
+        "cannot be done (red)"
+      ],
+      [
+        "PM32",
+        0.47,
+        "cannot be done (red)"
+      ],
+      [
+        "PM33",
+        0.31,
+        "cannot be done (red)"
+      ],
+      [
+        "PM33",
+        0.41,
+        "cannot be done (red)"
+      ],
+      [
+        "PM34",
+        0.18,
+        "cannot be done (red)"
+      ],
+      [
+        "PM34",
+        0.28,
+        "cannot be done (red)"
+      ],
+      [
+        "PM35",
+        0.32,
+        "cannot be done (red)"
+      ],
+      [
+        "PM35",
+        0.39,
+        "cannot be done (red)"
+      ],
+      [
+        "PM36",
+        0.23,
+        "cannot be done (red)"
+      ],
+      [
+        "PM36",
+        0.5,
+        "cannot be done (red)"
+      ],
+      [
+        "PM37",
+        0.45,
+        "cannot be done (red)"
+      ],
+      [
+        "PM37",
+        0.61,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM38",
+        0.43,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM38",
+        0.45,
+        "cannot be done (red)"
+      ],
+      [
+        "PM39",
+        0.08,
+        "cannot be done (red)"
+      ],
+      [
+        "PM39",
+        0.16,
+        "cannot be done (red)"
+      ],
+      [
+        "PM40",
+        0.26,
+        "cannot be done (red)"
+      ],
+      [
+        "PM40",
+        0.33,
+        "cannot be done (red)"
+      ],
+      [
+        "PM41",
+        0.5,
+        "cannot be done (red)"
+      ],
+      [
+        "PM41",
+        0.57,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM42",
+        0.32,
+        "cannot be done (red)"
+      ],
+      [
+        "PM42",
+        0.32,
+        "cannot be done (red)"
+      ],
+      [
+        "PM43",
+        0.57,
+        "finished? (dark green ACI 84, not in legend)"
+      ],
+      [
+        "PM43",
+        0.6,
+        "finished? (dark green ACI 84, not in legend)"
+      ]
+    ],
+    "pipe_segment_symbols": {
+      "count_lwpoly": 168,
+      "centreline_length_m": 394.68
+    }
+  },
+  "linear_layers_m": {
+    "1-PIPE": {
+      "on_sheet": 12.95
+    },
+    "Electric Line": "layer has no modelspace geometry",
+    "Electric Earth Cable": "layer has no modelspace geometry",
+    "Drain": "layer has no modelspace geometry",
+    "Culvert": {
+      "on_sheet": 438.6
+    },
+    "Boundary Wall": "layer has no modelspace geometry",
+    "Retaining Wall": {
+      "on_sheet": 3509.48
+    },
+    "Retaining Wall Bottom": {
+      "on_sheet": 296.83
+    },
+    "Fencing Line": "layer has no modelspace geometry",
+    "Footpath": "layer has no modelspace geometry",
+    "Proposed ROW": {
+      "on_sheet": 7735.85
+    },
+    "REQ.ROW": "layer has no modelspace geometry",
+    "LAQ": "layer has no modelspace geometry",
+    "Working Space": "layer has no modelspace geometry",
+    "Rail-Existing": "layer has no modelspace geometry",
+    "Railway Electric Pole": "layer has no modelspace geometry",
+    "Light": "layer has no modelspace geometry",
+    "Electric Poles": {
+      "on_sheet": 206.0
+    },
+    "Transformer": {
+      "on_sheet": 166.54
+    },
+    "Tree 23-9-2026": {
+      "on_sheet": 1976.28
+    },
+    "CRASH BARRIER": {
+      "off_sheet": 13999.25,
+      "on_sheet": 43.03
+    },
+    "Side Road Edge": {
+      "on_sheet": 1894.7
+    },
+    "Bridge": {
+      "on_sheet": 235.01
+    },
+    "Interlocking Tiles Road": {
+      "on_sheet": 3196.59
+    }
+  },
+  "proposed_row": {
+    "segments": 41,
+    "total_length_m": 7724.51,
+    "closed_polygons": 0,
+    "polygon_area_m2": 0.0
+  },
+  "alignment_centerlines_m": {
+    "170v from (785976, 1439061)": 1514.4,
+    "1231v from (786027, 1439044)": 1198.48,
+    "6v from (786020, 1439109)": 154.88,
+    "43v from (785975, 1439104)": 247.07
+  },
+  "pile_cap_clashes": [
+    {
+      "type": "Traffic signal board",
+      "tree_no": "",
+      "pier": "PM49",
+      "x": 784711.956,
+      "y": 1438503.449
+    },
+    {
+      "type": "Traffic signal board",
+      "tree_no": "",
+      "pier": "PM48",
+      "x": 784731.914,
+      "y": 1438524.472
+    },
+    {
+      "type": "300 mm metallic pipe marker",
+      "tree_no": "",
+      "pier": "PDM14",
+      "x": 786277.329,
+      "y": 1438803.186
+    },
+    {
+      "type": "Electric pole",
+      "tree_no": "",
+      "pier": "PDM3",
+      "x": 786050.794,
+      "y": 1438999.769
+    },
+    {
+      "type": "Tree",
+      "tree_no": "109B",
+      "pier": "PDM6",
+      "x": 786138.37,
+      "y": 1438971.494
+    },
+    {
+      "type": "Tree",
+      "tree_no": "110",
+      "pier": "PDM6",
+      "x": 786142.158,
+      "y": 1438969.669
+    },
+    {
+      "type": "Tree",
+      "tree_no": "110",
+      "pier": "PDM6",
+      "x": 786143.695,
+      "y": 1438968.861
+    },
+    {
+      "type": "Tree",
+      "tree_no": "114",
+      "pier": "PDM12",
+      "x": 786242.442,
+      "y": 1438854.013
+    },
+    {
+      "type": "Tree",
+      "tree_no": "118",
+      "pier": "PDM17",
+      "x": 786327.494,
+      "y": 1438728.676
+    },
+    {
+      "type": "Tree",
+      "tree_no": "124",
+      "pier": "PDM36",
+      "x": 786603.203,
+      "y": 1438266.398
+    }
+  ],
+  "orphan_blocks": {
+    "Old Madras Road": {
+      "lengths": {
+        "CenterLine": 3578.1,
+        "CENTER LINE": 201.94,
+        "RCC2": 420.72,
+        "HATCH-8": 934.29,
+        "CRASH BARRIER": 7173.45,
+        "r-geom - 11-08-2026$0$P-SHLD": 8.48,
+        "RETURN WALL": 1538.02,
+        "Defpoints_NonPlottable": 9.5,
+        "r-geom - 11-08-2026$0$Road Centrelines": 11.0,
+        "r-geom - 11-08-2026$0$SR HATCH": 1.08,
+        "r-geom - 11-08-2026$0$P-EP": 0.0,
+        "Hatch8": 4183.76,
+        "Pier Cap_Plan": 21.14,
+        "PCC": 14.39,
+        "CRASH BARRIER_1": 1916.54,
+        "Road Centrelines": 8.0,
+        "Drain": 1014.96,
+        "Rail-Existing": 3603.58,
+        "Retaining Wall": 713.74,
+        "Fencing Line": 389.14,
+        "Railway Electric Pole": 880.87,
+        "Boundary Wall": 1066.6,
+        "Cart Track": 358.24
+      },
+      "entities": {
+        "CenterLine|INSERT|Pile cap Plan-OLD MADRAS_PDM1": 3,
+        "CENTER LINE|LINE|": 12,
+        "RCC2|LWPOLYLINE|": 14,
+        "CenterLine|INSERT|*U354": 1,
+        "CenterLine|INSERT|*U302": 1,
+        "HATCH-8|HATCH|": 13,
+        "RCC2|LINE|": 17,
+        "CRASH BARRIER|LWPOLYLINE|": 14,
+        "r-geom - 11-08-2026$0$P-SHLD|LWPOLYLINE|": 1,
+        "RETURN WALL|LWPOLYLINE|": 5,
+        "Defpoints_NonPlottable|TEXT|": 18,
+        "r-geom - 11-08-2026$0$Road Centrelines|LWPOLYLINE|": 11,
+        "CenterLine|LWPOLYLINE|": 6,
+        "r-geom - 11-08-2026$0$SR HATCH|LWPOLYLINE|": 1,
+        "r-geom - 11-08-2026$0$P-EP|LWPOLYLINE|": 1,
+        "ICS_Text|INSERT|PM": 48,
+        "0|INSERT|PDM-1 TO PDM-2_Old Madras Road": 1,
+        "Defpoints|TEXT|": 1,
+        "Defpoints_NonPlottable|POINT|": 59,
+        "CenterLine|INSERT|*U224": 1,
+        "CenterLine|INSERT|*U198": 1,
+        "CenterLine|LINE|": 14,
+        "CenterLine|INSERT|*U237": 1,
+        "CenterLine|INSERT|*U250": 1,
+        "CenterLine|INSERT|*U263": 1,
+        "CenterLine|INSERT|*U211": 1,
+        "CenterLine|INSERT|*U276": 1,
+        "CenterLine|INSERT|*U289": 1,
+        "CenterLine|INSERT|*U159": 1,
+        "CenterLine|INSERT|*U172": 1,
+        "CenterLine|INSERT|*U185": 1,
+        "CenterLine|INSERT|*U315": 1,
+        "CenterLine|INSERT|*U393": 1,
+        "CenterLine|INSERT|*U445": 1,
+        "CenterLine|INSERT|*U458": 1,
+        "Defpoints_NonPlottable|LINE|": 1,
+        "0|INSERT|PDM_Group-2_Pile Cap 3-Pile": 3,
+        "CenterLine|INSERT|*U328": 1,
+        "CenterLine|INSERT|*U341": 1,
+        "CenterLine|INSERT|*U367": 1,
+        "CenterLine|INSERT|*U380": 1,
+        "0|INSERT|PDM_Group-1_Pile Cap 3-Pile": 1,
+        "CenterLine|INSERT|*U406": 1,
+        "CenterLine|INSERT|*U419": 1,
+        "CenterLine|INSERT|*U432": 1,
+        "Defpoints_NonPlottable|INSERT|A$Cc287abfc": 1,
+        "Defpoints_NonPlottable|DIMENSION|": 2,
+        "ADIM|DIMENSION|": 7,
+        "0|INSERT|A$C36b82fc5": 1,
+        "0|INSERT|PDM18_26 & 32": 1,
+        "0|INSERT|PDM24": 1,
+        "0|INSERT|Sub Structure_PDM16 & PDM17": 2,
+        "0|INSERT|Sub Structure_PDM23-28-29 & 30": 4,
+        "0|INSERT|PDM22 & PDM31_PLAN": 2,
+        "RCC2|CIRCLE|": 3,
+        "CenterLine|REGION|": 1,
+        "Hatch8|HATCH|": 7,
+        "Pier Cap_Plan|LWPOLYLINE|": 2,
+        "PCC|LWPOLYLINE|": 1,
+        "_0|INSERT|lujthr": 1,
+        "1-PIPE|LEADER|": 1,
+        "1-PIPE|MTEXT|": 1,
+        "_0|INSERT|GGEERF": 1,
+        "CRASH BARRIER_1|LWPOLYLINE|": 5,
+        "0|INSERT|*U507": 3,
+        "STR|INSERT|*U538": 2,
+        "STR|INSERT|*U511": 1,
+        "STR|INSERT|*U512": 1,
+        "Text|INSERT|PM": 15,
+        "Road Centrelines|LWPOLYLINE|": 8,
+        "Defpoints_NonPlottable|LWPOLYLINE|": 1,
+        "STR|INSERT|*U539": 4,
+        "STR|INSERT|*U510": 1,
+        "0|INSERT|*U539": 1,
+        "0|INSERT|A$C2f363e3c": 2,
+        "Hatch8|LWPOLYLINE|": 14,
+        "HATCH-8|LWPOLYLINE|": 14,
+        "Hatch8|CIRCLE|": 12,
+        "HATCH-8|CIRCLE|": 9,
+        "Hatch9|INSERT|TBM": 3,
+        "Drain|LWPOLYLINE|": 7,
+        "Rail-Existing|LWPOLYLINE|": 8,
+        "Retaining Wall|LWPOLYLINE|": 1,
+        "Fencing Line|LWPOLYLINE|": 1,
+        "Railway Electric Pole|LWPOLYLINE|": 2,
+        "Boundary Wall|LWPOLYLINE|": 3,
+        "Cart Track|LWPOLYLINE|": 2,
+        "0|INSERT|*U506": 1,
+        "BOREHOLE|INSERT|BOREHOLE": 12,
+        "0|INSERT|PDM20": 1
+      }
+    },
+    "Maruthi Seva Nagar": {
+      "lengths": {
+        "Defpoints": 5.0,
+        "Defpoints_NonPlottable": 1.0,
+        "CenterLine": 1654.33,
+        "RETURN WALL": 76.08,
+        "CRASH BARRIER": 9068.71,
+        "CENTER LINE": 15.03,
+        "r-geom - 11-08-2026$0$Road Centrelines": 1.0
+      },
+      "entities": {
+        "Defpoints|TEXT|": 1,
+        "Defpoints_NonPlottable|LWPOLYLINE|": 1,
+        "Defpoints_NonPlottable|POINT|": 49,
+        "BOREHOLE|INSERT|BOREHOLE": 24,
+        "Defpoints_NonPlottable|INSERT|BOREHOLE": 23,
+        "ICS_Text|INSERT|PM": 50,
+        "CenterLine|INSERT|Pile cap Plan4": 2,
+        "0|INSERT|A$C2f363e3c": 1,
+        "CenterLine|INSERT|*U20": 1,
+        "Hatch9|HATCH|": 1,
+        "RETURN WALL|LWPOLYLINE|": 1,
+        "CenterLine|INSERT|*U31": 1,
+        "CenterLine|INSERT|*U32": 1,
+        "CenterLine|INSERT|*U33": 1,
+        "CenterLine|INSERT|*U531": 2,
+        "CenterLine|INSERT|*U21": 1,
+        "CenterLine|INSERT|*U22": 1,
+        "CenterLine|INSERT|*U23": 1,
+        "CenterLine|INSERT|*U24": 1,
+        "CenterLine|INSERT|*U25": 1,
+        "CenterLine|INSERT|*U532": 3,
+        "CenterLine|INSERT|*U26": 1,
+        "CenterLine|INSERT|*U533": 3,
+        "CenterLine|INSERT|*U27": 1,
+        "CenterLine|INSERT|*U28": 1,
+        "CenterLine|INSERT|*U29": 1,
+        "CenterLine|INSERT|*U30": 1,
+        "CenterLine|INSERT|*U534": 3,
+        "CenterLine|INSERT|*U17": 1,
+        "CenterLine|INSERT|*U34": 1,
+        "CenterLine|INSERT|*U35": 1,
+        "CenterLine|INSERT|*U36": 1,
+        "Light|INSERT|*U8": 1,
+        "CenterLine|LINE|": 3,
+        "CRASH BARRIER|INSERT|PM-1 TO PM-2_Maruthisevanagar": 1,
+        "CENTER LINE|LINE|": 1,
+        "RCC1|INSERT|A$C7d5cf8d2": 2,
+        "CRASH BARRIER|LWPOLYLINE|": 13,
+        "r-geom - 11-08-2026$0$Road Centrelines|LWPOLYLINE|": 1,
+        "Defpoints|LWPOLYLINE|": 5,
+        "CenterLine|LWPOLYLINE|": 1,
+        "CenterLine|INSERT|*U91": 1,
+        "CenterLine|INSERT|*U535": 7,
+        "CenterLine|INSERT|*U76": 1,
+        "CenterLine|INSERT|*U79": 1,
+        "CenterLine|INSERT|*U82": 1,
+        "CenterLine|INSERT|*U64": 1,
+        "CenterLine|INSERT|*U67": 1,
+        "CenterLine|INSERT|*U70": 1,
+        "CenterLine|INSERT|*U73": 1,
+        "CenterLine|INSERT|*U85": 1,
+        "CenterLine|INSERT|*U88": 1
+      }
+    }
+  },
+  "metadata": {
+    "acad_version": "AC1018",
+    "tdcreate": "2026-12-06 09:44:22",
+    "tdupdate": "2026-12-05 19:13:44",
+    "file_dates": {
+      "pdf_mtime": "2026-12-05 19:17 local",
+      "dxf_mtime": "2026-12-05 19:52 local"
+    },
+    "embedded_dates": [
+      "Utility Details 04-12-2026 (title)",
+      "Tree 23-9-2026 (tree survey layer)",
+      "r-geom - 11-08-2026 (road geometry xref)",
+      "Drawing of Bengaluru of Flyover location 3.5 km 2026 05 11 Final Data (survey xref)"
+    ],
+    "plotted_extents_dxf": {
+      "xmin": 784420,
+      "xmax": 787430,
+      "ymin": 1436950,
+      "ymax": 1439345
+    },
+    "corridor": {
+      "west_end": "PM49 (E 784693, N 1438519) towards Maruthi Seva Nagar",
+      "rotary_centre": [
+        786000.31,
+        1439083.31
+      ],
+      "rotary_radius_m": 40.0,
+      "pdm_end": "PDM36 (E 786596, N 1438266)",
+      "south_end": "T-junction at road chainage 2+429 (E 786696, N 1436958)",
+      "pm_chainage": "CH 0+018.000 to CH 1+410.000",
+      "pdm_chainage": "CH 0+021.5 to CH 0+991.5",
+      "road_chainage": "0+000 to 2+429"
+    }
+  },
+  "legend_mapping": {
+    "Pile concreting finished": "Hatch8 SOLID ACI 3 (bright green) inside pile circle r=0.5 m",
+    "Pile concreting can be done": "Hatch8 SOLID ACI 40 (orange) - 0 field instances",
+    "Pile concreting cannot be done": "Hatch8 SOLID ACI 242 (red)",
+    "BWSSB Waterline pipe (modelspace legend sample)": "_0 layer ACI 84 double line + end ellipses (pipe-segment symbol; also block lujthr)",
+    "Trees (paper-space legend)": "POLYLINE closed 8-vertex circle d=5.42 m on Tree 23-9-2026, ACI 84 (also ACI 40 variant, not in legend)",
+    "Electric Poles (paper-space legend)": "block A$C4EE10A13 (nests block EP: circle d=4 m + line on layer Electric Poles, text EP)",
+    "Transformer (paper-space legend)": "block A$C2C5814C9 (TR geometry: 2 ellipses + 3 lines, text TR, layer Transformer, ACI 1 red)",
+    "Name Board (paper-space legend)": "block ...$0$NB",
+    "Traffic Signal Board (paper-space legend)": "block ...$0$SB (text S.B)",
+    "BWSSB Pipeline (paper-space legend)": "LWPOLYLINE layer 0, ACI 5 blue, linetype FENCELINE1"
+  },
+  "reconciliation": {
+    "total_completed_23": {
+      "table": 23,
+      "extracted": 23,
+      "match": true,
+      "note": "legend-green (ACI 3) finished piles; all on PDM side; PDF independently shows 23 bright-green discs"
+    },
+    "work_front_108": {
+      "table": 108,
+      "pdm_piers": 36,
+      "piles_per_pdm_cap": 3,
+      "design_piles": 108,
+      "piles_drawn_on_pdm_side": 351,
+      "note": "36 PDM piers x 3-pile caps = 108; PDM1-PDM6 and PDM25 have no piles drawn"
+    },
+    "dark_green_aci84": {
+      "count": 156,
+      "note": "renders green in PDF but is not the legend colour; excluded from TOTAL COMPLETED"
+    },
+    "red_piles_near_pipeline": {
+      "red_total": 100,
+      "within_1m": 68,
+      "within_3m": 78
+    },
+    "pdf_vs_dxf_pile_status": "267 Hatch8 pile discs matched 1:1 in PDF vector fills, 0 status changes; +12 RCC2 relocated piles (P-1/P-2/P-3) also match"
+  },
+  "data_quality_flags": [
+    "Top-right modelspace legend/status table is a PILE-STATUS legend, not a utility legend; utility legend lives in paper space (Layout1).",
+    "Legend group + \"TOWARDS OLD MADRAS ROAD\" label were moved in the DXF after the PDF export (7 RANSAC outliers; 207 other labels fit at 0.07 pt).",
+    "Stacked same-block copies < 1 m removed: {'Electric pole': 7, 'Name board': 4, 'Traffic signal board': 2} (verified visually in PDF).",
+    "Survey EP blocks: 2 of 5 coincide (0.02 m, 0.26 m) with anonymous EP symbols -> same physical pole drawn twice under different block names.",
+    "Every pile drawn twice (Hatch8 circle + RCC2 dashed circle); de-duplicated at 0.2 m.",
+    "Off-sheet duplicate of the alignment (CRASH BARRIER ~14.0 km of polylines, 13 BOREHOLE hatches, 2 Hatch8 hatches) at E~780000 - not plotted.",
+    "Blocks 'Old Madras Road' and 'Maruthi Seva Nagar' are defined but never inserted: Drain, Boundary Wall, Rail-Existing, Railway Electric Pole, Fencing Line, Cart Track exist ONLY there (not plotted).",
+    "Layers Electric Line / Electric Earth Cable hold only EP symbol inserts, no cable linework; REQ.ROW, LAQ, Working Space, Footpath, Light are empty in modelspace.",
+    "Proposed ROW: 41 open segments, no closed polygon at junctions -> inside/outside decided by perpendicular-ray parity test (80 m rays, 18 directions).",
+    "BWSSB pipeline has a twin pair of 632 m polylines 2.45 m apart along PDM - either two parallel mains or a duplicate.",
+    "Trees: 32 drawn in ACI 40 (orange), not explained by any legend; tree numbers 19-28 and 83 used twice; one label \"70 to 81\" covers a group; numbers 70-81, 87-99, 101 absent as single labels.",
+    "Tree layer dated 23-9-2026 and survey xref 2026-05-11: field state may predate the 04-12-2026 title date."
+  ]
+}

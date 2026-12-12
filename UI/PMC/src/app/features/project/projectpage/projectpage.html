@@ -1,0 +1,87 @@
+<section class="project-presentation">
+<header class="page-header">
+  <div class="header-info">
+    <h1>B-SMILE | Bengaluru Smart Infrastructure Limited</h1>
+    <p class="lead-text">
+      Construction of Elevated Rotary Flyover at IOC Junction and Construction of Additional 2 Lane ROB at
+      Baiyyappanahalli Railway Level crossing on EPC Mode-Lumpsum, Turnkey with Allowable Price Escalation basis
+    </p>
+
+    <div class="header-badges-container">
+      <div class="sheet-pill">
+        {{ filteredSlides().length }} of 62 Sheets Displayed
+      </div>
+
+<div class="cost-box">
+  <span class="cost-label">CIVIL CONST. COST:</span>
+  <span class="cost-value">₹351.90 Cr</span>
+</div>
+
+<div class="cost-box">
+  <span class="cost-label">TOTAL PROJECT COST:</span>
+  <span class="cost-value">₹436.45 Cr</span>
+</div>
+    </div>
+  </div>
+</header>
+  <div class="presentation-layout">
+    <!-- Sidebar Navigation -->
+  <aside class="sheet-sidebar">
+  <h3>Quick Jump (62 Sheets)</h3>
+  <div class="sheet-nav-grid">
+    @for (slide of slides(); track slide.id) {
+      <button 
+        type="button" 
+        class="nav-pill"
+        [class.active-pill]="activeModalSlide()?.id === slide.id"
+        (click)="scrollToSheet(slide.sheetNo)">
+        {{ slide.sheetNo }}
+      </button>
+    }
+  </div>
+</aside>
+
+    <!-- Slide Cards Display -->
+    <main class="slides-container">
+      @for (slide of filteredSlides(); track slide.id) {
+        <article class="content-card" [id]="'sheet-' + slide.sheetNo">
+          <!-- TOP: Title Bar -->
+          <div class="slide-header">
+            <span class="sheet-badge">Sheet {{ slide.sheetNo }}</span>            
+          </div>
+          <!-- BELOW: Photo (Left) + Content (Right) -->
+          <div class="slide-body">
+  <div class="image-wrapper" (click)="openModal(slide)">
+    <img [src]="slide.imageSrc" [alt]="slide.title" loading="lazy">
+    <span class="zoom-hint">Click to Enlarge</span>
+  </div>
+</div>
+        </article>
+      } @empty {
+        <div class="empty-state">
+          <p>No sheets match your search query or selected section.</p>
+        </div>
+      }
+    </main>
+  </div>
+</section>
+
+<!-- Fullscreen Lightbox Modal -->
+@if (activeModalSlide(); as modalSlide) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div class="modal-window" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Sheet {{ modalSlide.sheetNo }}: {{ modalSlide.title }}</h3>
+        <button type="button" class="btn-close" (click)="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img [src]="modalSlide.imageSrc" [alt]="modalSlide.title">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-nav" (click)="navigateModal(-1)">&larr; Previous</button>
+        <span>Sheet {{ modalSlide.sheetNo }} of 80</span>
+        <button type="button" class="btn-nav" (click)="navigateModal(1)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+}

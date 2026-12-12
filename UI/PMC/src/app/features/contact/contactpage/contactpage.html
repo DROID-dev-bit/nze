@@ -1,0 +1,198 @@
+<main class="page-container">
+  <section class="top-bar" aria-label="Department and Contact Form Controls">
+    <!-- Row 1: Department Input -->
+    <div class="top-left mb-3">
+      <div class="control-row dept-row">
+        <div class="select-group">
+          <label for="departmentSelect" class="field-label">DEPARTMENT</label>
+          <select id="deptSerialSelect" class="select-box serial-select" aria-label="Department Serial Number"
+            [disabled]="isLoadingDepartments()" [ngModel]="selectedDeptSerial()"
+            (ngModelChange)="selectedDeptSerial.set($event)">
+            <option value="" disabled>Select Serial No.</option>
+            @for (slNo of serialNumbers(); track slNo) {
+            <option [value]="slNo">{{ slNo }}</option>
+            }
+          </select>
+        </div>
+        <input id="departmentInput" type="text" class="input-box" placeholder="Enter department name"
+          [ngModel]="departmentInput()" (ngModelChange)="departmentInput.set($event)" [readonly]="isViewingDepartment()"
+          [class.bg-light]="isViewingDepartment()" (keyup.enter)="addDepartment()" />
+
+        <div class="button-group">
+          <button id="addDepartmentBtn" type="button" class="btn btn-primary"
+            style="background-color: #1d5cff; border-color: #1d5cff; color: #ffffff;" (click)="addDepartment()">
+            + Add Department
+          </button>
+
+          <button id="viewDepartmentBtn" type="button" class="btn btn-secondary"
+            style="background-color: #64748b; border-color: #64748b; color: #ffffff;" (click)="viewDepartment()">
+            View
+          </button>
+
+          <button id="editDepartmentBtn" type="button" class="btn btn-warning"
+            style="background-color: #d97706; border-color: #d97706; color: #ffffff;"
+            (click)="openEditDepartmentModal()">
+            Edit
+          </button>
+
+          <button id="deleteDepartmentBtn" type="button" class="btn btn-danger"
+            style="background-color: #dc2626; border-color: #dc2626; color: #ffffff;" (click)="deleteDepartments()">
+            Delete
+          </button>
+
+          <button id="printDepartmentBtn" type="button" class="btn btn-secondary"
+            style="background-color: #2f5d7c; border-color: #2f5d7c; color: #ffffff;">
+            Print
+          </button>
+
+          <button type="button" class="btn btn-info" (click)="openDepartmentHelpModal()">Help</button>
+
+          <div class="status-inline" aria-live="polite">
+            @if (addDeptStatus() === 'success') {
+            <span class="status-badge success" title="Department added successfully">✓ Department added</span>
+            } @else if (addDeptStatus() === 'error') {
+            <span class="status-badge error" title="Failed to add department">✕ Failed to add department</span>
+            }
+
+            @if (addContactStatus() === 'success') {
+            <span class="status-badge success" title="Contact added successfully">✓ Contact added</span>
+            } @else if (addContactStatus() === 'error') {
+            <span class="status-badge error" title="Failed to add contact">✕ Failed to add contact</span>
+            }
+
+            @if (deleteStatus() === 'success') {
+            <span class="status-badge success" title="Deleted successfully">✓ All departments deleted</span>
+            } @else if (deleteStatus() === 'error') {
+            <span class="status-badge error" title="Failed to delete">✕ Failed to delete departments</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Contact Inputs -->
+    <div class="top-right w-100">
+      <div class="select-group">
+        <label for="departmentSelect" class="field-label">CONTACT</label>
+        <select id="departmentSelect" class="select-box" [ngModel]="selectedDepartment()"
+          (ngModelChange)="selectedDepartment.set($event)">
+          <option value="" disabled>Select department</option>
+          @for (dept of departments(); track dept) {
+          <option [value]="dept">{{ dept }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="contact-inputs-group">
+        <div class="contact-inputs-row">
+          <input id="divisionInput" type="text" class="contact-field" placeholder="Division" [ngModel]="divisionInput()"
+            (ngModelChange)="divisionInput.set($event)" />
+          <input id="nameInput" type="text" class="contact-field" placeholder="Name" [ngModel]="nameInput()"
+            (ngModelChange)="nameInput.set($event)" />
+          <input id="designationInput" type="text" class="contact-field" placeholder="Designation"
+            [ngModel]="designationInput()" (ngModelChange)="designationInput.set($event)" />
+          <input id="contactNoInput" type="text" class="contact-field" placeholder="Contact No."
+            [ngModel]="contactNoInput()" (ngModelChange)="contactNoInput.set($event)" />
+          <input id="emailIdInput" type="email" class="contact-field" placeholder="Email Id" [ngModel]="emailIdInput()"
+            (ngModelChange)="emailIdInput.set($event)" />
+          <input id="addressInput" type="text" class="contact-field" placeholder="Address" [ngModel]="addressInput()"
+            (ngModelChange)="addressInput.set($event)" (keyup.enter)="addContact()" />
+        </div>
+      </div>
+      <button id="addContactBtn" type="button" class="btn btn-accent" (click)="addContact()">
+        + Add Contact
+      </button>
+    </div>
+  </section>
+
+  <!-- Bottom: Contact Details List -->
+  <section class="contact-details-panel" aria-labelledby="contactDetailsHeading">
+    <div class="panel-header">
+      <h2 id="contactDetailsHeading" class="panel-title">CONTACT DETAILS</h2>
+      <span class="record-count">{{ contacts().length }} {{ contacts().length === 1 ? 'contact' : 'contacts' }}</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="details-table">
+        <thead>
+          <tr>
+            <th>Sl.No</th>
+            <th>Department</th>
+            <th>Division</th>
+            <th>Name</th>
+            <th>Designation</th>
+            <th>Contact No.</th>
+            <th>Email Id</th>
+            <th>Address</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of contacts(); track $index) {
+          <tr>
+            <td><span class="dept-badge">{{ $index + 1 }}</span></td>
+            <td>{{ c.department || 'General' }}</td>
+            <td>{{ c.division || 'General' }}</td>
+            <td class="cell-strong">{{ c.name }}</td>
+            <td>{{ c.designation }}</td>
+            <td>{{ c.contactNo }}</td>
+            <td>{{ c.emailId }}</td>
+            <td class="cell-muted address-cell">
+              @for (line of formatAddressLines(c.address); track $index) {
+              <div class="address-line">{{ line }}</div>
+              }
+            </td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button type="button" class="btn-action btn-edit" (click)="onEdit(c)" aria-label="Edit contact">
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                  </svg>
+                  <span>Edit</span>
+                </button>
+
+                <button type="button" class="btn-action btn-delete" (click)="onDelete(c)" aria-label="Delete contact">
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd"
+                      d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  <span>Delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="9" class="empty-state">No contacts added yet.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="control-row">
+      <div class="button-group">
+        <button id="printDepartmentBtn" type="button" class="btn btn-secondary"
+          style="background-color: #2f5d7c; border-color: #2f5d7c; color: #ffffff;">
+          Print
+        </button>
+        <button type="button" class="btn btn-info" (click)="openContactHelpModal()">Help</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<app-view-department [isOpen]="isViewDepartmentModalOpen()" [department]="viewedDepartment()"
+  (closed)="closeViewDepartmentModal()" />
+
+<app-edit-department [isOpen]="isEditDepartmentModalOpen()" [departmentData]="editingDepartmentInfo()"
+  (closeModal)="closeEditDepartmentModal()" (saveDepartment)="onSaveDepartment($event)" />
+
+<app-edit-contact [isOpen]="isEditModalOpen()" [contact]="selectedContact()" (closed)="onCloseEditModal()"
+  (saved)="onSaveEditedContact($event)" />
+
+<app-department-help-modal [isOpen]="isDepartmentHelpModalOpen()" (closed)="closeDepartmentHelpModal()" />
+
+<app-contact-help-modal [isOpen]="isContactHelpModalOpen()" (closed)="closeContactHelpModal()" />

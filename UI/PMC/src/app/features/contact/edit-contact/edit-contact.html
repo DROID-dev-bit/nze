@@ -1,0 +1,126 @@
+@if (isOpen()) {
+  <div
+    class="modal fade show d-block"
+    tabindex="-1"
+    role="dialog"
+    aria-modal="true"
+    style="background: rgba(15, 23, 42, 0.55);"
+  >
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-3">
+        <div
+          class="modal-header text-white py-2 px-3 d-flex align-items-center"
+          style="background: linear-gradient(90deg, #23435a 0%, #2f5d7c 100%);"
+        >
+          <h6 class="modal-title fw-semibold mb-0 lh-sm">Edit Contact</h6>
+          <button
+            type="button"
+            class="btn-close btn-close-white ms-auto p-1"
+            aria-label="Close"
+            (click)="onCancel()"
+          ></button>
+        </div>
+
+        <form [formGroup]="editForm" (ngSubmit)="onSubmit()">
+          <div class="modal-body p-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-medium">ID</label>
+                <input
+                  type="text"
+                  class="form-control bg-light"
+                  formControlName="id"
+                  readonly
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-medium">Department</label>
+                <input
+                  type="text"
+                  class="form-control bg-light"
+                  formControlName="department"
+                  readonly
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-medium">Division</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="division"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-medium">Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="name"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-medium">Designation</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="designation"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-medium">Contact No.</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="contactNo"
+                />
+              </div>
+
+              <!-- Left Column: Email ID + Action Buttons -->
+              <div class="col-md-6 d-flex flex-column justify-content-between">
+                <div>
+                  <label class="form-label fw-medium">Email ID</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    formControlName="emailId"
+                  />
+                </div>
+
+                <div class="pt-3">                
+                  <div class="d-flex gap-2">
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary"
+                      (click)="onCancel()"
+                    >
+                      Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary px-4">
+                      Save Changes
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Address -->
+              <div class="col-md-6">
+                <label class="form-label fw-medium">Address</label>
+                <textarea
+                  rows="7"
+                  class="form-control"
+                  formControlName="address"
+                  style="white-space: pre-wrap;"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+}

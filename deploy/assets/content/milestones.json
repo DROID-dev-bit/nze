@@ -1,0 +1,16 @@
+{
+ "title": "Milestones as per contract",
+ "subtitle": "The nine payment milestones of the EPC contract, with the share of the contract value earned at each, and progress certified so far",
+ "pdf": "assets/pdfs/Milestone%20as%20Per%20Contract.pdf",
+ "durations": {
+  "1": 1,
+  "2": 5,
+  "3": 2,
+  "4": 4,
+  "5": 4,
+  "6": 4,
+  "7": 1,
+  "8": 2,
+  "9": 1
+ }
+}

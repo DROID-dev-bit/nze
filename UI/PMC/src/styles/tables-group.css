@@ -1,0 +1,69 @@
+/* Progress tables (stage ladder, phase items): "Progress" is a group of four columns
+   (track · completed % · target % · achieved %), shown with a two-row header. */
+
+.mt thead tr:first-child th.grp { text-align: center; color: var(--ink-2); font-weight: 700; letter-spacing: .02em; padding-bottom: 6px; border-bottom: 1px solid rgba(22, 35, 46, .14); }
+.mt thead th[rowspan="2"] { vertical-align: middle; }
+.mt thead tr.sub th { font-size: .7rem; padding-top: 6px; padding-bottom: 6px; border-left: 1px solid rgba(22, 35, 46, .09); }
+.mt thead tr.sub th.num { text-align: right; }
+
+/* both header rows stay on top while the table scrolls: the second row sits below the first */
+.mt thead tr:first-child th { top: 0; }
+.mt thead tr.sub th { top: var(--th1, 33px); }
+.mt:has(tr.sub) { --th1: 33px; }
+
+.mt td.trk { min-width: 90px; }
+.mt td.trk .pbar { min-width: 70px; }
+.mt td.cmp { font-weight: 700; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* the table boxes scroll inside themselves on small screens, with scrollbars that can be seen and grabbed */
+.tscroll { overflow: auto; max-width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: auto; scrollbar-color: #9aa8b6 #edf1f4; }
+.tscroll::-webkit-scrollbar { width: 11px; height: 11px; }
+.tscroll::-webkit-scrollbar-track { background: #edf1f4; border-radius: 8px; }
+.tscroll::-webkit-scrollbar-thumb { background: #9aa8b6; border-radius: 8px; border: 2px solid #edf1f4; }
+.tscroll::-webkit-scrollbar-thumb:hover { background: #6f7f8f; }
+.tscroll .mt:has(tr.sub) { min-width: 860px; }
+@media (max-width: 575px) { .tscroll .mt:has(tr.sub) { min-width: 820px; } }
+
+/* status and dates may wrap in these wider tables so the row fits the box */
+.mt:has(tr.sub) td.text-nowrap { white-space: normal !important; }
+.mt:has(tr.sub) .rag-d { white-space: normal; display: block; }
+.mt:has(tr.sub) th, .mt:has(tr.sub) td { padding-left: 10px; padding-right: 10px; }
+.mt:has(tr.sub) thead th { white-space: normal; line-height: 1.25; }
+.mt:has(tr.sub) td.nm { min-width: 130px; }
+.mt:has(tr.sub) thead tr.sub th { white-space: nowrap; }
+
+/* ---- headers: bold, darker ink, a soft steel-blue tint (every table and the phase list) ---- */
+:root { --th-tint: #eaf1f8; --th-tint-2: #dde8f3; --th-line: #c9d7e6; --th-ink: #33465f; }
+.mt th, table.table > thead > tr > th, table.details-table th, .phead {
+  background: var(--th-tint) !important; color: var(--th-ink) !important; font-weight: 700 !important; border-bottom: 1px solid var(--th-line) !important;
+}
+.mt thead tr:first-child th.grp, .phead > .hgrp { background: var(--th-tint-2) !important; color: #24384f !important; letter-spacing: .03em; }
+.phead > .hgrp { margin-top: -10px; padding-top: 10px; }
+.phead > .hgrp::after { border-bottom-color: var(--th-line) !important; }
+.mt thead tr:first-child th.grp { border-bottom-color: var(--th-line) !important; }
+.mt thead tr.sub th, .phead > .hsub { font-weight: 650 !important; }
+.mt th small { color: #5b6f86; }
+.phead > .hgrp { margin-left: var(--cl, -7px); margin-right: var(--cl, -7px); }
+.phead > .hgrp::after { left: 0 !important; right: 0 !important; }
+
+/* ---- headers v2: bold, bigger, richer professional blue (every table and the phase list) ---- */
+:root { --th-tint: #dbe7f5; --th-tint-2: #c9daef; --th-sub: #e8f0fa; --th-line: #b7cbe3; --th-ink: #1f3b5c; }
+.mt th, table.table > thead > tr > th, table.details-table th, .phead {
+  background: var(--th-tint) !important; color: var(--th-ink) !important; font-weight: 800 !important;
+  font-size: .88rem !important; letter-spacing: .01em; border-bottom: 2px solid var(--th-line) !important;
+}
+.mt th, table.table > thead > tr > th, table.details-table th { padding-top: 11px; padding-bottom: 11px; }
+.phead > span { font-size: .88rem; font-weight: 800; color: var(--th-ink); }
+.mt thead tr:first-child th.grp, .phead > .hgrp { background: var(--th-tint-2) !important; color: var(--th-ink) !important; font-size: .9rem !important; font-weight: 800 !important; letter-spacing: .04em; }
+.mt thead tr.sub th { background: var(--th-sub) !important; font-size: .8rem !important; font-weight: 700 !important; border-bottom: 2px solid var(--th-line) !important; }
+.phead > .hsub { background: var(--th-sub); font-size: .8rem !important; font-weight: 700 !important; margin-left: var(--cl, -7px); margin-right: var(--cl, -7px); margin-bottom: -10px; padding-bottom: 10px; padding-left: 4px; padding-right: 4px; }
+.mt thead tr:first-child th.grp { border-bottom: 1px solid var(--th-line) !important; }
+.phead > .hgrp::after { border-bottom: 1px solid var(--th-line) !important; }
+.mt th small { color: #4a6385; font-weight: 600; }
+.mt thead th, .phead > span { line-height: 1.25; }
+.mt:has(tr.sub) thead tr.sub th { white-space: normal; }
+/* the second header row sits under a taller first row */
+.mt:has(tr.sub) { --th1: 38px; }
+
+/* every table header centred */
+:is(table.mt, table.table, table.details-table) thead th, .phead > span { text-align: center !important; justify-content: center !important; vertical-align: middle !important; }

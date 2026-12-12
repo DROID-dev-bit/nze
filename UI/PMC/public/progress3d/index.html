@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Baiyyappanahalli Rotary · Live Progress · Siddi Shakthi Projects</title>
+  <link rel="icon" type="image/png" href="img/siddi-mark-64.png" />
+<meta name="theme-color" content="#8A1E18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Rotary Live">
+<link rel="apple-touch-icon" href="img/app-icon-180.png">
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+<script src="/assets/protect.js"></script>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-text">
+        <div class="brand-stack">
+        <div class="brand-title" id="proj-name">Baiyyappanahalli Rotary Corridor</div></div>
+        <div class="brand-sub" id="proj-sub"></div>
+      </div>
+    </div>
+    <div class="topbar-mid">
+      <div class="seg" id="mode-seg" role="tablist" aria-label="Data source">
+        <button class="on" data-mode="simulation" title="Timeline simulation">Demo</button>
+        <button data-mode="live" title="Live camera CV">Live</button>
+      </div>
+      <div class="feed-badge" id="feed-badge"><span class="dot"></span><span id="feed-text">Demo Mode: Timeline Simulation</span></div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn ghost" id="btn-json">State JSON</button>
+      <button class="btn ghost" id="btn-sources">Sources &amp; layers</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="viewport" id="viewport">
+      <div id="canvas-host"></div>
+
+      <!-- Left stack: compact analytics (top) + legend (bottom) -->
+      <div class="left-stack">
+      <aside class="rail card" aria-label="Progress analytics">
+        <div class="kpi-hero">
+          <div class="eyebrow">Overall completion</div>
+          <div class="hero-row">
+            <div class="hero" id="kpi-overall">0%</div>
+            <div class="hero-meta">
+              <div id="kpi-asof">as of —</div>
+              <div id="kpi-var" class="var">—</div>
+            </div>
+          </div>
+          <div class="bar big"><i id="bar-overall"></i><b id="bar-overall-plan" class="plan-mark" title="Planned"></b></div>
+        </div>
+        <div class="kpi-pair">
+          <div class="kpi">
+            <div class="kpi-line"><span class="eyebrow">Flyover</span><span class="kpi-val" id="kpi-fly">0%</span></div>
+            <div class="bar"><i id="bar-fly"></i><b id="bar-fly-plan" class="plan-mark"></b></div>
+            <div class="kpi-sub" id="kpi-fly-sub"></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-line"><span class="eyebrow">At-grade</span><span class="kpi-val" id="kpi-ag">0%</span></div>
+            <div class="bar"><i id="bar-ag"></i><b id="bar-ag-plan" class="plan-mark"></b></div>
+            <div class="kpi-sub" id="kpi-ag-sub"></div>
+          </div>
+        </div>
+        <div class="status-grid" id="status-grid" aria-label="Component status"></div>
+        <details class="disclosure structs">
+          <summary>Structures <span class="hint">click to focus</span></summary>
+          <div id="struct-list" class="struct-list"></div>
+        </details>
+      </aside>
+      <div class="legend-float card collapsed" id="legend"></div>
+      </div>
+
+      <!-- Top-centre: navigation modes (rendered by nav.js) -->
+      <div id="nav-modes" class="nav-modes"></div>
+
+      <!-- Right: Show panel + inspector -->
+      <div class="right-stack">
+        <details class="show-box" id="show-box">
+          <summary class="btn">Show</summary>
+          <div class="show-body">
+          <div id="show-panel" class="card"></div>
+          <div class="card display-card" id="display-toggles">
+            <label class="tog"><input type="checkbox" id="f-fly" checked /> Flyover components</label>
+            <label class="tog"><input type="checkbox" id="f-ag" checked /> At-grade components</label>
+            <label class="tog"><input type="checkbox" id="f-ghost" checked /> Planned (ghost) items</label>
+            <label class="tog"><input type="checkbox" id="f-labels" checked /> Structure labels</label>
+            <label class="tog" title="Colour completed work by its CAD drawing layer instead of as-built materials (concrete, asphalt, markings)"><input type="checkbox" id="f-drawcol" /> Drawing-layer colours</label>
+            <div class="card-h sub">Drawing context</div>
+            <div id="ctx-toggles"></div>
+          </div>
+          </div>
+        </details>
+        <section class="card inspector" id="inspector" aria-label="Inspector">
+          <div class="card-h">Inspector</div>
+          <div class="empty">Click any pier, span, approach or road segment in the 3D view to inspect its name, connectivity, drawing layer and completion date.</div>
+        </section>
+      </div>
+
+      <div class="view-tools">
+        <button class="chip" data-view="overview">Overview</button>
+        <button class="chip" data-view="JN">Rotary</button>
+        <button class="chip" data-view="PM">Arm A · PM</button>
+        <button class="chip" data-view="PDM">Arm B · PDM</button>
+        <button class="chip" data-view="PL">South · PL</button>
+      </div>
+      <div class="hover-tip" id="hover-tip"></div>
+      <div class="loading" id="loading">Loading corridor model…</div>
+    </section>
+  </main>
+
+  <!-- Bottom: timeline -->
+  <footer class="timeline" id="timeline">
+    <div class="tl-controls">
+      <div class="seg small" id="interval-seg" aria-label="Reporting interval">
+        <button class="on" data-int="15d">15-day</button>
+        <button data-int="1m">1-month</button>
+      </div>
+      <div class="transport">
+        <button class="icon" id="b-first" title="First report" aria-label="First report"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="icon" id="b-prev" title="Previous report" aria-label="Previous report"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+        <button class="icon play" id="b-play" title="Play / pause" aria-label="Play"><svg viewBox="0 0 24 24" id="play-ico"><path d="M7 5v14l12-7z"/></svg></button>
+        <button class="icon" id="b-next" title="Next report" aria-label="Next report"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+        <button class="icon" id="b-last" title="Last report" aria-label="Last report"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      </div>
+      <select id="speed" aria-label="Playback speed">
+        <option value="1400">0.5×</option>
+        <option value="800" selected>1×</option>
+        <option value="400">2×</option>
+        <option value="180">4×</option>
+      </select>
+      <div class="tl-legend">
+        <span><i class="sw actual"></i>Actual</span>
+        <span><i class="sw planned"></i>Planned</span>
+      </div>
+      <div class="tl-date">
+        <div id="tl-date">—</div>
+        <div id="tl-frame" class="muted">—</div>
+      </div>
+    </div>
+    <div class="tl-main">
+      <div class="scurve-host" id="scurve"></div>
+      <div class="scrub-wrap">
+        <div class="ms-row" id="ms-row"></div>
+        <input type="range" id="scrub" min="0" max="1" value="0" step="1" aria-label="Timeline" />
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-h"><div id="drawer-title">State</div><button class="btn ghost" id="drawer-close">Close</button></div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </div>
+
+  <div id="help-overlay" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

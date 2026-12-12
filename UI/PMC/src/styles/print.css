@@ -1,0 +1,130 @@
+/*
+ * Printing any page or tab (loaded last from src/styles.css).
+ * Paper: A4 portrait with narrow margins; pages that are wide (the progress tables, the WORK CALENDAR, the schedule)
+ * print landscape: src/app/print-head.ts sets the page size for the page on screen (html.print-wide) and keeps the print
+ * header (project, page title, "as on" date) up to date. Any element can ask for landscape with the class print-landscape.
+ * On paper: no navigation, tabs, buttons, filters, period switches or drawers; content full width on white; cards flat;
+ * tables keep their rows whole and repeat their header on every page; colours print as on screen.
+ */
+
+@page {
+  size: A4 portrait;
+  margin: 11mm 10mm 13mm;
+  @bottom-left { content: "SSP Project Monitoring System"; font: 500 7.5pt Inter, system-ui, sans-serif; color: #6b7785; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 500 7.5pt Inter, system-ui, sans-serif; color: #6b7785; }
+}
+
+/* the print header lives at the top of <body>; it shows on paper only */
+.print-head { display: none; }
+
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  /* html body: system.css (loaded after this file) paints the body with !important */
+  html, html body { background: #fff !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+  body { display: block !important; font-size: 10pt; color: #16232e; }
+
+  /* ---- the header: project name, page title, as on date */
+  .print-head {
+    display: flex !important; justify-content: space-between; align-items: flex-end; gap: 12px;
+    margin: 0 0 9px; padding: 0 0 6px; border-bottom: 2px solid #12355b; break-inside: avoid; break-after: avoid;
+    font-family: inherit; background: #fff;
+  }
+  .print-head .ph-l { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .print-head .ph-p { font-size: 8pt; font-weight: 600; color: #5b6b7c; letter-spacing: .01em; }
+  .print-head .ph-t { font-size: 13pt; font-weight: 700; color: #12355b; line-height: 1.2; }
+  .print-head .ph-r { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex: none; font-size: 8pt; color: #5b6b7c; text-align: right; }
+  .print-head .ph-d { font-weight: 600; color: #16232e; }
+
+  /* ---- no navigation or controls on paper */
+  .topbar, nav.navbar, .sidebar, #sidebar, .foot, .site-foot, .govbar, .site-nav, .skip,
+  m-view-tabs, .views, .no-print, .noprint, .per, m-period, m-cal,
+  .btn, .ico, .rg-pen, select, .form-select, input, textarea, .form-control, .form-check, label.wc-filter,
+  .seg, .ap-seg, .wc-tools, .wc-nav, .fs-chips, .dl-chips, .ph-tabs, [role="tablist"], .tabs2,
+  .rm-drawer, .rm-scrim, .ap-drawer, .ap-bar, .ap-back, .offcanvas, .offcanvas-backdrop, .modal, .modal-backdrop, .toast, .toast-container,
+  .dropdown-menu, .tooltip, .popover, .spinner-border, .loading, .tb-stk, .clock,
+  .ip-tools, .rm-tools, .dl-tools, .dd-tools, .pb-tools, .nt-tools, .sv-tools, .bi-tools, .rg-tools,
+  .bi-chevron-right, .bi-chevron-down, .bi-chevron-up, .bi-box-arrow-up-right, .bi-arrow-right
+  { display: none !important; }
+  /* a heading's own small icons stay; text links read as text */
+  a { color: inherit !important; text-decoration: none !important; }
+
+  /* ---- the content uses the whole sheet */
+  .page, .content, main, .mon-page, app-root { display: block !important; width: auto !important; max-width: none !important; height: auto !important;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fff !important; grid-template-columns: none !important; }
+  .mon-page > * + * { margin-top: 10px; }
+  .container, .container-fluid, .container-xl, .content .container { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .content .row { margin-left: 0 !important; margin-right: 0 !important; }
+
+  /* ---- cards: flat, thin rule, kept whole when small */
+  .mcard, .card, .panel, .mhero, .pg-head, .kpi, .kpi2, .ab-card, .ap-card { box-shadow: none !important; }
+  .mcard, .card { border: 1px solid #d7dee7 !important; border-radius: 6px !important; padding: 10px 12px; }
+  .mcard.flush, .mcard.rg-month { padding: 0; }
+  .kpi, .kpi2, .mhero, figure, img, svg, canvas, .card-body > .row { break-inside: avoid; }
+  /* progress lists drawn as grids (not tables): rows whole, header kept with the first row */
+  .prow, .phead, .plist-h, .ms-row, .wc-r { break-inside: avoid; }
+  .phead, .plist-h { break-after: avoid; }
+  /* not-started rows show planned start / end in the narrow Target / Achieved columns; status date ranges on one line */
+  .prow > .pc.nsd { font-size: 6.8pt !important; line-height: 1.15; white-space: normal !important; text-align: center; }
+  .prow > .pc.nsd .nsl { display: block; font-size: 6pt; }
+  .prow > .st .rag-d { white-space: nowrap !important; font-size: 6.6pt !important; letter-spacing: 0; }
+  h1, h2, h3, h4, h5, header { break-after: avoid; }
+  .mon-page h1 { font-size: 15pt; }
+  .mon-page h2 { font-size: 11.5pt; }
+  p, li { orphans: 3; widows: 3; }
+
+  /* ---- tables: whole rows, header on every page, columns aligned */
+  table { border-collapse: collapse !important; }
+  thead { display: table-header-group !important; }
+  tfoot { display: table-row-group; }
+  tr, td, th { break-inside: avoid !important; }
+  th { position: static !important; }
+  td, th { vertical-align: top; }
+  .table, .mt, .ctable { font-size: 8.5pt !important; }
+  .num, td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* boxes that scroll on screen show everything on paper */
+  .tscroll, .tblp, .table-responsive, .olist, .gs, .dd-t, .ap-grid, .wc-board, .otree { max-height: none !important; overflow: visible !important; }
+  [style*="overflow"] { overflow: visible !important; }
+
+  /* the hero / screen-only chrome of the pages */
+  .sv { display: none !important; }
+
+  /* ---- landscape sheets (set by print-head.ts for wide pages) */
+  html.print-wide body { font-size: 9.5pt; }
+
+  /* ---- the daily register: each month a ruled table, its title and the project on every page */
+  m-register-page .rg-head, m-register-page .rg-form { display: none !important; }
+  .rg-month { border: 0 !important; border-radius: 0 !important; overflow: visible !important; break-inside: auto; }
+  .rg-month + .rg-month { break-before: page; margin-top: 0 !important; }
+  .rg-t { width: 100% !important; font-size: 9pt !important; table-layout: fixed; border: 1px solid #6b7785 !important; }
+  .rg-t col.c-sl { width: 13mm !important; }
+  .rg-t col.c-dt { width: 34mm !important; }
+  .rg-t tr.rg-ph { display: table-row !important; }
+  .rg-t tr.rg-ph th { background: #fff !important; border: 0 !important; border-bottom: 2px solid #12355b !important; padding: 2px 6px 5px !important; text-align: left; }
+  .rg-t tr.rg-ph th b { display: block; font-size: 12.5pt; font-weight: 700; color: #12355b; letter-spacing: .02em; }
+  .rg-t tr.rg-ph th span { display: block; font-size: 8pt; font-weight: 500; color: #5b6b7c; }
+  .rg-t th { background: #e9eff6 !important; color: #16232e !important; font-size: 8.5pt !important; padding: 4px 6px !important; border: 1px solid #6b7785 !important; }
+  .rg-t td { padding: 3px 6px !important; border: 1px solid #9aa5b1 !important; line-height: 1.35; }
+  .rg-t td.dt b { white-space: nowrap; }
+  .rg-t td.dt small { font-size: 7.5pt; }
+  .rg-t tr.k-today td { background: #fff !important; }
+  .rg-t tr.k-today td.dt b { color: inherit !important; }
+  .rg-t tr.k-future td, .rg-t tr.k-before td { background: #f2f4f7 !important; color: #8a95a1 !important; }
+  .rg-t .pill { font-size: 7pt; padding: 0 5px; border: 1px solid currentColor; }
+  .rg-l p.sm { font-size: 7.8pt; }
+  /* print buttons of the register: one month alone, or every month */
+  body.rg-printing .print-head { display: none !important; }
+  body.rg-one .rg-month:not(.pr) { display: none !important; }
+  body.rg-one .rg-month.pr { break-before: auto; }
+  /* ---- monthly progress: a month's report as a ruled two-column table, its title and the project at the top */
+  .mr-t { width: 100% !important; font-size: 9pt !important; table-layout: fixed; border-collapse: collapse; border: 1px solid #6b7785 !important; }
+  .mr-t col.c-h { width: 46mm !important; }
+  .mr-t tr.mr-ph { display: table-row !important; }
+  .mr-t tr.mr-ph th { background: #fff !important; border: 0 !important; border-bottom: 2px solid #12355b !important; padding: 2px 6px 5px !important; text-align: left; }
+  .mr-t tr.mr-ph th b { display: block; font-size: 12.5pt; font-weight: 700; color: #12355b; letter-spacing: .02em; }
+  .mr-t tr.mr-ph th span { display: block; font-size: 8pt; font-weight: 500; color: #5b6b7c; }
+  .mr-t th[scope=row] { background: #e9eff6 !important; color: #16232e !important; font-size: 8.5pt !important; padding: 4px 6px !important; border: 1px solid #9aa5b1 !important; }
+  .mr-t td { padding: 4px 6px !important; border: 1px solid #9aa5b1 !important; }
+  .mr-t .mr-meta td, .mr-t .mr-empty td { display: table-cell !important; }
+  .mr-t .pill { font-size: 7pt; padding: 0 5px; border: 1px solid currentColor; }
+}

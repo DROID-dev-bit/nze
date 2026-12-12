@@ -1,0 +1,77 @@
+{
+  "note": "Documents shown on each phase page (Documents tab), by phase code. Each entry is the file name of a document of the register (/documents); title, date and print size come from the register. progressLink: a button to the phase's progress view on this website; leave url empty for none. A url starting with '?' opens a tab of the same phase page; one starting with '/' opens another page of the site.",
+  "phases": {
+    "1": {
+      "lead": "The award of the work and the tender papers of the EPC contract.",
+      "docs": [
+        "Work order 03-06-2026.pdf",
+        "Letter of Acceptannce LOA 03-04-2026.pdf",
+        "Tender Documet Signed copy.pdf",
+        "Bid Document.pdf"
+      ],
+      "progressLink": { "label": "", "url": "" }
+    },
+    "2": {
+      "lead": "General arrangement drawings, the alignment plan and the letters of the railways and K-RIDE on the design.",
+      "docs": [
+        "GAD Elevated Rotary.pdf",
+        "GAD ROB.pdf",
+        "GAD IOC Junction to Baiyyappanahalli.pdf",
+        "GAD IOC Junction to ITC Limited.pdf",
+        "Concept & Alignment Plan DPR Full.pdf",
+        "SWR Letter GAD Scrutiny 25-09-2026.pdf",
+        "SWR Letter Checklist GAD 04-09-2026.pdf",
+        "K-RIDE NOC Letter with Rotary Drawing 28-08-2023.pdf",
+        "K-RIDE NOC Letter 18-11-2021.pdf"
+      ],
+      "progressLink": { "label": "", "url": "" }
+    },
+    "3": {
+      "lead": "Approvals and no-objection letters of South Western Railway and K-RIDE, with the drawings they refer to.",
+      "docs": [
+        "K-RIDE Minutes of Meeting 16-10-2026.pdf",
+        "SWR Letter GAD Scrutiny 25-09-2026.pdf",
+        "SWR Letter Checklist GAD 04-09-2026.pdf",
+        "K-RIDE NOC Letter with Rotary Drawing 28-08-2023.pdf",
+        "SWR NOC Letter 14-09-2022.pdf",
+        "K-RIDE NOC Letter 18-11-2021.pdf",
+        "GAD Elevated Rotary.pdf",
+        "GAD ROB.pdf",
+        "Concept & Alignment Plan DPR Full.pdf"
+      ],
+      "progressLink": { "label": "", "url": "" }
+    },
+    "4": {
+      "lead": "Land acquisition plans, Form-I notifications and the railway and Defence land papers.",
+      "docs": [
+        "Baiyyappanahalli Schedule 20-11-2026 (North).pdf",
+        "Baiyyappanahalli Schedule 20-11-2026 (Central).pdf",
+        "Land Acquisition Plan IOC junction to OMR.pdf",
+        "Land Acquisition Plan IOC junction to ITC limited.pdf",
+        "Land Acquisition Railways Part 1 to 5.pdf",
+        "Defence LA Drawing Part 1.pdf",
+        "Defence LA Drawing Part 2.pdf",
+        "Defence Working Permission Clearance Part 1.pdf",
+        "Defence Working Permission Clearance Part 2.pdf"
+      ],
+      "progressLink": { "label": "", "url": "" }
+    },
+    "5": {
+      "lead": "The utility map of the existing services along the corridor.",
+      "docs": [
+        "Utility Map.pdf"
+      ],
+      "progressLink": { "label": "Utilities on today's road (3D)", "url": "?tab=3d&view=u3" }
+    },
+    "8": {
+      "lead": "General arrangement drawings of the elevated rotary and the ROB, the scope of the work and the technical specification.",
+      "docs": [
+        "GAD Elevated Rotary.pdf",
+        "GAD ROB.pdf",
+        "Scope of the Work and Design Criteria.pdf",
+        "Technical Specification.pdf"
+      ],
+      "progressLink": { "label": "Construction progress", "url": "?tab=progress" }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+/* Extra styles for Major Progress, group pages and financial page */
+.kpi{display:flex;align-items:center;gap:.9rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;height:100%}
+.kpi>i{font-size:1.7rem;color:var(--blue);background:var(--mist);width:48px;height:48px;border-radius:10px;display:grid;place-items:center;flex:none}
+.kpi strong{display:block;font-family:var(--h);font-size:1.3rem;color:var(--deep);line-height:1.15}.kpi span{font-size:.82rem;color:#5b6b7c;line-height:1.25;display:block}
+.ring{--c:#23435a;width:64px;height:64px;border-radius:50%;flex:none;background:conic-gradient(var(--c) calc(var(--p)*1%),#e7eaee 0);display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%}.ring b{position:relative;font-size:.78rem;color:var(--deep)}
+.ring.gold{--c:#f5b800}.ring.grey{--c:#7a8aa0}.ring.sm{width:78px;height:78px}.ring.sm b{font-size:.95rem}
+.cardx{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem}.cardx h3{font-family:Inter,system-ui,sans-serif;font-size:.95rem;font-weight:600;color:var(--deep);margin-bottom:.8rem}
+.chart-box{position:relative;width:100%}
+.mrow{display:block;text-decoration:none;color:inherit;padding:.55rem .4rem;border-bottom:1px dashed var(--line);border-radius:6px}.mrow:hover{background:var(--mist)}
+.mrow span{font-weight:500;color:var(--deep)}.mrow small{color:#5b6b7c;font-size:.78rem}.mrow .bar{margin:.35rem 0 .15rem}
+.bar{height:10px;background:#e7eaee;border-radius:99px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;width:var(--w);border-radius:99px;background:var(--blue)}
+.gpills{display:flex;flex-wrap:wrap;gap:.4rem}.gpills a{border:1px solid var(--line);background:#fff;border-radius:99px;padding:.3rem .85rem;font-size:.85rem;font-weight:500;color:#3b4757;text-decoration:none}
+.gpills a:hover{border-color:var(--deep)}.gpills a.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.gchips{display:flex;flex-wrap:wrap;gap:.4rem}.gchips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:.25rem .8rem;font-size:.82rem;font-weight:500;color:#3b4757}
+.gchips button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+table.data th{font-size:.76rem;text-transform:uppercase;letter-spacing:.03em;color:#4a5668;white-space:nowrap;background:#f8fafc}
+table.data td{font-size:.9rem}table.data tr.grp td{background:var(--mist)}.gh{color:var(--blue)}
+.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:100%}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.shot figcaption{padding:.6rem .8rem;display:flex;flex-direction:column;font-size:.9rem}.shot figcaption small{color:#5b6b7c}
+
+/* All-activities heat board (blue) */
+.pbh{font-family:Inter,system-ui,sans-serif;font-size:1.05rem;font-weight:600;color:var(--deep);margin:1.6rem 0 .7rem;padding-left:.6rem;border-left:4px solid var(--blue2,#2f5d7c)}
+.pbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.pbt{border-radius:10px;padding:.8rem .9rem;display:flex;flex-direction:column;min-height:108px;transition:transform .2s,box-shadow .2s;border:1px solid rgba(0,0,0,.06)}
+.pbt:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.15)}.pbt .pbn{font-size:.8rem;font-weight:600;line-height:1.2;margin-bottom:auto}
+.pbt b{font-family:var(--h);font-size:1.9rem;line-height:1;margin-top:.5rem}.pbt small{opacity:.85;font-size:.78rem}
+.pbt.big{min-height:130px}.pbt.big b{font-size:2.4rem}
+.pblegend{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:#5b6b7c;max-width:320px}.pblegend i{flex:1;height:10px;border-radius:99px}

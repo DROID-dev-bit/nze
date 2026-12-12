@@ -1,0 +1,488 @@
+<m-view-tabs />
+@if (error()) { <div class="err">{{ error() }}</div> }
+@if (!d() && !error()) { <div class="loading"><span class="spinner-border spinner-border-sm"></span> Loading…</div> }
+
+@if (d(); as d) {
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a routerLink="/">Overview</a>
+    @for (c of d.breadcrumb; track c.id; let last = $last) {
+      <i class="bi bi-chevron-right"></i>
+      @if (last) { <span>{{ c.name }}</span> } @else { <a [routerLink]="['/phase', c.id]">{{ c.name }}</a> }
+    }
+  </nav>
+
+  <!-- header -->
+  <section class="mcard nhead">
+    <m-ring [value]="d.node.ev" [planned]="d.view === 'financial' ? null : d.node.pv" [rag]="d.node.rag" [size]="104" [caption]="d.view === 'financial' ? 'work done' : 'done'" />
+    <div class="min-w-0">
+      <div class="code">{{ isSummary() ? 'Phase ' + d.node.code + ' · summary' : d.breadcrumb.length === 1 ? 'Phase ' + (d.node.code === '10' ? '9' : d.node.code === '11' ? '10' : d.node.code) : 'Activity' }}</div>
+      <h1>{{ d.node.name }}</h1>
+      @if (d.node.description) { <p>{{ d.node.description }}</p> }
+      <div class="mt-2 d-flex flex-wrap gap-2 align-items-center">
+        <m-rag [rag]="d.node.rag" [label]="sched(d.node)" />
+        @if (d.node.kind === 'Status') { <span class="pill">Stage: {{ d.node.step }}</span> }
+        @if (!isSummary()) { <span class="pill">Contract value {{ fmt.crore(d.node.budgetRs) }}</span> }
+        @if (d.node.lastUpdate) { <span class="pill">Last update {{ fmt.date(d.node.lastUpdate) }}</span> }
+      </div>
+    </div>
+    <div class="acts d-flex flex-column gap-1 no-print">
+      <button class="btn btn-sm btn-outline-secondary" data-print>Print</button>
+      @if (auth.canAdmin() && !isSummary()) {
+        <button class="btn btn-sm btn-primary" (click)="startAdd()">Add sub-item</button>
+        <button class="btn btn-sm btn-outline-primary" (click)="editor.open(d.node.id, 'master')">Edit</button>
+        @if (d.breadcrumb.length > 1) { <button class="btn btn-sm btn-outline-danger" (click)="remove(null)">Remove</button> }
+      }
+    </div>
+  </section>
+
+
+  @if (editing()) {
+    <section class="mcard no-print">
+      <h2>{{ editing() === 'add' ? 'Add a sub-item under ' + d.node.code + ' ' + d.node.name : 'Edit ' + d.node.code }}</h2>
+      <form class="mform" (ngSubmit)="saveItem()">
+        <div class="wide"><label for="fName">Name</label><input id="fName" class="form-control form-control-sm" name="name" [(ngModel)]="form.name" required></div>
+        <div><label for="fKind">How progress is measured</label>
+          <select id="fKind" class="form-select form-select-sm" name="kind" [(ngModel)]="form.kind">
+            <option value="Quantity">By quantity (Nos, m, sqm…)</option><option value="Status">By stage (approval / step)</option><option value="Group">Has its own sub-items</option>
+          </select></div>
+        @if (form.kind === 'Quantity') {
+          <div><label for="fUnit">Unit</label><input id="fUnit" class="form-control form-control-sm" name="unit" [(ngModel)]="form.unit" list="units"></div>
+          <div><label for="fTot">Total quantity</label><input id="fTot" type="number" step="any" min="0" class="form-control form-control-sm" name="totalQty" [(ngModel)]="form.totalQty"></div>
+        }
+        <div><label for="fW">Weight (blank = equal share)</label><input id="fW" type="number" step="any" min="0" class="form-control form-control-sm" name="weight" [(ngModel)]="form.weight"></div>
+        <div><label for="fS">Planned start</label><input id="fS" type="date" class="form-control form-control-sm" name="ps" [(ngModel)]="form.plannedStart"></div>
+        <div><label for="fF">Targeted date of completion</label><input id="fF" type="date" class="form-control form-control-sm" name="pf" [(ngModel)]="form.plannedFinish"></div>
+        <div><label for="fC">Code (blank = automatic)</label><input id="fC" class="form-control form-control-sm" name="code" [(ngModel)]="form.code"></div>
+        <div class="wide"><label for="fD">Plain-language description</label><textarea id="fD" rows="2" class="form-control form-control-sm" name="desc" [(ngModel)]="form.description"></textarea></div>
+        <div class="wide d-flex gap-2">
+          <button class="btn btn-sm btn-primary" [disabled]="busy()">Save</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" (click)="editing.set(null)">Cancel</button>
+          @if (editing() === 'edit') { <small class="text-muted align-self-center">Date changes revise the current plan; delay is still measured against the frozen baseline.</small> }
+        </div>
+      </form>
+      <datalist id="units"><option value="Nos"></option><option value="m"></option><option value="sqm"></option><option value="cum"></option><option value="km"></option><option value="t"></option><option value="span"></option><option value="month"></option></datalist>
+    </section>
+  }
+
+  @if (!site()) {
+    <nav class="ph-tabs no-print" [class.one]="!docCfg()" role="tablist" aria-label="Sections of this page">
+      <button type="button" role="tab" [class.on]="tab() === 'progress'" [attr.aria-selected]="tab() === 'progress'" (click)="setTab('progress')">Progress</button>
+      @if (docCfg()) { <button type="button" role="tab" [class.on]="tab() === 'docs'" [attr.aria-selected]="tab() === 'docs'" (click)="setTab('docs')">Documents</button> }
+    </nav>
+  }
+
+  @if (site(); as c) {
+    <nav class="ph-tabs no-print" role="tablist" aria-label="Sections of this phase">
+      <button type="button" role="tab" [class.on]="tab() === 'progress'" [attr.aria-selected]="tab() === 'progress'" (click)="setTab('progress')"><span class="d-none d-sm-inline">{{ c.progressTab }}</span><span class="d-sm-none">Progress</span></button>
+      <button type="button" role="tab" [class.on]="tab() === 'abstract'" [attr.aria-selected]="tab() === 'abstract'" (click)="setTab('abstract')">Abstract</button>
+      @if (!c.no2d) { <button type="button" role="tab" [class.on]="tab() === 'plan'" [attr.aria-selected]="tab() === 'plan'" (click)="setTab('plan')">2D</button> }
+      <button type="button" role="tab" [class.on]="tab() === '3d'" [attr.aria-selected]="tab() === '3d'" (click)="setTab('3d')">3D View</button>
+      @if (docCfg()) { <button type="button" role="tab" [class.on]="tab() === 'docs'" [attr.aria-selected]="tab() === 'docs'" (click)="setTab('docs')">Documents</button> }
+    </nav>
+
+    @if (tab() === 'abstract') {
+      <ng-container *ngTemplateOutlet="kpis" />
+      <div class="ph-abs">
+        <section class="mcard ph-text">
+          @if (textEdit(); as t) {
+            <label class="form-label small fw-semibold">Introduction</label>
+            <textarea class="form-control form-control-sm mb-3" rows="3" [(ngModel)]="t.lead"></textarea>
+            @for (sec of t.sections; track $index) {
+              <input class="form-control form-control-sm fw-semibold mb-1" [(ngModel)]="sec.title" aria-label="Section title">
+              <textarea class="form-control form-control-sm mb-3" rows="4" [ngModel]="paras(sec.body)" (ngModelChange)="setParas(sec, $event)" aria-label="Section text (blank line between paragraphs)"></textarea>
+            }
+            <div class="d-flex gap-2"><button type="button" class="btn btn-sm btn-primary" [disabled]="busy()" (click)="saveText()">Save</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="textEdit.set(null)">Cancel</button></div>
+          } @else if (text(); as t) {
+            <div class="d-flex align-items-start gap-2">
+              <p class="ph-lead">{{ t.lead }}</p>
+              @if (auth.canEnter()) { <button type="button" class="ico ms-auto no-print" (click)="editText()" title="Edit this text"><i class="bi bi-pencil"></i></button> }
+            </div>
+            @for (sec of t.sections; track $index) {
+              <h3>{{ sec.title }}</h3>
+              @for (para of sec.body; track $index) { <p>{{ para }}</p> }
+            }
+          } @else { <div class="loading"><span class="spinner-border spinner-border-sm"></span></div> }
+        </section>
+        <div class="ph-side">
+          <section class="mcard ph-now">
+            <h2>Where it stands</h2>
+            <ul>@for (a of d.abstract; track $index) { <li>{{ a }}</li> }</ul>
+            @if (siteFacts().length) {
+              <h3 class="ph-from">From the site drawing of {{ fmt.date(drawing()!.date) }}</h3>
+              <ul>@for (a of siteFacts(); track $index) { <li>{{ a }}</li> }</ul>
+            }
+            <button type="button" class="btn btn-sm btn-outline-primary w-100" (click)="setTab('progress')">{{ c.progressTab }} <i class="bi bi-arrow-right"></i></button>
+          </section>
+          @if (list2d().length) {
+          <button type="button" class="ph-prev" (click)="setTab('plan')">
+            <span class="im" [style.background-image]="'url(' + (list2d()[0].preview) + ')'"></span>
+            <span class="tx"><b>2D drawings</b><small>{{ list2d().length }} views · {{ list2d()[0].short }} to today</small></span><i class="bi bi-arrow-right"></i>
+          </button>
+          }
+          <button type="button" class="ph-prev" (click)="setTab('3d')">
+            <span class="im" [style.background-image]="'url(' + def3d().preview + ')'"></span>
+            <span class="tx"><b>3D View</b><small>{{ list3d().length > 1 ? list3d().length + ' views · ' + def3d().title : def3d().title }}</small></span><i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      @if (d.node.code === '7') {
+        <section class="mcard flush ioc">
+          <div class="ioc-h"><h2>Existing structure at IOC junction</h2><p>The present ROB with its two loops, which this phase removes. From the structure details and photos of 12-11-2026.</p></div>
+          <div class="table-responsive">
+            <table class="mt">
+              <thead><tr><th>Sl. no.</th><th>Structure</th><th class="num">Length (m)</th><th>Made up of</th><th>Width</th></tr></thead>
+              <tbody>
+                @for (r of iocRows; track r.no) {
+                  <tr><td>{{ r.no }}</td><td>{{ r.name }}</td><td class="num">{{ r.len.toFixed(2) }}</td>
+                    <td>@if (r.parts.length) { @for (x of r.parts; track $index) { <div>{{ x }}</div> } } @else { <span class="text-muted">-</span> }</td>
+                    <td>{{ r.width }}</td></tr>
+                }
+              </tbody>
+              <tfoot><tr><th></th><th>Total length of ROB including loops</th><th class="num">{{ iocTotal.toFixed(2) }}</th><th colspan="2"></th></tr></tfoot>
+            </table>
+          </div>
+          <div class="ioc-ph">
+            @for (p of iocPhotos; track p.src; let i = $index) {
+              <button type="button" class="ioc-t" (click)="photo.set(i)" (contextmenu)="$event.preventDefault()">
+                <span class="im" [style.background-image]="'url(' + p.thumb + ')'"></span><span class="tx">{{ p.title }}</span>
+              </button>
+            }
+          </div>
+        </section>
+      }
+    }
+
+    @if (photo() !== null) {
+      @let p = iocPhotos[photo()!];
+      <div class="fs" role="dialog" aria-modal="true" [attr.aria-label]="p.title">
+        <div class="fs-bar">
+          <div class="fs-t"><b>{{ p.title }}</b><small>Photo {{ photo()! + 1 }} of {{ iocPhotos.length }} · existing structure</small></div>
+          <div class="fs-chips" role="group" aria-label="Photos"><button type="button" (click)="stepPhoto(-1)">Previous</button><button type="button" (click)="stepPhoto(1)">Next</button></div>
+          <button type="button" class="fs-x" (click)="photo.set(null)" aria-label="Close" title="Close (Esc)"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="fs-body"><m-secure-view kind="image" [img]="p" [title]="p.title" height="100%" /></div>
+        <div class="fs-foot"><span>{{ p.note }}</span><span class="h"></span></div>
+      </div>
+    }
+
+    @if (tab() === 'plan' || tab() === '3d') {
+      <section class="mcard vw-gal">
+        <div class="vw-head">
+          <div><h2>{{ tab() === '3d' ? '3D View' : '2D drawings' }} · {{ d.node.name }}</h2>
+            <p class="ip-intro">Click a picture to open it full screen. {{ tab() === '3d' ? 'Each 3D view loads only when you open it.' : '' }}</p></div>
+          @if (drawings().length) { <ng-container *ngTemplateOutlet="dwPick" /> }
+        </div>
+        <ng-container *ngTemplateOutlet="tiles" />
+      </section>
+    }
+    @if (cur(); as v) {
+      <div class="fs" [class.bare]="bare()" role="dialog" aria-modal="true" [attr.aria-label]="v.title">
+        <div class="fs-bar">
+          <div class="fs-t"><b>{{ v.title }}</b><small>{{ v.sub || v.group }}</small></div>
+          @if (list().length > 1) {
+            <div class="fs-chips" role="group" aria-label="Views">
+              @for (x of list(); track x.key) { <button type="button" [class.on]="x.key === v.key" (click)="openView(x.key)">{{ x.short }}</button> }
+            </div>
+          }
+          @if (drawings().length && byDrawing(v)) { <ng-container *ngTemplateOutlet="dwPick" /> }
+          @if (!v.img) { <button type="button" class="fs-hide" [class.on]="bare()" (click)="toggleBare()" [title]="bare() ? 'Show the panels and legends again' : 'Hide every panel and legend: only the 3D'">{{ bare() ? 'Show panels' : 'Hide panels' }}</button> }
+          <button type="button" class="fs-x" (click)="closeView()" aria-label="Close" title="Close (Esc)"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="fs-body">
+          @if (v.img) { <m-secure-view kind="image" [img]="v.img" [title]="v.title" height="100%" /> }
+          @else { <m-secure-view kind="frame" [src]="v.src!" [title]="v.title" height="100%" /> }
+        </div>
+        <div class="fs-foot"><span>{{ v.note }}</span><span class="h">{{ v.help }}</span></div>
+      </div>
+    }
+  }
+
+  @if (tab() === 'docs' && docCfg(); as c) {
+    <section class="mcard flush pd-docs" aria-labelledby="pd-h">
+      <header class="pd-h">
+        <div>
+          <h2 id="pd-h">Documents · {{ d.node.name }}</h2>
+          @if (c.lead) { <p>{{ c.lead }}</p> }
+        </div>
+        @if (docLink(); as l) {
+          <button type="button" class="btn btn-sm pd-link" (click)="followLink(l.url)"><i class="bi bi-graph-up-arrow"></i> {{ l.label || 'Progress' }} <i class="bi bi-arrow-right"></i></button>
+        }
+      </header>
+      @if (register() === null) {
+        <div class="loading px-3 pb-3"><span class="spinner-border spinner-border-sm"></span> Loading…</div>
+      } @else {
+        <div class="tscroll">
+          <table class="mt dl">
+            <thead><tr><th class="num" style="width:64px">Sl. No.</th><th>Document</th><th>Date</th><th>Print size</th><th class="no-print" style="width:1%">View</th></tr></thead>
+            <tbody>
+              @for (x of docRows(); track x.url; let i = $index) {
+                <tr class="click" (click)="openDoc(x)" tabindex="0" (keydown.enter)="openDoc(x)">
+                  <td class="num pd-sl">{{ i + 1 }}</td>
+                  <td class="dn"><div class="dn-in"><i class="bi ftype bi-file-earmark-pdf"></i><div><b>{{ x.title }}</b>@if (x.sub) { <small>{{ x.sub }}</small> }</div></div></td>
+                  <td class="text-nowrap pd-c">{{ x.date ? fmt.date(x.date) : '-' }}</td>
+                  <td class="pd-c">{{ x.size || '-' }}</td>
+                  <td class="no-print acts pd-c" (click)="$event.stopPropagation()"><button type="button" class="ia" title="View" [attr.aria-label]="'View ' + x.title" (click)="openDoc(x)"><i class="bi bi-eye"></i></button></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+
+  @if (tab() === 'progress') {
+  <!-- the same flow on every page: figures, the activities (as the home page's table), the schedule; then this page's own content -->
+  <ng-container *ngTemplateOutlet="kpis" />
+
+  <!-- the PROGRESS table on top; on Construction the stage ladder leads and the sub-item table moves to where the ladder was -->
+  @if (d.node.code === '8') {
+    <m-stage-ladder [asOf]="d.asOf" />
+  } @else {
+    <ng-container *ngTemplateOutlet="actTable" />
+  }
+
+  <!-- WORK CALENDAR: weekly target, completed and delay of every activity of this item, right after the PROGRESS table -->
+  <m-action-plan [asOf]="d.asOf" [rootId]="isSummary() ? null : d.node.id" [overview]="isSummary()" />
+
+  <!-- the "Schedule by day, week and month" board was removed (10-12-2026): the WORK CALENDAR above covers it -->
+
+  @if (site() && progressViews().length) {
+    <!-- live on site: the utilities (or trees) on today's road -->
+    <div>
+      <section class="mcard vw-gal pg-thumbs">
+        <div class="vw-head">
+          <div><h2>On site today · {{ d.node.code === '6' ? 'trees' : 'utilities' }}</h2>
+            <p class="ip-intro">{{ d.node.code === '6' ? 'Trees still standing on today’s road.' : 'Utilities still standing on today’s road.' }} Click a picture to open it full screen.</p></div>
+          @if (drawings().length) { <ng-container *ngTemplateOutlet="dwPick" /> }
+        </div>
+        <ng-container *ngTemplateOutlet="tiles" />
+      </section>
+    </div>
+  }
+
+  @if (d.buckets || (isLeaf() && d.rates)) {
+  <div class="mgrid" [class.c2]="d.buckets && isLeaf() && d.rates">
+    @if (d.buckets) {
+      <section class="mcard">
+        <h2>Design status</h2>
+        <div class="buckets">
+          @for (b of d.buckets; track b.label) {
+            <div class="bucket" [style.--bc]="b.tone === 'success' ? 'var(--ok)' : b.tone === 'primary' ? 'var(--brand)' : 'var(--warn)'">
+              <small class="fw-semibold text-muted">{{ b.label }}</small><b>{{ b.count }}</b>
+              <ul>@for (i of b.items; track $index) { <li>{{ i }}</li> }</ul>
+            </div>
+          }
+        </div>
+      </section>
+    }
+    @if (isLeaf() && d.rates) {
+      <section class="mcard">
+        <h2>Pace</h2>
+        <table class="table table-sm mb-2">
+          <tr><td>Done / total</td><td class="text-end fw-bold">{{ fmt.num(d.rates.done) }} / {{ fmt.num(d.node.total) }} {{ fmt.unit(d.node.unit) }}</td></tr>
+          <tr><td>Balance</td><td class="text-end fw-bold">{{ fmt.num(d.rates.remaining) }} {{ fmt.unit(d.node.unit) }}</td></tr>
+          <tr><td>Days remaining to targeted completion</td><td class="text-end">{{ d.rates.daysLeft > 0 ? d.rates.daysLeft : 'overdue' }}</td></tr>
+          <tr><td>Needed per day</td><td class="text-end fw-bold">{{ d.rates.requiredPerDay != null ? d.rates.requiredPerDay.toFixed(2) : '-' }}</td></tr>
+          <tr><td>Actual per day <small class="text-muted d-block">{{ d.rates.rateBasis }}</small></td><td class="text-end fw-bold" [style.color]="(d.rates.rateUsed ?? 0) < (d.rates.requiredPerDay ?? 0) ? '#b03a3a' : '#2f7d55'">{{ d.rates.rateUsed != null ? d.rates.rateUsed.toFixed(2) : '-' }}</td></tr>
+          <tr><td>Last 7 days / 30 days</td><td class="text-end">{{ d.rates.last7PerDay != null ? d.rates.last7PerDay.toFixed(2) : '-' }} / {{ d.rates.last30PerDay != null ? d.rates.last30PerDay.toFixed(2) : '-' }}</td></tr>
+        </table>
+      </section>
+    }
+  </div>
+  }
+
+  @if (d.node.code === '8') { <ng-container *ngTemplateOutlet="actTable" /> }
+
+  <!-- engineer: record progress -->
+  @if (isLeaf() && auth.canEnter()) {
+    <section class="mcard no-print" style="border-left:4px solid #f5b800">
+      <h2>Record today's progress <span class="hint">saved as a draft until a PMC engineer verifies it</span></h2>
+      <form class="mform" (ngSubmit)="saveEntry()">
+        <div><label for="eD">Date</label><input id="eD" type="date" class="form-control form-control-sm" name="date" [(ngModel)]="entry.date" [max]="d.asOf" required></div>
+        @if (d.node.kind === 'Quantity') {
+          <div><label for="eQ">Quantity done on this date ({{ fmt.unit(d.node.unit) }})</label><input id="eQ" type="number" step="any" class="form-control form-control-sm" name="qty" [(ngModel)]="entry.qty" required></div>
+        } @else {
+          <div><label for="eS">Current stage</label><select id="eS" class="form-select form-select-sm" name="step" [(ngModel)]="entry.step">
+            @for (s of steps; track $index) { <option [value]="$index">{{ s }}</option> }</select></div>
+        }
+        <div class="wide"><label for="eR">Remarks (what was done, where, any hindrance)</label><input id="eR" class="form-control form-control-sm" name="remarks" [(ngModel)]="entry.remarks"></div>
+        <div><label for="eF">Photo / document (optional)</label><input id="eF" type="file" accept="image/*,application/pdf" capture="environment" class="form-control form-control-sm" (change)="pickFile($event)"></div>
+        <div><label for="eC">Caption</label><input id="eC" class="form-control form-control-sm" name="caption" [(ngModel)]="entry.caption"></div>
+        <div><div class="form-check"><input id="eG" type="checkbox" class="form-check-input" name="geo" [(ngModel)]="entry.geo"><label for="eG" class="form-check-label" style="text-transform:none">Attach my location to the photo</label></div></div>
+        <div class="wide d-flex gap-2 align-items-center"><button class="btn btn-sm btn-primary" [disabled]="busy()">Save draft</button>
+          @if (msg()) { <small>{{ msg() }}</small> }</div>
+      </form>
+    </section>
+  }
+
+  <!-- land: daily log first -->
+  @if (d.view === 'land') {
+    <ng-container *ngTemplateOutlet="log" />
+  }
+
+  <!-- financial summary page -->
+  @if (d.view === 'financial') {
+    <m-money-panel />
+  }
+
+  @if (scurve()) {
+    <section class="mcard"><h2>S-curve <span class="hint">planned vs actual, cumulative · click a point for that day</span></h2><div class="chart-h"><canvas [mChart]="scurve()"></canvas></div></section>
+  }
+
+  @if (d.view !== 'land') { <ng-container *ngTemplateOutlet="log" /> }
+
+  <div class="mgrid c2">
+    <section class="mcard">
+      <h2 class="d-flex align-items-center gap-2">Issues and hindrances ({{ d.issues.length }})
+        @if (auth.canRecord() && !isSummary()) { <button type="button" class="btn btn-sm btn-link p-0 ms-auto no-print adm-ctl" title="Raise an issue" aria-label="Raise an issue" (click)="editor.open(d.node.id, 'issues')"><i class="bi bi-plus-lg"></i></button> }</h2>
+      @for (i of d.issues; track i.id) {
+        <div class="border-bottom py-2 small">
+          <span class="pill" [class.rejected]="i.open && (i.severity === 'High' || i.severity === 'Critical')">{{ i.open ? i.severity : 'Closed' }}</span>
+          <b class="ms-1">{{ i.title }}</b>&ngsp;<span class="text-muted">· {{ i.itemName }} · raised {{ fmt.date(i.raisedOn) }} · {{ i.open ? i.ageDays + ' days open' : 'closed ' + fmt.date(i.closedOn) }}{{ i.pastDue ? ' · overdue' : '' }}</span>
+          @if (auth.canRecord() && i.open) { <button type="button" class="btn btn-sm btn-link py-0 px-1 no-print adm-ctl" title="Close the issue (today)" (click)="closeIssue(i)">Close</button> }
+          <div class="text-muted">Owner: {{ i.owner ?? '-' }}{{ i.details ? ' · ' + i.details : '' }}</div>
+        </div>
+      } @empty { <div class="empty">No issues recorded.</div> }
+    </section>
+    <section class="mcard">
+      <h2>Site photos ({{ sitePhotos().length }})</h2>
+      @if (sitePhotos().length) {
+        <div class="photos">
+          @for (p of sitePhotos(); track p.id) { <a class="lb" [href]="api.attachmentUrl(p.id)" [attr.data-cap]="(p.caption ?? '') + ' · ' + fmt.date(p.uploadedAt)"><img [src]="api.attachmentUrl(p.id)" [alt]="p.caption ?? p.fileName" loading="lazy"></a> }
+        </div>
+      } @else { <div class="empty">No verified photos yet. Engineers can attach photos to their daily entries.</div> }
+    </section>
+  </div>
+
+
+  @if (schedule().length) {
+    <section class="mcard xs">
+      <div class="xs-h">
+        <div><h2>Schedule progress, stage by stage</h2>
+          <p>The stages of the work schedule (Excel). Each card shows the work done, as verified on this website, against the plan for today. Click a stage or an activity to open it.</p></div>
+        <span class="xs-key"><i class="k-done"></i>Done <i class="k-plan"></i>Target by today</span>
+      </div>
+      <div class="xs-grid">
+        @for (g of schedule(); track g.r.id) {
+          @let s = st(g.r);
+          <div class="xs-card" [attr.data-st]="s.k">
+            <a class="xs-top" [routerLink]="['/phase', g.r.id]">
+              <span class="xs-name">{{ g.r.name }}</span><span class="xs-pill">{{ s.t }}</span>
+            </a>
+            <div class="xs-fig"><b>{{ fmt.pct(g.r.ev) }}</b><small>{{ s.sub }}</small></div>
+            <m-pbar [ev]="g.r.ev" [pv]="g.r.pv" [rag]="g.r.rag" [showText]="false" />
+            @if (g.kids.length) {
+              <ul class="xs-list">
+                @for (k of g.kids; track k.id) {
+                  @let ks = st(k);
+                  <li><a [routerLink]="['/phase', k.id]" [title]="ks.t + ' · ' + ks.sub"><i class="dot" [attr.data-st]="ks.k"></i><span class="n">{{ k.name }}</span><span class="v">{{ ks.k === 'later' ? ks.short : fmt.pct(k.ev) }}</span></a></li>
+                }
+              </ul>
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+  }
+
+  <ng-template #actTable>
+    @if (utilTables(); as ut) {
+      <!-- Utility Shifting: one table per department (BWSSB, BESCOM), then the general work; the period switch on the first -->
+      @for (t of ut; track t.key; let k = $index; let last = $last) {
+        <m-act-table [rows]="t.rows" [asOf]="d.asOf" [title]="t.title" [heading]="t.title" [withPeriod]="k === 0"
+                     [admin]="last && auth.canAdmin()" [addUnder]="last ? d.node : null" (move)="moveBy($event.row, $event.by)" (remove)="remove($event)" />
+      }
+    } @else if (d.children.length) {
+      <m-act-table [rows]="rows()" [asOf]="d.asOf" [heading]="isSummary() ? 'Progress by phase' : 'Activities (' + d.children.length + ')'" [totalRow]="isLand() ? d.node : null"
+                   [admin]="auth.canAdmin() && !isSummary()" [addUnder]="d.node" (move)="moveBy($event.row, $event.by)" (remove)="remove($event)" />
+    } @else {
+      <m-act-table [rows]="[d.node]" [asOf]="d.asOf" heading="Activity" [link]="false" [admin]="auth.canAdmin() && !isSummary()" [editOnly]="true" [addUnder]="d.node" />
+    }
+  </ng-template>
+
+  <ng-template #kpis>
+  <div class="kpis">
+    @if (d.view !== 'financial') {
+      <div class="kpi2"><span>Target by today</span><b>{{ fmt.pct(d.node.pv) }}</b><small>{{ fmt.date(d.node.plannedStart) }} → {{ fmt.date(d.node.plannedFinish) }}</small></div>
+      <div class="kpi2"><span>Schedule</span><b>{{ sched(d.node) }}</b><small>{{ d.node.overdue ? 'targeted date of completion ' + fmt.date(d.node.plannedFinish) + ' · pace ' + fmt.delay(d.node.delayDays) : (d.node.rag === 'NotDue' ? 'targeted date of completion ' + fmt.date(d.node.plannedFinish) : fmt.delay(d.node.delayDays, d.node.status) + ' · targeted date of completion ' + fmt.date(d.node.plannedFinish)) }}</small></div>
+      @if (d.counts) {
+        <div class="kpi2"><span>Activities completed</span><b>{{ d.counts.completed + ' of ' + d.counts.total }}</b><small>{{ d.counts.inProgress + ' in progress · ' + d.counts.notStarted + ' not started' }}</small></div>
+      } @else if (d.node.total != null) {
+        <div class="kpi2"><span>Quantity completed</span><b>{{ fmt.num(round(d.node.done ?? 0)) }} of {{ fmt.num(d.node.total) }} {{ fmt.unit(d.node.unit) }}</b><small>{{ fmt.num(round(d.node.balance ?? 0)) }} {{ fmt.unit(d.node.unit) }} balance · {{ d.node.status }}</small></div>
+      } @else if (d.node.kind === 'Status') {
+        <div class="kpi2"><span>Stage reached</span><b>{{ d.node.step ?? '-' }}</b><small>{{ d.node.status }}</small></div>
+      } @else {
+        <div class="kpi2"><span>Activities completed</span><b>{{ d.node.status === 'Completed' ? 'Done' : 'Open' }}</b><small>{{ d.node.status }}</small></div>
+      }
+    }
+  </div>
+  </ng-template>
+
+  <ng-template #log>
+    <section class="mcard flush">
+      <h2>{{ d.view === 'land' ? 'Daily progress log' : 'Progress entries' }} ({{ d.entries.length }})
+        <span class="hint">{{ auth.loggedIn() ? 'drafts and verified entries' : 'verified entries only' }}</span></h2>
+      @if (d.entries.length) {
+        <div class="tscroll" style="max-height:420px">
+          <table class="mt">
+            <thead><tr><th>Date</th>@if (!isLeaf()) { <th>Item</th> }<th class="num">Qty / stage</th><th class="num">Cumulative</th><th>Remarks</th><th>By</th><th>Status</th>@if (auth.loggedIn()) { <th class="no-print"></th> }</tr></thead>
+            <tbody>
+              @for (e of d.entries; track e.id) {
+                <tr [class.draft]="e.state === 'Draft'" [class.rejected]="e.state === 'Rejected'">
+                  <td class="text-nowrap">{{ fmt.date(e.date) }}</td>
+                  @if (!isLeaf()) { <td class="nm"><a [routerLink]="['/phase', e.workItemId]">{{ e.itemName }}</a></td> }
+                  <td class="num">{{ e.qty != null ? fmt.num(e.qty) + ' ' + fmt.unit(e.unit) : e.step }}</td>
+                  <td class="num">{{ e.cumulative != null ? fmt.num(e.cumulative) : '' }}</td>
+                  <td>{{ e.remarks }}@if (e.attachments.length) { @for (a of e.attachments; track a.id) { <a class="ms-1" [href]="api.attachmentUrl(a.id)" target="_blank" rel="noopener" [title]="a.fileName"><i class="bi bi-paperclip"></i></a> } }
+                    @if (e.rejectReason) { <br><small>Rejected: {{ e.rejectReason }}</small> }</td>
+                  <td class="small">{{ e.enteredBy }}@if (e.verifiedBy && e.state === 'Verified' && !e.opening) { <br><small class="text-muted">✓ {{ e.verifiedBy }}</small> }</td>
+                  <td><span class="pill" [class.draft]="e.state === 'Draft'" [class.verified]="e.state === 'Verified'" [class.rejected]="e.state === 'Rejected'">{{ e.opening ? 'Opening balance' : e.state }}</span></td>
+                  @if (auth.loggedIn()) {
+                    <td class="no-print text-nowrap">
+                      @if (e.state === 'Draft' && auth.canVerify() && e.enteredBy !== auth.user()?.userName) {
+                        <button class="btn btn-sm btn-success py-0" (click)="verify(e.id, true)">Verify</button>
+                        <button class="btn btn-sm btn-outline-danger py-0 ms-1" (click)="verify(e.id, false)">Reject</button>
+                      }
+                      @if (auth.canRecord() && !e.opening && (auth.isAdmin() || (e.state === 'Draft' && e.enteredBy === auth.user()?.userName))) {
+                        <button class="btn btn-sm btn-link p-0 ms-1" title="Correct the entry (with the reason)" (click)="editor.record(e.workItemId, e.date)"><i class="bi bi-pencil"></i></button>
+                      }
+                      @if ((e.state === 'Draft' && e.enteredBy === auth.user()?.userName) || auth.isAdmin()) {
+                        <button class="btn btn-sm btn-link text-danger p-0 ms-1" title="Delete" (click)="withdraw(e.id)"><i class="bi bi-trash"></i></button>
+                      }
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else { <div class="empty px-3 pb-3">No progress recorded yet.</div> }
+    </section>
+  </ng-template>
+}
+
+<ng-template #dwPick>
+  <label class="dw-pick" title="Show the drawing of an earlier day">
+    Drawing of
+    <select [ngModel]="shown()?.id" (ngModelChange)="pickDrawing(+$event)" aria-label="Drawing of the day">
+      @for (x of drawings(); track x.id) { <option [ngValue]="x.id">{{ fmt.date(x.date) }}{{ x.id === drawing()?.id ? ' · latest' : '' }}</option> }
+    </select>
+  </label>
+</ng-template>
+
+<ng-template #tiles>
+        <div class="vt-grid">
+    @for (x of list(); track x.key) {
+      <button type="button" class="vw-tile" (click)="openView(x.key)" [attr.aria-label]="'Open ' + x.title + ' full screen'">
+        <span class="im" [style.background-image]="'url(' + x.preview + ')'">
+          <span class="tag">{{ x.group }}</span>
+          @if (x.play) { <span class="play"><i class="bi bi-play-fill"></i></span> } @else { <span class="open"><i class="bi bi-arrows-fullscreen"></i></span> }
+        </span>
+        <span class="tx"><b>{{ x.title }}</b><small>{{ x.sub || x.note }}</small></span>
+      </button>
+    }
+  </div>
+</ng-template>
