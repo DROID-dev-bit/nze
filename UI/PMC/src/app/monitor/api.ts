@@ -125,7 +125,7 @@ export interface DailyPoint {
   date: string; manpower: number; machines: number; machineHours: number; idleHours: number; rainMm: number | null; hoursLost: number;
   entries: number; gainPct: number; gainRs: number; ev: number; pv: number; incidents: number; nearMisses: number; hasDiary: boolean;
 }
-export interface User { userName: string; displayName: string; organisation: string; role: 'Admin' | 'Engineer' | 'Viewer' }
+export interface User { userName: string; displayName: string; organisation: string; role: 'Admin' | 'Engineer' | 'Viewer'; /** the server's word on the DPR workbook editor (PMC admin only) */ canEditDpr?: boolean }
 
 /** the extension a file is shipped under on the hosted copy (same rule as tools/hosting/copy-uploads.py) */
 export function fileExt(contentType?: string | null): string {
@@ -173,6 +173,12 @@ export class Auth {
   readonly canPlan = computed(() => !HOSTED && (this.isAdmin() || (this.user()?.role === 'Engineer' && this.user()?.organisation === 'PMC')));
   /** keep the bill register, documents and correspondence: admins and PMC engineers (never on the hosted web copy) */
   readonly canManage = computed(() => !HOSTED && (this.isAdmin() || (this.user()?.role === 'Engineer' && this.user()?.organisation === 'PMC')));
+  /** the DPR workbook editor (/dpr): the PMC administrator only (role Admin and organisation PMC; a missing organisation is not allowed) */
+  readonly canDpr = computed(() => {
+    const u = this.user(); if (HOSTED || !u) return false;
+    if (typeof u.canEditDpr === 'boolean') return u.canEditDpr;
+    return u.role === 'Admin' && (u.organisation ?? '').trim().toUpperCase() === 'PMC';   // a login kept from before the flag existed
+  });
   private readonly http = inject(HttpClient);
 
   async login(userName: string, password: string): Promise<void> {
@@ -222,6 +228,13 @@ function withOverrides(e: HttpEvent<unknown>): HttpEvent<unknown> {
 
 export const loggedInGuard: CanActivateFn = (_r, state) =>
   inject(Auth).loggedIn() ? true : inject(Router).createUrlTree(['/login'], { queryParams: { next: state.url } });
+
+/** the PMC administrator only (role Admin, organisation PMC): others go to the login page (not logged in) or the home page */
+export const adminGuard: CanActivateFn = (_r, state) => {
+  const auth = inject(Auth), router = inject(Router);
+  if (!auth.loggedIn()) return router.createUrlTree(['/login'], { queryParams: { next: state.url } });
+  return auth.canDpr() ? true : router.createUrlTree(['/']);
+};
 
 // ---------------------------------------------------------------- API
 

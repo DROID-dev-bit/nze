@@ -5,7 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { map } from 'rxjs';
 import { Auth, Drawing, GanttRow, Issue, MonitorApi, NodeDetail, NodeRow, SiteDoc, errorText } from '../api';
-import { CalChip, ChartCanvas, PBar, PeriodState, RAG_COLOR, RagBadge, Ring, figNonZero, figTone, figText, fmt, heat, periodFig, qtyCols, rowTone, sCurveConfig, scheduleText, today } from '../ui';
+import { CalChip, ChartCanvas, PBar, PeriodState, RAG_COLOR, RagBadge, Ring, figNonZero, figTone, figText, fmt, heat, periodFig, qtyCols, rowTone, sCurveConfig, scheduleText, today, upfrontDefault } from '../ui';
 import { ViewTabs } from './view-tabs';
 import { StageLadder } from '../stage-ladder';
 import { ActTable } from '../act-table';
@@ -71,7 +71,7 @@ const SITE: Record<string, SiteCfg> = {
   '5': { planTab: 'Existing utility map', progressTab: 'Utility shifting progress', plans: [PLAN.utility, PLAN.existing], twin: TWIN.utility, content: 'phase-5' },
   '6': { planTab: '', progressTab: 'Tree cutting progress', plans: [], twin: TWIN.utility, content: 'phase-6', no2d: true },
   '7': { planTab: 'Existing plan', progressTab: 'Dismantling progress', plans: [PLAN.existing, PLAN.concept], twin: TWIN.demolition, content: 'phase-7' },
-  '8': { planTab: 'Plans', progressTab: 'Construction progress', plans: [PLAN.concept, PLAN.existing], twin: TWIN.final, content: 'phase-8' },
+  '8': { planTab: 'Plans', progressTab: 'Work progress', plans: [PLAN.concept, PLAN.existing], twin: TWIN.final, content: 'phase-8' },
 };
 
 type SortKey = 'code' | 'name' | 'ev' | 'pv' | 'delay' | 'finish' | 'weight';
@@ -240,7 +240,7 @@ export class NodePage {
   protected readonly fp = figText;
   protected readonly fz = figNonZero;
   protected readonly sched = scheduleText;
-  protected round(v: number): number { return Math.round(v * 100) / 100; }
+  protected round(v: number): number { return Math.round(v * 1000) / 1000; }
   protected readonly schedule = computed(() => {
     const d = this.d(); if (!d || !this.site()) return [];
     const rs = this.ganttRows().filter(r => r.code.startsWith(d.node.code + '.'));
@@ -341,6 +341,32 @@ export class NodePage {
       }
     };
     return [...d.children].sort((a, b) => (v(a) < v(b) ? -1 : v(a) > v(b) ? 1 : 0) * dir);
+  });
+  /**
+   * Work upfront (user request 13-12-2026: a "Work upfront" column after Total on the construction pages, e.g. Piles).
+   * The activity's own figure from the activity master when set; else the defaults of the construction progress table
+   * (piles 46; pile caps, piers and pier caps 6);
+   * else the activity's total. Only on construction (phase 8) pages with measured rows.
+   */
+  protected readonly upfront = computed(() => {
+    const d = this.d(); const out: Record<number, number> = {};
+    if (!d || !/^8(\.|$)/.test(d.node.code) || !this.hasQty()) return out;
+    for (const r of d.children) {
+      const total = r.headline?.total ?? r.total ?? null;
+      // a group row (e.g. "Piles (1000 mm dia)" = 11 steps) is not a quantity: only its own figure, never a default
+      const v = r.workUpfront != null ? r.workUpfront : r.childCount > 0 ? null : upfrontDefault(r.name) ?? total;
+      if (v != null) out[r.id] = v;
+    }
+    return out;
+  });
+  /** the same Work Upfront on an element's own page (e.g. Pile caps: 6), whose table is the element itself */
+  protected readonly leafUpfront = computed(() => {
+    const d = this.d(); const out: Record<number, number> = {};
+    const n = d?.node;
+    if (!n || !/^8(\.|$)/.test(n.code) || n.childCount > 0 || n.total == null) return out;
+    const v = n.workUpfront != null ? n.workUpfront : upfrontDefault(n.name) ?? n.total;
+    out[n.id] = v;
+    return out;
   });
   protected sortBy(key: SortKey): void { this.sort.update(s => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : 1 })); }
 
@@ -511,7 +537,7 @@ export class NodePage {
 
   protected startAdd(): void {
     const n = this.d()!.node;
-    this.form = { name: '', kind: 'Quantity', unit: 'Nos', totalQty: null, weight: null, plannedStart: n.plannedStart, plannedFinish: n.plannedFinish, description: '', code: '' };
+    this.form = { name: '', kind: 'Quantity', unit: 'Acres', totalQty: null, weight: null, plannedStart: n.plannedStart, plannedFinish: n.plannedFinish, description: '', code: '' };
     this.editing.set('add');
   }
 

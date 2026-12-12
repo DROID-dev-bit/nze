@@ -43,7 +43,7 @@
         <div class="wide"><label for="fName">Name</label><input id="fName" class="form-control form-control-sm" name="name" [(ngModel)]="form.name" required></div>
         <div><label for="fKind">How progress is measured</label>
           <select id="fKind" class="form-select form-select-sm" name="kind" [(ngModel)]="form.kind">
-            <option value="Quantity">By quantity (Nos, m, sqm…)</option><option value="Status">By stage (approval / step)</option><option value="Group">Has its own sub-items</option>
+            <option value="Quantity">By quantity (Acres, m, sqm…)</option><option value="Status">By stage (approval / step)</option><option value="Group">Has its own sub-items</option>
           </select></div>
         @if (form.kind === 'Quantity') {
           <div><label for="fUnit">Unit</label><input id="fUnit" class="form-control form-control-sm" name="unit" [(ngModel)]="form.unit" list="units"></div>
@@ -60,7 +60,7 @@
           @if (editing() === 'edit') { <small class="text-muted align-self-center">Date changes revise the current plan; delay is still measured against the frozen baseline.</small> }
         </div>
       </form>
-      <datalist id="units"><option value="Nos"></option><option value="m"></option><option value="sqm"></option><option value="cum"></option><option value="km"></option><option value="t"></option><option value="span"></option><option value="month"></option></datalist>
+      <datalist id="units"><option value="Acres"></option><option value="m"></option><option value="sqm"></option><option value="cum"></option><option value="km"></option><option value="t"></option><option value="span"></option><option value="month"></option></datalist>
     </section>
   }
 
@@ -284,9 +284,9 @@
           <tr><td>Done / total</td><td class="text-end fw-bold">{{ fmt.num(d.rates.done) }} / {{ fmt.num(d.node.total) }} {{ fmt.unit(d.node.unit) }}</td></tr>
           <tr><td>Balance</td><td class="text-end fw-bold">{{ fmt.num(d.rates.remaining) }} {{ fmt.unit(d.node.unit) }}</td></tr>
           <tr><td>Days remaining to targeted completion</td><td class="text-end">{{ d.rates.daysLeft > 0 ? d.rates.daysLeft : 'overdue' }}</td></tr>
-          <tr><td>Needed per day</td><td class="text-end fw-bold">{{ d.rates.requiredPerDay != null ? d.rates.requiredPerDay.toFixed(2) : '-' }}</td></tr>
-          <tr><td>Actual per day <small class="text-muted d-block">{{ d.rates.rateBasis }}</small></td><td class="text-end fw-bold" [style.color]="(d.rates.rateUsed ?? 0) < (d.rates.requiredPerDay ?? 0) ? '#b03a3a' : '#2f7d55'">{{ d.rates.rateUsed != null ? d.rates.rateUsed.toFixed(2) : '-' }}</td></tr>
-          <tr><td>Last 7 days / 30 days</td><td class="text-end">{{ d.rates.last7PerDay != null ? d.rates.last7PerDay.toFixed(2) : '-' }} / {{ d.rates.last30PerDay != null ? d.rates.last30PerDay.toFixed(2) : '-' }}</td></tr>
+          <tr><td>Needed per day</td><td class="text-end fw-bold">{{ d.rates.requiredPerDay != null ? fmt.num(d.rates.requiredPerDay) : '-' }}</td></tr>
+          <tr><td>Actual per day <small class="text-muted d-block">{{ d.rates.rateBasis }}</small></td><td class="text-end fw-bold" [style.color]="(d.rates.rateUsed ?? 0) < (d.rates.requiredPerDay ?? 0) ? '#b03a3a' : '#2f7d55'">{{ d.rates.rateUsed != null ? fmt.num(d.rates.rateUsed) : '-' }}</td></tr>
+          <tr><td>Last 7 days / 30 days</td><td class="text-end">{{ d.rates.last7PerDay != null ? fmt.num(d.rates.last7PerDay) : '-' }} / {{ d.rates.last30PerDay != null ? fmt.num(d.rates.last30PerDay) : '-' }}</td></tr>
         </table>
       </section>
     }
@@ -396,10 +396,10 @@
                      [admin]="last && auth.canAdmin()" [addUnder]="last ? d.node : null" (move)="moveBy($event.row, $event.by)" (remove)="remove($event)" />
       }
     } @else if (d.children.length) {
-      <m-act-table [rows]="rows()" [asOf]="d.asOf" [heading]="isSummary() ? 'Progress by phase' : 'Activities (' + d.children.length + ')'" [totalRow]="isLand() ? d.node : null"
+      <m-act-table [rows]="rows()" [asOf]="d.asOf" [upfront]="upfront()" [heading]="isSummary() ? 'Progress by phase' : 'Activities (' + d.children.length + ')'" [totalRow]="isLand() ? d.node : null"
                    [admin]="auth.canAdmin() && !isSummary()" [addUnder]="d.node" (move)="moveBy($event.row, $event.by)" (remove)="remove($event)" />
     } @else {
-      <m-act-table [rows]="[d.node]" [asOf]="d.asOf" heading="Activity" [link]="false" [admin]="auth.canAdmin() && !isSummary()" [editOnly]="true" [addUnder]="d.node" />
+      <m-act-table [rows]="[d.node]" [asOf]="d.asOf" [upfront]="leafUpfront()" heading="Activity" [link]="false" [admin]="auth.canAdmin() && !isSummary()" [editOnly]="true" [addUnder]="d.node" />
     }
   </ng-template>
 

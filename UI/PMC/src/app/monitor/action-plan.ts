@@ -32,33 +32,33 @@ const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 /** The 24 activities of the Action Plan sheet, in its order, with its unit and total, and how each is found in the WBS. */
 interface Spec { sl: number; name: string; unit: string; total: number; re: RegExp }
 const SPECS: Spec[] = [
-  { sl: 1, name: 'Pile', unit: 'Nos', total: 492, re: /^piles?$/i },
-  { sl: 2, name: 'Pile Cap', unit: 'Nos', total: 134, re: /pile ?caps?/i },
-  { sl: 3, name: 'Pier', unit: 'Nos', total: 134, re: /^piers?$/i },
-  { sl: 4, name: 'Pier Cap', unit: 'Nos', total: 134, re: /pier ?caps?/i },
-  { sl: 5, name: 'Pedestal', unit: 'Nos', total: 858, re: /pedestal/i },
-  { sl: 6, name: 'Bearing', unit: 'Nos', total: 858, re: /bearing/i },
-  { sl: 7, name: 'Casting of I-Girder', unit: 'Nos', total: 429, re: /casting.*girder/i },
-  { sl: 8, name: 'Transportation and Erection of I-Girder', unit: 'Nos', total: 429, re: /(transport|erection).*girder/i },
+  { sl: 1, name: 'Pile', unit: 'Acres', total: 492, re: /^piles?$/i },
+  { sl: 2, name: 'Pile Cap', unit: 'Acres', total: 134, re: /pile ?caps?/i },
+  { sl: 3, name: 'Pier', unit: 'Acres', total: 134, re: /^piers?$/i },
+  { sl: 4, name: 'Pier Cap', unit: 'Acres', total: 134, re: /pier ?caps?/i },
+  { sl: 5, name: 'Pedestal', unit: 'Acres', total: 858, re: /pedestal/i },
+  { sl: 6, name: 'Bearing', unit: 'Acres', total: 858, re: /bearing/i },
+  { sl: 7, name: 'Casting of I-Girder', unit: 'Acres', total: 429, re: /casting.*girder/i },
+  { sl: 8, name: 'Transportation and Erection of I-Girder', unit: 'Acres', total: 429, re: /(transport|erection).*girder/i },
   { sl: 9, name: 'Deck Slab', unit: 'Span', total: 127, re: /deck ?slab/i },
   { sl: 10, name: 'Crash Barrier', unit: 'Mtr', total: 8500, re: /crash ?barr/i },
-  { sl: 11, name: 'Expansion Joint', unit: 'Nos', total: 134, re: /expansion joint/i },
+  { sl: 11, name: 'Expansion Joint', unit: 'Acres', total: 134, re: /expansion joint/i },
   { sl: 12, name: 'RE Panel Casting and Erection', unit: 'Sqmt', total: 1500, re: /\bre panel/i },
   { sl: 13, name: 'Friction Slab', unit: 'Mtr', total: 1500, re: /friction slab/i },
   { sl: 14, name: 'Approach Ramp', unit: 'Mtr', total: 850, re: /approach ramp/i },
   { sl: 15, name: 'Pedestrian Underpass', unit: 'Mtr', total: 155, re: /pedestrian underpass|\bpup\b/i },
   { sl: 16, name: 'Wearing Coat', unit: 'Mtr', total: 5000, re: /wearing coat/i },
-  { sl: 17, name: 'Street Light Work', unit: 'Nos', total: 450, re: /street ?light/i },
+  { sl: 17, name: 'Street Light Work', unit: 'Acres', total: 450, re: /street ?light/i },
   { sl: 18, name: 'Compound Wall', unit: 'Mtr', total: 600, re: /compound wall/i },
   { sl: 19, name: 'Slip Road (Service Road)', unit: 'Mtr', total: 2100, re: /slip road|service road/i },
-  { sl: 20, name: 'STP of 100 KLD', unit: 'Nos', total: 1, re: /\bstp\b|sewage treatment/i },
+  { sl: 20, name: 'STP of 100 KLD', unit: 'Acres', total: 1, re: /\bstp\b|sewage treatment/i },
   { sl: 21, name: 'Electrical Control Room', unit: 'Sqmt', total: 144, re: /electrical (control )?room/i },
   { sl: 22, name: 'Railway Godown', unit: 'Sqmt', total: 210, re: /railway godown/i },
   { sl: 23, name: 'Restoration and Improvement of Road', unit: 'Mtr', total: 6000, re: /restoration/i },
   { sl: 24, name: 'Lane Marking and Painting', unit: 'Mtr', total: 6000, re: /lane marking/i },
 ];
 /** the unit as the Action Plan sheet writes it */
-const UNIT: Record<string, string> = { nos: 'Nos', no: 'Nos', m: 'Mtr', mtr: 'Mtr', sqm: 'Sqmt', sqmt: 'Sqmt', span: 'Span', km: 'Km', cum: 'Cum', t: 'MT', month: 'Months', 'rs cr': '₹ Cr', acres: 'Acres' };
+const UNIT: Record<string, string> = { nos: 'Acres', no: 'Acres', m: 'Mtr', mtr: 'Mtr', sqm: 'Sqmt', sqmt: 'Sqmt', span: 'Span', km: 'Km', cum: 'Cum', t: 'MT', month: 'Months', 'rs cr': '₹ Cr', acre: 'Acres', acres: 'Acres' };
 const unitOf = (u: string | null | undefined, fallback: string) => (u ? UNIT[u.toLowerCase()] ?? u : fallback);
 const normU = (u: string | null | undefined) => unitOf(u, '').toLowerCase();
 /** progress notes written by the action-plan import ("Achieved in W4 of Nov 2026 ...") and opening balances are not reasons */
@@ -124,8 +124,9 @@ interface PCol { i: number; kind: 'w' | 'mt' | 'd' | 'm'; x: number; w: number; 
 /** a heading over several columns (a month, a year, a week) */
 interface HG { key: string; span: number; title: string; tip: string; now: boolean; cls?: string }
 
-const r2 = (v: number) => Math.round(v * 100) / 100;
-const num = (v: number | null | undefined) => (v == null ? '—' : fmt.num(r2(v)));
+/** quantities to 3 decimals (the website shows up to 3; the Excel keeps full precision) */
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
+const num = (v: number | null | undefined) => (v == null ? '—' : fmt.num(r3(v)));
 const shortDate = (iso: string | null) => { if (!iso) return '—'; const [y, m, d] = iso.slice(0, 10).split('-'); return `${+d} ${MON[+m - 1]} ${y}`; };
 const dow = (d: number) => new Date(d * 864e5).getUTCDay();
 const QF: Fmt = { t: num, c: num, d: num, zero: true };
@@ -135,8 +136,8 @@ const NODUE: Due = { due: [], dueS: '', dueT: '' };
 const blank = (t: number, cumT: number, after: boolean): Cell => ({ t, c: null, d: null, cumT, cumC: null, after, tS: '', cS: '', dS: '', dc: '', cm: '', note: '', pct: 0, ...NODUE });
 const NO_DATES = 'No dates in the schedule';
 const uniq = (xs: number[]) => [...new Set(xs)].sort((a, b) => a - b);
-/** decimals of a measure: rupee crores and fractional totals to 2, small non-count totals to 1, else whole */
-const decOf = (total: number, unit: string) => (/₹|rs ?cr/i.test(unit) || !Number.isInteger(total) ? 2 : total < 10 && !/^(nos|span)$/i.test(unit) ? 1 : 0);
+/** decimals of a measure: rupee crores to 2, fractional quantities to 3, small non-count totals to 1, else whole */
+const decOf = (total: number, unit: string) => (/₹|rs ?cr/i.test(unit) ? 2 : !Number.isInteger(total) ? 3 : total < 10 && !/^(nos|acres?|span)$/i.test(unit) ? 1 : 0);
 
 /** "(30-11, 07-12-2026)": dd-mm, the year once at the end (and where it changes); the first few, "+N more" */
 function dz(due: number[]): Due {
@@ -151,8 +152,8 @@ interface TFig { unit: string; total: number; done: number; balance: number; cou
 function tableFig(r: NodeRow): TFig {
   const complete = r.status === 'Completed' || r.rag === 'Complete';
   const h = r.headline;
-  if (h) return { unit: h.unit, total: h.total, done: h.done, balance: Math.max(0, h.total - h.done), count: /^nos$/i.test(h.unit) && /activities completed/i.test(h.basis ?? ''), complete, task: false };
-  if (r.childCount > 0) { const c = r.completedLeaves ?? 0; return { unit: 'Nos', total: r.leafCount, done: c, balance: Math.max(0, r.leafCount - c), count: true, complete, task: false }; }
+  if (h) return { unit: h.unit, total: h.total, done: h.done, balance: Math.max(0, h.total - h.done), count: /^(nos|acres?)$/i.test(h.unit) && /activities completed/i.test(h.basis ?? ''), complete, task: false };
+  if (r.childCount > 0) { const c = r.completedLeaves ?? 0; return { unit: 'Acres', total: r.leafCount, done: c, balance: Math.max(0, r.leafCount - c), count: true, complete, task: false }; }
   if (r.total != null) return { unit: r.unit ?? '', total: r.total, done: r.done ?? 0, balance: r.balance ?? Math.max(0, r.total - (r.done ?? 0)), count: false, complete, task: false };
   const d = r.ev >= 1 ? 1 : 0;
   return { unit: 'Task', total: 1, done: d, balance: 1 - d, count: false, complete, task: true };
@@ -253,7 +254,7 @@ function monthCells(cells: Cell[], months: Mon[], f: Fmt, rnd: (v: number) => nu
     const cs = m.weeks.map(w => cells[w.k]);
     const t = rnd(cs.reduce((a, x) => a + x.t, 0));
     const live = m.weeks.filter(w => w.when !== 'future' && !cells[w.k].after && cells[w.k].c != null);
-    const c = live.length ? r2(live.reduce((a, w) => a + (cells[w.k].c ?? 0), 0)) : null;
+    const c = live.length ? r3(live.reduce((a, w) => a + (cells[w.k].c ?? 0), 0)) : null;
     const lc = live.length ? cells[live[live.length - 1].k] : null;
     const d = lc ? lc.d : null;
     const dk = m.weeks.find(w => w.k === doneK);
@@ -366,9 +367,9 @@ function qtyCore(ctx: Ctx, q: QSpec): QOut {
     const tS = t > 0 ? num(t) : '';
     if (w.when === 'future' || w.e < known) return { ...blank(t, cumT[k], false), tS };
     const cc = cumC(w.when === 'now' ? T : w.e);
-    const c = r2(cc - cumC(w.s - 1));
+    const c = r3(cc - cumC(w.s - 1));
     // past weeks: shortfall at the week end; the running week: what was carried into it and is still not made up
-    const d = r2((w.when === 'now' ? planDay(T - 1) : cumT[k]) - cc);
+    const d = r3((w.when === 'now' ? planDay(T - 1) : cumT[k]) - cc);
     let dS = '', dc: DCls = '', due: number[] = [];
     if (k === doneWeek) { dS = `Completed ${num(total)} ✓`; dc = 'done'; }
     else if (d > 0) { dS = num(d); dc = 'red'; due = wkDue(w.when === 'now' ? k - 1 : k, cc); }
@@ -398,13 +399,13 @@ function qtyCore(ctx: Ctx, q: QSpec): QOut {
     for (let j = lo; j <= last; j++) if (dayCum(j) - dayCum(j - 1) > 1e-9) out.push(j);
     return out;
   };
-  const dayD = (d: number): number | null => (d > T || d < known || (endDay != null && d > endDay) ? null : r2((d === T ? dayCum(d - 1) : dayCum(d)) - cumC(d)));
+  const dayD = (d: number): number | null => (d > T || d < known || (endDay != null && d > endDay) ? null : r3((d === T ? dayCum(d - 1) : dayCum(d)) - cumC(d)));
   const day = (d: number): Cell => {
     const ct = rp && d >= T ? rp(d) : dayCum(d);
-    const t = r2(rp && d >= T ? rp(d) - (d === T ? rpDone : rp(d - 1)) : ct - dayCum(d - 1)), tS = t > 0 ? num(t) : '';
+    const t = r3(rp && d >= T ? rp(d) - (d === T ? rpDone : rp(d - 1)) : ct - dayCum(d - 1)), tS = t > 0 ? num(t) : '';
     if (endDay != null && d > endDay) return wkOf(d) === doneWeek ? { ...blank(t, ct, true), tS } : blank(0, ct, true);
     if (d > T || d < known) return { ...blank(t, ct, false), tS };
-    const cc = cumC(d), c = r2(cc - cumC(d - 1)), dd = dayD(d) ?? 0, pd = dayD(d - 1) ?? 0;
+    const cc = cumC(d), c = r3(cc - cumC(d - 1)), dd = dayD(d) ?? 0, pd = dayD(d - 1) ?? 0;
     let dS = '', dc: DCls = '', note = '', due: number[] = [];
     if (d === endDay) { dS = `Completed ${num(total)} ✓`; dc = 'done'; note = `Completed: the total of ${num(total)} reached`; }
     else if (dd > 0) { dS = num(dd); dc = 'red'; due = dayDue(d === T ? d - 1 : d, cc); }
@@ -416,7 +417,7 @@ function qtyCore(ctx: Ctx, q: QSpec): QOut {
 
   const ttdW = cur > 0 ? cumT[Math.min(cur, weeks.length) - 1] : preT;
   const doneQ = cumC(T);
-  return { cells, day, months: monthCells(cells, months, QF, rnd, doneWeek, true), doneWeek, endDay, doneQ, delay: r2(Math.max(0, ttdW - doneQ)), ttdW };
+  return { cells, day, months: monthCells(cells, months, QF, rnd, doneWeek, true), doneWeek, endDay, doneQ, delay: r3(Math.max(0, ttdW - doneQ)), ttdW };
 }
 
 type Common = Pick<Act, 'kind' | 'key' | 'depth' | 'sl' | 'name' | 'rname' | 'code' | 'id' | 'excelTotal' | 'excelUnit' | 'none' | 'loaded' | 'entries' | 'remark' | 'remarkWhen' | 'lastEntry'>;
@@ -454,13 +455,13 @@ function qtyAct(base: Common, ctx: Ctx, row: GanttRow, nd: NodeDetail, sp: Spec 
   // what the dated entries do not cover: "recorded to date", in the as-of week (or at the actual finish), never spread back
   const S = dated.reduce((a, x) => a + x.q, 0);
   if (done - S > 1e-6) {
-    const af = tf.complete && row.actualFinish ? dayNum(row.actualFinish.slice(0, 10)) : T, at = Math.min(T, af), q = r2(done - S);
+    const af = tf.complete && row.actualFinish ? dayNum(row.actualFinish.slice(0, 10)) : T, at = Math.min(T, af), q = r3(done - S);
     if (!dated.length) known = at;
     dated.push({ d: at, q, ob: false });
     const note = `Completed as recorded on ${shortDate(isoOf(at))}; week-by-week entries not available (${num(q)} ${unit} recorded to date)`;
     marks.set(at, marks.has(at) ? marks.get(at) + '. ' + note : note);
   }
-  const cumC = (e: number) => { let later = 0; for (const x of dated) if (x.d > e) later += x.q; return Math.min(done, Math.max(0, r2(done - later))); };
+  const cumC = (e: number) => { let later = 0; for (const x of dated) if (x.d > e) later += x.q; return Math.min(done, Math.max(0, r3(done - later))); };
 
   const pts = (nd.series ?? []).map(p => [dayNum(p.date.slice(0, 10)), p.pv] as [number, number]).sort((a, b) => a[0] - b[0]);
   const plan = planShares(pts, weeks, start ? dayNum(start) : null, fin);
@@ -469,13 +470,13 @@ function qtyAct(base: Common, ctx: Ctx, row: GanttRow, nd: NodeDetail, sp: Spec 
   const core = qtyCore(ctx, { total, dec, preT, cumT, cumC, known, marks, complete: tf.complete, finAt, start: start ? dayNum(start) : null });
   const cells = core.cells;
 
-  const ttd = ttdOf(n, total, rnd), balance = r2(tf.balance), delay = core.delay;
+  const ttd = ttdOf(n, total, rnd), balance = r3(tf.balance), delay = core.delay;
   const { st, stText } = stOf(n);
   const noDates = !start && !finish && !pts.length;
 
   // pace: completed per week over the last four finished weeks
   const last4 = weeks.slice(Math.max(0, cur - 4), cur);
-  const pace = last4.length && st !== 'notyet' ? r2(last4.reduce((a, w) => a + (cells[w.k].c ?? 0), 0) / last4.length) : null;
+  const pace = last4.length && st !== 'notyet' ? r3(last4.reduce((a, w) => a + (cells[w.k].c ?? 0), 0) / last4.length) : null;
   const left = fin == null ? 0 : weeks.filter(w => w.k >= cur && w.s <= fin).length;
   const reqRaw = tf.complete || !left ? null : balance / left;
   const req = reqRaw == null ? null : dec ? Math.ceil(reqRaw * 10) / 10 : Math.ceil(reqRaw - 1e-9);
@@ -605,7 +606,7 @@ function grpOf(row: GanttRow, depth: number, kids: Line[], ctx: Ctx, now: boolea
     if (basis.length && Math.abs(basis.reduce((s, a) => s + a.total, 0) - total) <= 1e-6 * Math.max(1, total)) {
     const preT = rnd(basis.reduce((s, a) => s + a.preT, 0));
     const cumT = weeks.map((_, k) => rnd(basis.reduce((s, a) => s + a.cumTw![k], 0)));
-    const bDone = r2(basis.reduce((s, a) => s + a.cc!(T), 0)), diff = r2(tf.done - bDone);
+    const bDone = r3(basis.reduce((s, a) => s + a.cc!(T), 0)), diff = r3(tf.done - bDone);
     const marks = new Map<number, string>();
     for (const a of basis) a.marks?.forEach((v, d) => marks.set(d, v));
     let known = basis.length ? Math.min(...basis.map(a => a.known)) : -Infinity;
@@ -614,12 +615,12 @@ function grpOf(row: GanttRow, depth: number, kids: Line[], ctx: Ctx, now: boolea
       const note = `Completed as recorded on ${shortDate(isoOf(recDay))}; week-by-week entries not available (${num(diff)} ${unitOf(tf.unit, '')} recorded to date)`;
       marks.set(recDay, marks.has(recDay) ? marks.get(recDay) + '. ' + note : note);
     }
-    const cumC = (e: number) => Math.min(tf.done, Math.max(0, r2(basis.reduce((s, a) => s + a.cc!(e), 0) + (diff > 1e-6 && e >= recDay ? diff : 0))));
+    const cumC = (e: number) => Math.min(tf.done, Math.max(0, r3(basis.reduce((s, a) => s + a.cc!(e), 0) + (diff > 1e-6 && e >= recDay ? diff : 0))));
     const core = qtyCore(ctx, { total, dec, preT, cumT, cumC, known, marks, complete: tf.complete, finAt });
     const { st, stText } = stOf(n!);
     return {
       ...head, counts: false, needLeaves: true, loaded: true, cells: core.cells, months: core.months, day: core.day, unit: unitOf(tf.unit, ''), total,
-      ttd: ttdOf(n!, total, rnd), done: tf.done, balance: r2(tf.balance), delay: core.delay, st, stText, stSub: '', complete: tf.complete, calDone: core.doneQ, tabDone: tf.done,
+      ttd: ttdOf(n!, total, rnd), done: tf.done, balance: r3(tf.balance), delay: core.delay, st, stText, stSub: '', complete: tf.complete, calDone: core.doneQ, tabDone: tf.done,
     };
     }
     // the activities do not add up to the table's figure (e.g. Designs 5,000 m over 3 activities): the weeks count the
@@ -693,10 +694,10 @@ function grpOf(row: GanttRow, depth: number, kids: Line[], ctx: Ctx, now: boolea
     stText = st === 'done' ? 'Completed' : st === 'late' ? `${late} delayed` : st === 'ok' ? 'On track' : 'Not started';
   }
   return {
-    ...head, counts: true, needLeaves: own, loaded: true, cells, months: monthCells(cells, months, f, r2, doneK, false), day, unit: tf ? unitOf(tf.unit, 'Nos') : 'Nos',
+    ...head, counts: true, needLeaves: own, loaded: true, cells, months: monthCells(cells, months, f, r3, doneK, false), day, unit: tf ? unitOf(tf.unit, 'Acres') : 'Acres',
     total: own ? tf!.total : total,
-    ttd: n ? ttdOf(n, own ? tf!.total : total, r2) : leaves.filter(a => a.dueK >= 0 && a.dueK < cur).length,
-    done: own ? tf!.done : done, balance: own ? r2(tf!.balance) : Math.max(0, total - done), delay: late,
+    ttd: n ? ttdOf(n, own ? tf!.total : total, r3) : leaves.filter(a => a.dueK >= 0 && a.dueK < cur).length,
+    done: own ? tf!.done : done, balance: own ? r3(tf!.balance) : Math.max(0, total - done), delay: late,
     st, stText, stSub: '', complete, calDone: own ? tf!.done : leafDone + diff, tabDone: tf ? tf.done : null,
   };
 }

@@ -49,7 +49,7 @@ namespace PMCSSP.Services.Monitor
                     var r = ProgressCalculator.Rates(l, t);
                     if (r.RequiredPerDay is double need && r.RateUsed is double got && need > got * 1.2)
                         Add(new(need > got * 2 ? "High" : "Medium", "pace", $"{w.Name}: pace too slow",
-                            $"Needs {need:0.##} {AbstractWriter.UnitWord(l.Unit) switch { "" => "Nos", var u => u }}/day to finish by {D(l.Finish)}, doing {got:0.##}/day ({r.RateBasis}).",
+                            $"Needs {need:0.###} {AbstractWriter.UnitWord(l.Unit) switch { "" => "Acres", var u => u }}/day to finish by {D(l.Finish)}, doing {got:0.###}/day ({r.RateBasis}).",
                             l.Id, w.Code, 40 + (need / Math.Max(got, 1e-6)) * 2 + weight * 5));
                 }
                 // 4. stale data: work under way but nothing recorded recently

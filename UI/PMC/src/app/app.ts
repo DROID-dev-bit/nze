@@ -30,7 +30,7 @@ export class App {
     { code: '1', name: 'Pre-construction', icon: 'bi-clipboard-check' }, { code: '2', name: 'Designs', icon: 'bi-rulers' },
     { code: '3', name: 'Approvals (P&P / GAD)', icon: 'bi-patch-check' }, { code: '4', name: 'Land acquisition', icon: 'bi-map' },
     { code: '5', name: 'Utility shifting', icon: 'bi-lightning-charge' }, { code: '6', name: 'Tree cutting', icon: 'bi-tree' },
-    { code: '7', name: 'Dismantling', icon: 'bi-hammer' }, { code: '8', name: 'Construction progress (Physical progress)', icon: 'bi-bricks' },
+    { code: '7', name: 'Dismantling', icon: 'bi-hammer' }, { code: '8', name: 'Work progress (Physical progress)', icon: 'bi-bricks' },
     { code: '10', name: 'Financial progress', icon: 'bi-currency-rupee' },
     { code: '11', name: 'DLP & maintenance', icon: 'bi-tools' },
   ].map((p, i) => ({ ...p, no: String(i + 1) }));   // phase 9 (physical progress) hidden; shown numbered 1-10 as on the home table

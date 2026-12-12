@@ -179,7 +179,8 @@ function weekTargets(q: QtyPlan): Map<number, number> {
   }
   return out;
 }
-const qn = (v: number) => { const r = Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10; return r.toLocaleString('en-IN'); };
+/** quantities: up to 3 decimals, Indian grouping (the website's rule; the Excel keeps full precision) */
+const qn = (v: number) => (Math.round(v * 1000) / 1000).toLocaleString('en-IN', { maximumFractionDigits: 3 });
 
 /**
  * Month board: rows are phases (or a phase's sub-items), columns are months, weeks or days. A large planner: it fills
@@ -502,16 +503,30 @@ export class MonthBoard {
         months.push({ ...mo, top: months.length === 0 || m === 0 ? String(y) : '', we: false, label: MON[m] });
         m++; if (m > 11) { m = 0; y++; }
       }
+    } else if (sc === 'week') {
+      // the action plan's weeks of the month (W1 1-7, W2 8-14, W3 15-21, W4 22 to the end), as "This week" on the activity
+      // tables and the work calendar count them (13-12-2026; they were Monday to Sunday, so the week figures did not agree)
+      let y = d0.getUTCFullYear(), m = d0.getUTCMonth();
+      for (; ;) {
+        const mo = monthOf(y, m, t); if (mo.s > end) break;
+        for (const w of planWeeks(y, m)) {
+          if (w.s > end) break;
+          months.push({ key: isoOf(w.s), y, m, s: w.s, f: w.f, now: t >= w.s && t <= w.f, past: w.f < t, we: false,
+            label: 'W' + w.wk, top: w.wk === 1 ? `${MON[m]} ${y}` : '',
+            title: `W${w.wk} ${MON[m]} ${y}: ${fmt.long(isoOf(w.s))} – ${fmt.long(isoOf(w.f))}` });
+        }
+        m++; if (m > 11) { m = 0; y++; }
+      }
     } else {
-      // weeks start on Monday; days run from the first of the first month
-      let s = sc === 'week' ? s0 - ((d0.getUTCDay() + 6) % 7) : dayNum(iso(d0.getUTCFullYear(), d0.getUTCMonth(), 1));
+      // days run from the first of the first month
+      let s = dayNum(iso(d0.getUTCFullYear(), d0.getUTCMonth(), 1));
       let lastMonth = -1;
       for (; s <= end;) {
-        const f = sc === 'week' ? s + 6 : s, d = new Date(s * 86400000), y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate();
+        const f = s, d = new Date(s * 86400000), y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate();
         const newMonth = y * 12 + m !== lastMonth; lastMonth = y * 12 + m;
-        months.push({ key: isoOf(s), y, m, s, f, now: t >= s && t <= f, past: f < t, we: sc === 'day' && (d.getUTCDay() === 0),
-          label: String(dd), top: newMonth ? `${MON[m]} ${y}` : '', dw: sc === 'day' ? WD[d.getUTCDay()] : undefined,
-          title: sc === 'week' ? `Week of ${fmt.long(isoOf(s))} – ${fmt.long(isoOf(f))}` : `${WD[d.getUTCDay()]} ${fmt.long(isoOf(s))}` });
+        months.push({ key: isoOf(s), y, m, s, f, now: t >= s && t <= f, past: f < t, we: d.getUTCDay() === 0,
+          label: String(dd), top: newMonth ? `${MON[m]} ${y}` : '', dw: WD[d.getUTCDay()],
+          title: `${WD[d.getUTCDay()]} ${fmt.long(isoOf(s))}` });
         s = f + 1;
       }
     }

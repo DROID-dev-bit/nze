@@ -198,33 +198,33 @@ namespace PMCSSP.Services.Monitor
                 // Master Data 29-11-2026 rows 123-133) under Pile. Nothing is deleted or moved; figures already decided are kept.
                 var sheet = new (int Sl, string Code, string Name, string Unit, decimal Total, DateOnly From, DateOnly To)[]
                 {
-                    (34, "8.1.1.1", "Pile", "Nos", 492, new(2026, 11, 1), new(2027, 8, 30)),
-                    (35, "8.1.2", "Pile Cap", "Nos", 134, new(2026, 12, 10), new(2027, 9, 30)),
-                    (36, "8.2.1", "Pier", "Nos", 134, new(2027, 1, 1), new(2027, 9, 30)),
-                    (37, "8.2.2", "Pier Cap", "Nos", 134, new(2027, 2, 15), new(2027, 10, 30)),
-                    (38, "8.2.3", "Pedestal", "Nos", 858, new(2027, 2, 15), new(2027, 9, 30)),
-                    (39, "8.2.4", "Bearing", "Nos", 858, new(2027, 2, 15), new(2027, 11, 30)),
-                    (40, "8.4.1", "Casting of I-Girder", "Nos", 429, new(2027, 2, 1), new(2027, 10, 30)),
-                    (41, "8.4.2", "Transportation and Erection of I-Girder", "Nos", 429, new(2027, 3, 1), new(2027, 11, 30)),
+                    (34, "8.1.1.1", "Pile", "Acres", 492, new(2026, 11, 1), new(2027, 8, 30)),
+                    (35, "8.1.2", "Pile Cap", "Acres", 134, new(2026, 12, 10), new(2027, 9, 30)),
+                    (36, "8.2.1", "Pier", "Acres", 134, new(2027, 1, 1), new(2027, 9, 30)),
+                    (37, "8.2.2", "Pier Cap", "Acres", 134, new(2027, 2, 15), new(2027, 10, 30)),
+                    (38, "8.2.3", "Pedestal", "Acres", 858, new(2027, 2, 15), new(2027, 9, 30)),
+                    (39, "8.2.4", "Bearing", "Acres", 858, new(2027, 2, 15), new(2027, 11, 30)),
+                    (40, "8.4.1", "Casting of I-Girder", "Acres", 429, new(2027, 2, 1), new(2027, 10, 30)),
+                    (41, "8.4.2", "Transportation and Erection of I-Girder", "Acres", 429, new(2027, 3, 1), new(2027, 11, 30)),
                     (42, "8.4.3", "Deck Slab", "span", 127, new(2027, 3, 15), new(2028, 1, 31)),
                     (43, "8.4.4", "Crash Barrier", "m", 8500, new(2027, 4, 1), new(2028, 2, 15)),
-                    (44, "8.4.5", "Expansion Joint", "Nos", 134, new(2027, 5, 15), new(2028, 2, 15)),
+                    (44, "8.4.5", "Expansion Joint", "Acres", 134, new(2027, 5, 15), new(2028, 2, 15)),
                     (45, "8.5.1", "RE Panel Casting and Erection", "m", 1500, new(2027, 4, 1), new(2027, 8, 30)),
                     (46, "8.5.2", "Friction Slab Casting and Erection", "m", 1500, new(2027, 5, 1), new(2027, 10, 30)),
                     (47, "8.5.3", "Approach Ramp", "m", 850, new(2027, 9, 1), new(2028, 3, 30)),
                     (48, "8.3.1", "Pedestrian Underpass", "m", 155, new(2027, 2, 1), new(2027, 6, 30)),
                     (49, "8.4.6", "Wearing Coat", "m", 5000, new(2027, 11, 1), new(2028, 4, 30)),
-                    (50, "8.7.1", "Street Light Work", "Nos", 450, new(2028, 3, 1), new(2028, 4, 30)),
+                    (50, "8.7.1", "Street Light Work", "Acres", 450, new(2028, 3, 1), new(2028, 4, 30)),
                     (51, "8.7.2", "Compound Wall", "m", 600, new(2027, 2, 1), new(2027, 4, 30)),
                     (52, "8.6.1", "Slip Road (Service Road)", "m", 2100, new(2027, 7, 1), new(2027, 9, 30)),
-                    (53, "8.7.3", "STP of 100 KLD Capacity", "Nos", 1, new(2027, 2, 1), new(2027, 4, 30)),
+                    (53, "8.7.3", "STP of 100 KLD Capacity", "Acres", 1, new(2027, 2, 1), new(2027, 4, 30)),
                     (54, "8.7.4", "Electrical Control Room", "sqm", 144, new(2027, 2, 1), new(2027, 4, 30)),
                     (55, "8.7.5", "Railway Godown", "sqm", 210, new(2027, 2, 1), new(2027, 4, 30)),
                     (56, "8.6.2", "Restoration and Improvement of Road and allied works", "m", 6000, new(2027, 7, 1), new(2028, 1, 30)),
                     (57, "8.6.3", "Lane Marking and Painting", "m", 6000, new(2028, 2, 1), new(2028, 4, 30)),
-                    (58, "8.8.1", "Final Rectification Work", "Nos", 1, new(2028, 5, 1), new(2028, 5, 15)),
-                    (59, "8.8.3", "Handing over of site as per Contract", "Nos", 1, new(2028, 6, 15), new(2028, 6, 20)),
-                    (60, "8.8.2", "Preparation of As-Built Drawing", "Nos", 1, new(2028, 5, 1), new(2028, 6, 2)),
+                    (58, "8.8.1", "Final Rectification Work", "Acres", 1, new(2028, 5, 1), new(2028, 5, 15)),
+                    (59, "8.8.3", "Handing over of site as per Contract", "Acres", 1, new(2028, 6, 15), new(2028, 6, 20)),
+                    (60, "8.8.2", "Preparation of As-Built Drawing", "Acres", 1, new(2028, 5, 1), new(2028, 6, 2)),
                     (61, "11.1", "Defect Liability Period", "month", 24, new(2028, 6, 3), new(2030, 6, 2)),
                     (62, "11.2", "Maintenance Period", "month", 24, new(2030, 6, 3), new(2032, 6, 2)),
                 };
@@ -269,9 +269,9 @@ namespace PMCSSP.Services.Monitor
                 {
                     var steps = new (string Key, string Name, string Unit, decimal Total)[]
                     {
-                        ("marking", "Pile marking", "Nos", 492), ("cage prep", "Cage preparation (bar bending)", "Nos", 492), ("boring", "Pile boring", "Nos", 7380),
-                        ("liner fix", "Liner fixing", "m", 2952), ("cage lower", "Cage lowering", "t", 492), ("tremie pipe fix", "Tremie pipe fixing", "Nos", 492),
-                        ("concreting", "Concreting", "cum", 5801), ("removal of tremie", "Removal of tremie pipe", "Nos", 492), ("removal of liner", "Removal of liners", "Nos", 2952),
+                        ("marking", "Pile marking", "Acres", 492), ("cage prep", "Cage preparation (bar bending)", "Acres", 492), ("boring", "Pile boring", "Acres", 7380),
+                        ("liner fix", "Liner fixing", "m", 2952), ("cage lower", "Cage lowering", "t", 492), ("tremie pipe fix", "Tremie pipe fixing", "Acres", 492),
+                        ("concreting", "Concreting", "cum", 5801), ("removal of tremie", "Removal of tremie pipe", "Acres", 492), ("removal of liner", "Removal of liners", "Acres", 2952),
                         ("depth", "Depth of pile", "m", 7380),
                     };
                     var kids = items.Where(x => x.ParentId == pile.Id).ToList();
@@ -304,6 +304,113 @@ namespace PMCSSP.Services.Monitor
                 }
                 await db.SaveChangesAsync();
                 return done.Count == 0 ? "nothing to change" : string.Join("; ", done);
+            });
+
+            await Run(db, log, "2026-12-13-schedule-r0", async () =>
+            {
+                // "Rotary_Project_Schedule_R0_Quantity_Formulas_Fixed.xlsx" (user, 13-12-2026: "the updated list"): the work plan in the
+                // layout of "Shedule of Rotary project 4-12-26.xlsx", with an Activity Master (62 activities = Sl. No 1-62) that the
+                // schedule's Total QTY reads by formula, and a Daily Log whose SUMIFs are the schedule's Progress rows.
+                // Applied the site's own way (ScheduleImporter, as the Workspace "Import Excel" tab does): names stay the website's
+                // (the sheet's are the same activities, with spelling slips); dates and totals follow the sheet; the Daily Log becomes
+                // verified day-by-day entries, reconciled cumulatively so nothing counts twice. The DPR of 11-12-2026 stays on top
+                // (its entries are recomputed by the next DPR sync as "sheet cumulative minus the rest").
+                const string file = "Rotary_Project_Schedule_R0_Quantity_Formulas_Fixed.xlsx";
+                var path = Path.Combine(contentRoot, "Seed", file);
+                if (!File.Exists(path)) { log.LogWarning("Data update 2026-12-13-schedule-r0: {Path} not found; will retry at the next start", path); return null; }
+                List<ScheduleRow> rows; List<DailyLogRow> daily;
+                await using (var st = File.OpenRead(path)) (rows, daily) = ScheduleImporter.ReadAll(st);
+                if (rows.Count == 0) { log.LogWarning("Data update 2026-12-13-schedule-r0: no rows read; will retry at the next start"); return null; }
+                var done = new List<string>();
+                var src = file + ", sheet Shedule, Sl. No. ";
+
+                // 1. the three schedule rows the website keeps as groups of finer activities: link them, so the import matches them
+                //    (their dates come from their sub-items) instead of offering them as new activities
+                var links = new (int Sl, string Code)[] { (14, "1.14"), (29, "5.2"), (32, "4") };
+                var items = await db.WorkItems.Where(w => !w.IsDeleted).ToListAsync();
+                foreach (var (sl, code) in links)
+                {
+                    var w = items.FirstOrDefault(x => x.Code == code);
+                    if (w is null || w.ExcelSl is not null || items.Any(x => x.ExcelSl == sl)) continue;
+                    w.ExcelSl = sl; w.UpdatedAt = DateTime.UtcNow;
+                    Audit.Add(db, null, "link-schedule", "WorkItem", w.Id, new { ExcelSl = (int?)null }, new { w.ExcelSl, Source = src + sl });
+                    done.Add($"{code} {w.Name} linked to Sl {sl}");
+                }
+                await db.SaveChangesAsync();
+
+                // 2. the plan: dates and totals of the current plan (the Progress rows are the Daily Log's totals: imported in step 4)
+                var plan = rows.Select(r => r with { ProgressQty = null, ProgressText = null }).ToList();
+                var n = await ScheduleImporter.ApplyAsync(db, plan, null, "system", null);
+                done.Add(n == 0 ? "plan (names, units, totals, From / To of all 62 rows) already matches the sheet" : $"{n} items' dates / totals updated");
+
+                // 3. R0 is the baseline revision: the current baseline's dates and totals of the linked activities follow it
+                var bl = await db.Baselines.FirstOrDefaultAsync(b => b.IsCurrent);
+                if (bl is not null)
+                {
+                    items = await db.WorkItems.Where(w => !w.IsDeleted).ToListAsync();
+                    var bis = await db.BaselineItems.Where(b => b.BaselineId == bl.Id).ToDictionaryAsync(b => b.WorkItemId);
+                    int nb = 0;
+                    foreach (var r in rows)
+                    {
+                        var w = items.FirstOrDefault(x => x.ExcelSl == r.Sl);
+                        if (w is null || items.Any(c => c.ParentId == w.Id) || !bis.TryGetValue(w.Id, out var bi)) continue;
+                        var before = new { bi.PlannedStart, bi.PlannedFinish, bi.TotalQty };
+                        bool ch = false;   // compare values (6.000 and 6 are the same total)
+                        if (r.From.HasValue && r.From != bi.PlannedStart) { bi.PlannedStart = r.From; ch = true; }
+                        if (r.To.HasValue && r.To != bi.PlannedFinish) { bi.PlannedFinish = r.To; ch = true; }
+                        if (w.Kind == WorkItemKind.Quantity && r.Total.HasValue && w.Unit == ScheduleImporter.NormUnit(r.Unit) && r.Total != bi.TotalQty) { bi.TotalQty = r.Total; ch = true; }
+                        if (!ch) continue;
+                        Audit.Add(db, null, "baseline-r0", "BaselineItem", bi.Id, before, new { bi.PlannedStart, bi.PlannedFinish, bi.TotalQty, Source = src + r.Sl });
+                        nb++;
+                    }
+                    await db.SaveChangesAsync();
+                    done.Add(nb == 0 ? "baseline already matches" : $"{nb} baseline items aligned");
+                }
+
+                // 4. the Daily Log: verified day-by-day entries ("Schedule daily log")
+                var (e, notes) = await ScheduleImporter.ApplyDailyLogAsync(db, daily, file, null);
+                done.Add($"daily log: {daily.Count} rows, {e} entries added");
+                done.AddRange(notes);
+                return string.Join("; ", done);
+            });
+
+            await Run(db, log, "2026-12-13-unit-acre", async () =>
+            {
+                // User, 13-12-2026: "in the complete project replace Nos to Acre" (confirmed: every 'Nos', everywhere).
+                // The DPR and schedule workbooks keep their own 'Nos'; DprSync.Unit and ScheduleImporter.NormUnit read it as 'Acre'.
+                var items = await db.WorkItems.Where(w => w.Unit == "Nos").ToListAsync();
+                foreach (var w in items)
+                {
+                    Audit.Add(db, null, "unit-acre", "WorkItem", w.Id, new { Unit = "Nos" }, new { Unit = "Acre" });
+                    w.Unit = "Acre"; w.UpdatedAt = DateTime.UtcNow;
+                }
+                int contents = 0;
+                foreach (var c in await db.SiteContents.ToListAsync())
+                {
+                    if (c.Json is null || !c.Json.Contains("\"Nos\"")) continue;
+                    c.Json = c.Json.Replace("\"Nos\"", "\"Acre\""); c.UpdatedAt = DateTime.UtcNow; contents++;
+                }
+                await db.SaveChangesAsync();
+                return $"{items.Count} activities and {contents} saved site contents: unit Nos → Acre";
+            });
+
+            await Run(db, log, "2026-12-13-unit-acres", async () =>
+            {
+                // User, 13-12-2026, a minute later: "Nos to Acres" (plural). Converts what the step above wrote, and any 'Nos' left.
+                var items = await db.WorkItems.Where(w => w.Unit == "Nos" || w.Unit == "Acre").ToListAsync();
+                foreach (var w in items)
+                {
+                    Audit.Add(db, null, "unit-acres", "WorkItem", w.Id, new { w.Unit }, new { Unit = "Acres" });
+                    w.Unit = "Acres"; w.UpdatedAt = DateTime.UtcNow;
+                }
+                int contents = 0;
+                foreach (var c in await db.SiteContents.ToListAsync())
+                {
+                    if (c.Json is null || !(c.Json.Contains("\"Nos\"") || c.Json.Contains("\"Acre\""))) continue;
+                    c.Json = c.Json.Replace("\"Nos\"", "\"Acres\"").Replace("\"Acre\"", "\"Acres\""); c.UpdatedAt = DateTime.UtcNow; contents++;
+                }
+                await db.SaveChangesAsync();
+                return $"{items.Count} activities and {contents} saved site contents: unit → Acres";
             });
         }
 

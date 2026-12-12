@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Auth, Entry, Issue, MonitorApi, NodeDetail, WorkItemEdit, errorText } from './api';
 import { fixFor } from './overrides';
-import { fmt, today } from './ui';
+import { fmt, today, upfrontDefault } from './ui';
 
 /** The first day progress can be recorded for (start of the contract, 03-06-2026; the API checks it too). */
 export const PROJECT_START = '2026-06-03';
@@ -156,11 +156,18 @@ const TABS: { k: EditorTab; l: string; i: string }[] = [
                   <label>Total quantity<input type="number" step="any" min="0" class="form-control form-control-sm" name="mt" [(ngModel)]="mf.totalQty" required></label>
                 }
                 <label>Work upfront <small>(blank = {{ upDefault() }})</small><input type="number" step="any" min="0" class="form-control form-control-sm" name="mw" [(ngModel)]="mf.workUpfront"></label>
+                @if (leaf() && auth.canPlan()) {
+                  <!-- target dates with the same reason (user, 13-12-2026: "everywhere in edit they can change the target date with reason") -->
+                  <label>Target start<input type="date" class="form-control form-control-sm" name="mts" [(ngModel)]="df.start"></label>
+                  <label>Target date (finish)<input type="date" class="form-control form-control-sm" name="mtf" [(ngModel)]="df.finish"></label>
+                } @else if (!leaf()) {
+                  <small class="w">{{ n.name }} takes its target dates from its activities: change them on each activity.</small>
+                }
                 <label class="w">Reason for the change <small>(required, kept in the audit trail)</small><input class="form-control form-control-sm" name="mr" [(ngModel)]="mf.reason" required></label>
                 <div class="w ie-btns"><button class="btn btn-sm btn-primary" [disabled]="busy()">Save</button>
                   @if (n.kind !== 'Quantity') { <small>{{ n.name }} is measured {{ n.childCount ? 'by its sub-items' : 'by stage' }}: only its work upfront is set here.</small> }</div>
               </form>
-              <datalist id="ie-units"><option value="Nos"></option><option value="m"></option><option value="sqm"></option><option value="cum"></option><option value="km"></option><option value="t"></option><option value="month"></option></datalist>
+              <datalist id="ie-units"><option value="Acres"></option><option value="m"></option><option value="sqm"></option><option value="cum"></option><option value="km"></option><option value="t"></option><option value="month"></option></datalist>
             </section>
           }
 
@@ -288,6 +295,8 @@ export class ItemEditorDrawer {
   protected ee: { date: string; qty: number | null; step: number; remarks: string; reason: string } = { date: today(), qty: null, step: 1, remarks: '', reason: '' };
   protected mf: { unit: string; totalQty: number | null; workUpfront: number | null; reason: string } = { unit: '', totalQty: null, workUpfront: null, reason: '' };
   protected df = { start: '', finish: '', reason: '' };
+  /** the target dates as loaded: the master form saves them only when they were changed */
+  private df0 = { start: '', finish: '' };
   protected isf = { title: '', details: '', owner: '', dueOn: '', severity: 'Medium' };
 
   protected readonly leaf = computed(() => { const n = this.d()?.node; return !!n && n.childCount === 0 && (n.kind === 'Quantity' || n.kind === 'Status'); });
@@ -305,8 +314,8 @@ export class ItemEditorDrawer {
   /** what the work upfront falls back to (the Construction table's defaults) */
   protected readonly upDefault = computed(() => {
     const n = this.d()?.node; if (!n) return 'the default';
-    const s = n.name.toLowerCase();
-    return /^piles?$/.test(s) ? '46' : /pile ?caps?/.test(s) || /^piers?$/.test(s) || /pier ?caps?/.test(s) ? '6' : 'the total';
+    const v = upfrontDefault(n.name);   // the same rule as the tables (node page, construction progress)
+    return v != null ? String(v) : 'the total';
   });
   /** the phase (or item) whose public figures are fixed by Headline figures, if this item is one of them or under one */
   protected readonly fixed = computed(() => {
@@ -352,6 +361,7 @@ export class ItemEditorDrawer {
         if (fresh) this.pf.step = Math.min(4, STEPS.indexOf(n.step ?? '') + 1 || 1);
         this.mf = { unit: w?.unit ?? n.unit ?? '', totalQty: w?.totalQty ?? n.total, workUpfront: w ? w.workUpfront ?? null : n.workUpfront ?? null, reason: '' };
         this.df = { start: d10(w?.plannedStart ?? n.revisedStart ?? n.plannedStart), finish: d10(w?.plannedFinish ?? n.revisedFinish ?? n.plannedFinish), reason: '' };
+        this.df0 = { start: this.df.start, finish: this.df.finish };
       }
       this.d.set(d);
     } catch (e) { this.fail(e); }
@@ -432,6 +442,14 @@ export class ItemEditorDrawer {
     const n = this.d()!.node, f = this.mf;
     if (!f.reason.trim()) { this.fail('Give the reason for the change.'); return; }
     if (n.kind === 'Quantity' && !(num(f.totalQty)! > 0)) { this.fail('Give the total quantity (more than 0).'); return; }
+    const d = this.df, datesChanged = this.leaf() && this.auth.canPlan() && (d.start !== this.df0.start || d.finish !== this.df0.finish);
+    if (datesChanged) {
+      if (!d.start || !d.finish) { this.fail('Give both the target start and the target date.'); return; }
+      if (d.start > d.finish) { this.fail('The target start must be on or before the target date.'); return; }
+      const okD = await this.run(() => this.api.setRevised(n.id, { revisedStart: d.start, revisedFinish: d.finish, reason: f.reason.trim() }), 'Target dates saved.');
+      if (!okD) return;
+      this.df0 = { start: d.start, finish: d.finish };
+    }
     const ok = await this.run(() => this.api.setMaster(n.id, {
       unit: n.kind === 'Quantity' ? (f.unit || '').trim() || null : null, totalQty: n.kind === 'Quantity' ? num(f.totalQty) : null,
       workUpfront: num(f.workUpfront), reason: f.reason.trim(),

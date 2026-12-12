@@ -6,7 +6,17 @@ import { Period, Rag } from './api';
 // ---------------------------------------------------------------- formatting
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 3 }); // 3 decimals on the website (user, 13-12-2026); the DPR sheets keep Excel's full values
+
+/**
+ * The default work upfront of a construction element when the activity master has none (given 10-12-2026):
+ * piles 46; pile caps, piers and pier caps 6; null for anything else (the page then uses the activity's total).
+ * The element itself only ("Pile caps", "Piles (1000 mm dia)"), not its steps such as "Pile cap: Excavation".
+ */
+export function upfrontDefault(name: string): number | null {
+  const n = name.toLowerCase().replace(/\(.*?\)/g, '').trim();
+  return /^piles?$/.test(n) ? 46 : /^(pile ?caps?|piers?|pier ?caps?)$/.test(n) ? 6 : null;
+}
 
 export const fmt = {
   pct(f: number | null | undefined, digits = 1): string {
@@ -32,12 +42,12 @@ export const fmt = {
   dateTime(iso: string | null | undefined): string { if (!iso) return '-'; return new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(/\//g, '-'); },
   month(iso: string): string { const [y, m] = iso.split('-'); return `${MONTHS[+m - 1]} ${y.slice(2)}`; },
   days(n: number | null | undefined): string { if (n == null) return '-'; const a = Math.abs(n); return `${a.toLocaleString('en-IN')} day${a === 1 ? '' : 's'}`; },
-  unit(u: string | null | undefined): string { return !u || u === 'Nos' ? 'Nos' : u; },
+  unit(u: string | null | undefined): string { return !u || u === 'Acres' || u === 'Acre' || u === 'Nos' ? 'Acres' : u; },
   delay(d: number | null | undefined, status?: string): string {
     if (status === 'Completed') return 'Done';
     if (d == null) return '-';
     if (d > 3) return `${fmt.days(d)} behind`;
-    if (d < -3) return `${fmt.days(-d)} ahead`;
+    if (d < 0) return `${fmt.days(-d)} ahead`;   // never a negative number of days (user, 13-12-2026)
     return 'On time';
   },
 };
@@ -191,7 +201,7 @@ export function qtyCols(r: { childCount: number; leafCount: number; completedLea
   { unit: string; total: string; done: string; balance: string } {
   if (r.childCount > 0) {
     const c = r.completedLeaves ?? 0;
-    return { unit: 'Nos', total: fmt.num(r.leafCount), done: fmt.num(c), balance: fmt.num(Math.max(0, r.leafCount - c)) };
+    return { unit: 'Acres', total: fmt.num(r.leafCount), done: fmt.num(c), balance: fmt.num(Math.max(0, r.leafCount - c)) };
   }
   if (r.total != null) return { unit: fmt.unit(r.unit), total: fmt.num(r.total), done: fmt.num(r.done ?? 0), balance: fmt.num(r.balance ?? 0) };
   if (r.kind === 'Status') return { unit: 'Stage', total: '1', done: r.ev >= 1 ? '1' : '0', balance: r.ev >= 1 ? '0' : '1' };
@@ -204,6 +214,8 @@ export function scheduleText(p: { status?: string; rag: Rag; plannedStart?: stri
   if (p.rag === 'NotDue') return p.plannedStart && p.plannedStart.slice(0, 10) > today() ? 'Scheduled start ' + fmt.long(p.plannedStart) : 'Not commenced';
   if (p.overdue) return 'Overdue by ' + fmt.days(p.overdueDays);
   if (p.delayDays != null && p.delayDays > 3) return 'Delayed by ' + fmt.days(p.delayDays);
+  // ahead of the plan (earned schedule after today): a positive count, as the status report says it
+  if (p.delayDays != null && p.delayDays < 0) return fmt.days(-p.delayDays) + ' ahead';
   return 'On schedule';
 }
 

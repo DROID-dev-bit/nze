@@ -18,7 +18,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 3,
 "name": "Geotecnical Investigation",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 129,
 "from": "2026-07-16",
 "to": "2026-09-30",
@@ -66,7 +66,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 7,
 "name": "Establishment of Casting Yards",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2026-06-24",
 "to": "2026-10-29",
@@ -78,7 +78,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 8,
 "name": "Bore Well for Water Source",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 3,
 "from": "2026-07-24",
 "to": "2026-08-29",
@@ -90,7 +90,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 9,
 "name": "Establishment of Quality Control Lab",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2026-08-24",
 "to": "2026-09-29",
@@ -102,7 +102,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 10,
 "name": "Appointment of Design Consultant",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2026-09-24",
 "to": "2026-09-30",
@@ -114,7 +114,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 11,
 "name": "Appointment of Third Party as Proof Consultant",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2026-10-01",
 "to": "2026-10-10",
@@ -126,7 +126,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 12,
 "name": "Selection of NABL accredited Laboratorty Agency for QC",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2026-10-10",
 "to": "2026-10-15",
@@ -138,7 +138,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 13,
 "name": "Selection of National Institute for verification of Designs / GAD",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2026-10-15",
 "to": "2026-10-24",
@@ -150,7 +150,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 14,
 "name": "Approved Vendors for Supply of Materials",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2026-10-24",
 "to": "2026-10-29",
@@ -306,7 +306,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 27,
 "name": "Permission granted by Tree Committee / Forest",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 135,
 "from": "2026-11-01",
 "to": "2026-11-30",
@@ -318,7 +318,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 28,
 "name": "Tree Cutting",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 135,
 "from": "2026-11-01",
 "to": "2026-11-30",
@@ -330,7 +330,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 29,
 "name": "Utility Shifting works of BESCOM Shifting of transformers,RCC Electric Pole, Lamp Post & Shifting of 11 kv power line",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2026-12-01",
 "to": "2026-12-30",
@@ -366,7 +366,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 32,
 "name": "Land Acquisition",
-"unit": "Acre",
+"unit": "Acres",
 "qty": 10.61,
 "from": "2026-09-01",
 "to": "2026-12-30",
@@ -390,7 +390,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 34,
 "name": "Pile",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 492,
 "from": "2026-11-01",
 "to": "2027-08-30",
@@ -402,7 +402,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 35,
 "name": "Pile Cap",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 134,
 "from": "2026-12-10",
 "to": "2027-09-30",
@@ -414,7 +414,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 36,
 "name": "Pier",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 134,
 "from": "2027-01-01",
 "to": "2027-09-30",
@@ -426,7 +426,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 37,
 "name": "Pier Cap",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 134,
 "from": "2027-02-15",
 "to": "2027-10-30",
@@ -438,7 +438,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 38,
 "name": "Pedestal",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 858,
 "from": "2027-02-15",
 "to": "2027-09-30",
@@ -450,7 +450,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 39,
 "name": "Bearing",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 858,
 "from": "2027-02-15",
 "to": "2027-11-30",
@@ -462,7 +462,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 40,
 "name": "Casting of I - Girder",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 429,
 "from": "2027-02-01",
 "to": "2027-10-30",
@@ -474,7 +474,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 41,
 "name": "Trasportation and Errection of I - Girder",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 429,
 "from": "2027-03-01",
 "to": "2027-11-30",
@@ -510,7 +510,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 44,
 "name": "Expansion Joint",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 134,
 "from": "2027-05-15",
 "to": "2028-02-15",
@@ -582,7 +582,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 50,
 "name": "Street Light Work",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 450,
 "from": "2028-03-01",
 "to": "2028-04-30",
@@ -618,7 +618,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 53,
 "name": "STP of 100 KLD Capacity",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2027-02-01",
 "to": "2027-04-30",
@@ -678,7 +678,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 58,
 "name": "Final Rectification Work",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2028-05-01",
 "to": "2028-05-15",
@@ -690,7 +690,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 59,
 "name": "Handingover of site as per Contract",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2028-06-15",
 "to": "2028-06-20",
@@ -702,7 +702,7 @@ export const PLAN: PlanAct[] = [
 {
 "sl": 60,
 "name": "Preparaation of As Built Drawing",
-"unit": "Nos",
+"unit": "Acres",
 "qty": 1,
 "from": "2028-05-01",
 "to": "2028-06-02",

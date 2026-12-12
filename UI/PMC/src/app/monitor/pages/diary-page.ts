@@ -9,7 +9,7 @@ import { ViewTabs } from './view-tabs';
 
 const TRADES = ['Engineer', 'Supervisor', 'Safety officer', 'Surveyor', 'Mason', 'Carpenter', 'Bar bender', 'Welder', 'Fitter', 'Electrician', 'Machine operator', 'Driver', 'Skilled helper', 'Unskilled labour'];
 const MACHINES = ['Piling rig', 'Crane', 'Hydra crane', 'Excavator', 'Backhoe loader (JCB)', 'Transit mixer', 'Concrete pump', 'Batching plant', 'Tipper', 'Vibratory roller', 'Motor grader', 'Paver', 'DG set', 'Water tanker', 'Welding machine'];
-const MATERIALS: [string, string][] = [['Cement', 'bags'], ['Reinforcement steel', 't'], ['Ready-mix concrete', 'cum'], ['Coarse aggregate', 'cum'], ['M-sand', 'cum'], ['Structural steel', 't'], ['Bitumen', 't'], ['Liner pipes', 'Nos'], ['Bearings', 'Nos']];
+const MATERIALS: [string, string][] = [['Cement', 'bags'], ['Reinforcement steel', 't'], ['Ready-mix concrete', 'cum'], ['Coarse aggregate', 'cum'], ['M-sand', 'cum'], ['Structural steel', 't'], ['Bitumen', 't'], ['Liner pipes', 'Acres'], ['Bearings', 'Acres']];
 
 type Form = Omit<Diary, 'id' | 'state' | 'enteredBy' | 'enteredAt' | 'verifiedBy' | 'verifiedAt' | 'rejectReason' | 'totalManpower' | 'totalMachines' | 'attachments' | 'organisation'>;
 

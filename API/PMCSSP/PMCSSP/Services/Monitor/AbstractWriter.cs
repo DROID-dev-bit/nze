@@ -16,14 +16,17 @@ namespace PMCSSP.Services.Monitor
             if (v < 100 && Math.Round(v, 1) >= 100) v = Math.Floor(v * 10) / 10;
             return v.ToString("0.#", CultureInfo.InvariantCulture) + "%";
         }
-        public static string Num(double? v) => v is null ? "-" : v.Value.ToString(Math.Abs(v.Value % 1) < 1e-9 ? "#,##0" : "#,##0.##", IN);
+        public static string Num(double? v) => v is null ? "-" : v.Value.ToString(Math.Abs(v.Value % 1) < 1e-9 ? "#,##0" : "#,##0.###", IN);   // up to 3 decimals on the website; the Excel keeps full precision
         public static string Crore(double rs) => "₹" + (rs / 1e7).ToString("#,##0.00", IN) + " Cr";
-        public static string Days(int d) => d == 1 ? "1 day" : $"{d:#,##0} days";
+        /// <summary>A count of days for display: never negative (user, 13-12-2026: "days can't be negative anywhere").</summary>
+        public static string Days(int d) { d = Math.Max(0, d); return d == 1 ? "1 day" : $"{d:#,##0} days"; }
 
         public static string UnitWord(string unit) => unit switch
         {
-            null or "" or "Nos" => "",
-            "m" => "m", "sqm" => "sqm", "km" => "km", "acre" => "acres", "span" => "spans", "month" => "months",
+            null or "" => "",
+            // every count is in Acres (user, 13-12-2026: Nos → Acres everywhere); a stray old Nos/Acre reads the same
+            "Nos" or "nos" or "No" or "Acre" or "acre" or "Acres" or "acres" => "Acres",
+            "m" => "m", "sqm" => "sqm", "km" => "km", "span" => "spans", "month" => "months",
             _ => unit,
         };
 
@@ -84,11 +87,11 @@ namespace PMCSSP.Services.Monitor
             // 3. rates and forecast (quantity items)
             if (rates is not null && n.Status != "Completed" && n.Total is > 0)
             {
-                string u = UnitWord(n.Unit); if (u == "") u = "Nos";
+                string u = UnitWord(n.Unit); if (u == "") u = "Acres";
                 if (rates.RequiredPerDay is double req && rates.DaysLeft > 0)
-                    s.Add($"To finish on time, {req:0.##} {u} a day are needed for the remaining {Days(rates.DaysLeft)}.");
+                    s.Add($"To finish on time, {req:0.###} {u} a day are needed for the remaining {Days(rates.DaysLeft)}.");
                 if (rates.RateUsed is double r && r > 0)
-                    s.Add($"The actual pace is {r:0.##} {u} a day ({rates.RateBasis}).");
+                    s.Add($"The actual pace is {r:0.###} {u} a day ({rates.RateBasis}).");
                 else if (n.Pv > 0)
                     s.Add("No work has been recorded yet although it is due.");
             }

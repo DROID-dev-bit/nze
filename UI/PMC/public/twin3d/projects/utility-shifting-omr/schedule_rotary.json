@@ -31,7 +31,7 @@
   {
    "no": 3,
    "activity": "Geotecnical Investigation",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 129,
    "start": "2026-07-16",
    "end": "2026-09-30",
@@ -75,7 +75,7 @@
   {
    "no": 7,
    "activity": "Establishment of Casting Yards",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2026-06-24",
    "end": "2026-10-29",
@@ -86,7 +86,7 @@
   {
    "no": 8,
    "activity": "Bore Well for Water Source",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 3,
    "start": "2026-07-24",
    "end": "2026-08-29",
@@ -97,7 +97,7 @@
   {
    "no": 9,
    "activity": "Establishment of Quality Control Lab",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2026-08-24",
    "end": "2026-09-29",
@@ -108,7 +108,7 @@
   {
    "no": 10,
    "activity": "Appointment of Design Consultant",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2026-09-24",
    "end": "2026-09-30",
@@ -119,7 +119,7 @@
   {
    "no": 11,
    "activity": "Appointment of Third Party as Proof Consultant",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2026-10-01",
    "end": "2026-10-10",
@@ -130,7 +130,7 @@
   {
    "no": 12,
    "activity": "Selection of NABL accredited Laboratorty Agency for QC",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2026-10-10",
    "end": "2026-10-15",
@@ -141,7 +141,7 @@
   {
    "no": 13,
    "activity": "Selection of National Institute for verification of Designs / GAD",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2026-10-15",
    "end": "2026-10-24",
@@ -152,7 +152,7 @@
   {
    "no": 14,
    "activity": "Approved Vendors for Supply of Materials",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2026-10-24",
    "end": "2026-10-29",
@@ -295,7 +295,7 @@
   {
    "no": 27,
    "activity": "Permission granted by Tree Committee / Forest",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 135,
    "start": "2026-11-01",
    "end": "2026-11-30",
@@ -306,7 +306,7 @@
   {
    "no": 28,
    "activity": "Tree Cutting",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 135,
    "start": "2026-11-01",
    "end": "2026-11-30",
@@ -317,7 +317,7 @@
   {
    "no": 29,
    "activity": "Utility Shifting works of BESCOM Shifting of transformers,RCC Electric Pole, Lamp Post & Shifting of 11 kv power line",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2026-12-01",
    "end": "2026-12-30",
@@ -350,7 +350,7 @@
   {
    "no": 32,
    "activity": "Land Acquisition",
-   "unit": "Acre",
+   "unit": "Acres",
    "qty": 10.61,
    "start": "2026-09-01",
    "end": "2026-12-30",
@@ -372,7 +372,7 @@
   {
    "no": 34,
    "activity": "Pile",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 492,
    "start": "2026-11-01",
    "end": "2027-08-30",
@@ -394,7 +394,7 @@
   {
    "no": 35,
    "activity": "Pile Cap",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 134,
    "start": "2026-12-10",
    "end": "2027-09-30",
@@ -416,7 +416,7 @@
   {
    "no": 36,
    "activity": "Pier",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 134,
    "start": "2027-01-01",
    "end": "2027-09-30",
@@ -438,7 +438,7 @@
   {
    "no": 37,
    "activity": "Pier Cap",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 134,
    "start": "2027-02-15",
    "end": "2027-10-30",
@@ -459,7 +459,7 @@
   {
    "no": 38,
    "activity": "Pedestal",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 858,
    "start": "2027-02-15",
    "end": "2027-09-30",
@@ -482,7 +482,7 @@
   {
    "no": 39,
    "activity": "Bearing",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 858,
    "start": "2027-02-15",
    "end": "2027-11-30",
@@ -505,7 +505,7 @@
   {
    "no": 40,
    "activity": "Casting of I - Girder",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 429,
    "start": "2027-02-01",
    "end": "2027-10-30",
@@ -526,7 +526,7 @@
   {
    "no": 41,
    "activity": "Trasportation and Errection of I - Girder",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 429,
    "start": "2027-03-01",
    "end": "2027-11-30",
@@ -594,7 +594,7 @@
   {
    "no": 44,
    "activity": "Expansion Joint",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 134,
    "start": "2027-05-15",
    "end": "2028-02-15",
@@ -704,7 +704,7 @@
   {
    "no": 50,
    "activity": "Street Light Work",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 450,
    "start": "2028-03-01",
    "end": "2028-04-30",
@@ -748,7 +748,7 @@
   {
    "no": 53,
    "activity": "STP of 100 KLD Capacity",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2027-02-01",
    "end": "2027-04-30",
@@ -813,7 +813,7 @@
   {
    "no": 58,
    "activity": "Final Rectification Work",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2028-05-01",
    "end": "2028-05-15",
@@ -824,7 +824,7 @@
   {
    "no": 59,
    "activity": "Handingover of site as per Contract",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2028-06-15",
    "end": "2028-06-20",
@@ -835,7 +835,7 @@
   {
    "no": 60,
    "activity": "Preparaation of As Built Drawing",
-   "unit": "Nos",
+   "unit": "Acres",
    "qty": 1,
    "start": "2028-05-01",
    "end": "2028-06-02",

@@ -27,7 +27,9 @@ namespace PMCSSP.Controllers
             }
             db.AuditLogs.Add(new() { User = u.UserName, Action = "login", Entity = "AppUser", EntityId = u.Id });
             await db.SaveChangesAsync();
-            return Ok(new { token = auth.Token(u), user = new { u.Id, u.UserName, u.DisplayName, u.Organisation, Role = u.Role.ToString() } });
+            return Ok(new { token = auth.Token(u), user = new { u.Id, u.UserName, u.DisplayName, u.Organisation, Role = u.Role.ToString(),
+                // the DPR workbook editor is for the PMC administrator only
+                CanEditDpr = u.Role == Models.Monitor.UserRole.Admin && u.Organisation == "PMC" } });
         }
 
         [HttpGet("me")]
@@ -38,6 +40,7 @@ namespace PMCSSP.Controllers
             DisplayName = User.FindFirstValue("display"),
             Organisation = User.FindFirstValue("org"),
             Role = User.FindFirstValue(ClaimTypes.Role),
+            CanEditDpr = User.IsInRole("Admin") && User.FindFirstValue("org") == "PMC",
         });
 
         [HttpPost("password")]

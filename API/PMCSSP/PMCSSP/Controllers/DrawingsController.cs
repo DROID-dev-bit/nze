@@ -70,12 +70,45 @@ namespace PMCSSP.Controllers
             var items = new JsonObject();
             foreach (var r in rows.Where(r => r.Code.StartsWith("8.") || r.Code.StartsWith("7.") || r.Code is "7" or "8")) items[r.Code] = Math.Round(r.Ev, 4);
             var s = d?.SummaryJson is null ? null : JsonNode.Parse(d.SummaryJson);
+            var piers = s?["piers"]?.DeepClone() as JsonObject;
+            // the DPR's pile quantities per pier (site content "dpr-elements", written by the DPR sync): where the DPR is as new as
+            // the drawing or newer, its finished piles are shown (a drawing's blocked piles are kept)
+            var dprJson = await db.SiteContents.AsNoTracking().Where(c => c.Key == "dpr-elements").Select(c => c.Json).FirstOrDefaultAsync();
+            JsonObject dpr = null;
+            try { dpr = dprJson is null ? null : JsonNode.Parse(dprJson) as JsonObject; } catch { }
+            var dprDate = (string)dpr?["dprDate"] ?? (string)dpr?["asOf"];
+            bool useDpr = dpr?["piers"] is JsonObject && (d is null || string.CompareOrdinal(dprDate ?? "", d.Date.ToString("yyyy-MM-dd")) >= 0);
+            if (useDpr)
+            {
+                piers ??= new JsonObject();
+                foreach (var kv in dpr!["piers"]!.AsObject())
+                {
+                    int fin = (int?)kv.Value?["pilesFinished"] ?? 0, tot = (int?)kv.Value?["pilesTotal"] ?? 0;
+                    if (tot == 0) continue;
+                    if (piers[kv.Key] is JsonObject p)
+                    {
+                        p["finished"] = Math.Max(fin, (int?)p["finished"] ?? 0);
+                        p["total"] = Math.Max(tot, (int?)p["total"] ?? 0);
+                        p["source"] = "dpr+drawing";
+                    }
+                    else piers[kv.Key] = new JsonObject { ["finished"] = fin, ["darkGreen"] = 0, ["blocked"] = 0, ["total"] = tot, ["source"] = "dpr" };
+                }
+            }
+            var piles = s?["piles"]?.DeepClone();
+            if (piles is null && useDpr && dpr!["piles"] is JsonObject dp)
+            {
+                int fin = (int?)dp["finished"] ?? 0, tot = (int?)dp["total"] ?? 0;
+                piles = new JsonObject { ["finished"] = fin, ["darkGreen"] = 0, ["blocked"] = 0, ["noStatus"] = Math.Max(0, tot - fin), ["total"] = tot, ["source"] = "dpr" };
+            }
             return Ok(new JsonObject
             {
                 ["asOf"] = Services.Monitor.MonitorSnapshot.IndiaToday().ToString("yyyy-MM-dd"),
                 ["drawingDate"] = d?.Date.ToString("yyyy-MM-dd"),
-                ["piers"] = s?["piers"]?.DeepClone(), ["piles"] = s?["piles"]?.DeepClone(), ["statusTable"] = s?["statusTable"]?.DeepClone(),
+                ["piers"] = piers, ["piles"] = piles, ["statusTable"] = s?["statusTable"]?.DeepClone(),
                 ["items"] = items,
+                // the DPR (daily progress report) figures per pier: piles, pile cap and pier steps
+                ["dprDate"] = dprDate,
+                ["dpr"] = dpr?["piers"]?.DeepClone(),
             });
         }
 

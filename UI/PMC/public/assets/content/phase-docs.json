@@ -71,7 +71,7 @@
         "Scope of the Work and Design Criteria.pdf",
         "Technical Specification.pdf"
       ],
-      "progressLink": { "label": "Construction progress", "url": "?tab=progress" }
+      "progressLink": { "label": "Work progress", "url": "?tab=progress" }
     }
   }
 }

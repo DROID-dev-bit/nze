@@ -47,12 +47,13 @@ const TYPES = [
           <button type="button" class="btn btn-sm btn-outline-secondary no-print" (click)="csv(r)" [disabled]="!r.rows.length" title="Download this report as a CSV file that opens in Excel"><i class="bi bi-filetype-csv"></i> Excel (CSV)</button>
           <button type="button" class="btn btn-sm btn-outline-secondary no-print" data-print><i class="bi bi-printer"></i> Print</button>
         </div>
-        <div class="tscroll mt-2" style="max-height:none">
+        <!-- the table scrolls in its own box so its header row stays in view (user, 13-12-2026); print shows it whole -->
+        <div class="tscroll mt-2 rep-scroll">
           <table class="mt">
             <thead><tr>@for (c of r.columns; track $index) { @if (c !== 'Code') { <th>{{ c }}</th> } }</tr></thead>
             <tbody>
               @for (row of r.rows; track $index) {
-                <tr>@for (v of row; track $index; let i = $index) { @if (r.columns[i] !== 'Code') {
+                <tr [class]="tone(r, row)">@for (v of row; track $index; let i = $index) { @if (r.columns[i] !== 'Code') {
                   <td [class.num]="isNum(v)" [style.white-space]="i === 0 ? 'pre' : null">{{ v }}</td> } }</tr>
               } @empty { <tr><td [attr.colspan]="r.columns.length" class="empty px-3">Nothing to report for this period.</td></tr> }
             </tbody>
@@ -80,6 +81,17 @@ const TYPES = [
 })
 export class ReportsPage {
   protected readonly fmt = fmt;
+  /**
+   * "Project Progress" (status of all activities, user 13-12-2026): the whole row coloured by the work done:
+   * green = completed (100%), orange = in progress (above 0%), grey = not started (0%). Other reports stay plain.
+   */
+  protected tone(r: Report, row: unknown[]): string | null {
+    if ((r.type || this.type()) !== 'status') return null;
+    const i = r.columns.indexOf('Done'); if (i < 0) return null;
+    const done = parseFloat(String(row[i] ?? '').replace('%', ''));
+    if (isNaN(done)) return null;
+    return done >= 100 ? 'st-done' : done > 0 ? 'st-prog' : 'st-none';
+  }
   protected readonly types = TYPES;
   protected readonly originals = ORIGINAL_FILES;
   protected readonly msOriginal = original('progress-as-per-milestone.pdf');

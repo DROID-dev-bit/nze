@@ -62,7 +62,7 @@
       <a class="t-data" routerLink="/gantt" title="Project schedule"><span>Contract period elapsed<b>{{ fmt.pct(elapsedPct()) }} · {{ daysLeft() ?? '-' }} days remaining</b></span></a>
       <a class="t-neutral" routerLink="/gantt" title="Project schedule"><span>Targeted date of completion<b>{{ fmt.date(d.worksPlannedFinish) }}</b></span></a>
       <a [class]="d.counts.overdue ? 't-bad' : 't-ok'" routerLink="/gantt" fragment="unfinished" title="Activities beyond their targeted date of completion and still open"><span>Overdue activities<b>{{ d.counts.overdue }} {{ d.counts.overdue === 1 ? 'activity' : 'activities' }}</b></span></a>
-      <a class="t-ok k-btn" routerLink="/reports" [queryParams]="{ type: 'status' }" title="Every activity and its status"><span class="k-go"><i class="bi bi-list-check"></i>Activity completed<i class="bi bi-arrow-right-short"></i></span></a>
+      <a class="t-ok k-btn" routerLink="/reports" [queryParams]="{ type: 'status' }" title="Every activity and its status"><span class="k-go"><i class="bi bi-list-check"></i>Project Progress<i class="bi bi-arrow-right-short"></i></span></a>
       <a [class]="d.openIssues ? 't-warn' : 't-ok'" routerLink="/issues" title="Open issues and hindrances"><span>Open issues<b>{{ d.openIssues }}</b></span></a>
     </div>
   </section>

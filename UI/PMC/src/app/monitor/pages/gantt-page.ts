@@ -293,7 +293,7 @@ export class GanttPage {
   protected phaseLabel(): string { const p = this.phases().find(x => x.id === this.phase()); return p ? p.code + ' ' + p.name : ''; }
   protected tfig(r: NodeRow): PeriodFig | null { return periodFig(r, this.period.key(), r.headline?.total ?? r.total ?? null); }
   protected unitOf(r: NodeRow): string { const u = r.headline?.unit ?? null; return u ? ({ 'Rs Cr': '₹ Cr', m: 'Mtr', km: 'Km', month: 'Months', sqm: 'Sqm' } as Record<string, string>)[u] ?? u : qtyCols(r).unit; }
-  protected rnd(v: number): number { return Math.round(v * 100) / 100; }
+  protected rnd(v: number): number { return Math.round(v * 1000) / 1000; }
   /** green = target met, orange = partly done, red = target set but nothing done; no colour when nothing was planned */
   protected ttone(f: PeriodFig | null): string {
     if (!f || (f.target <= 1e-9 && f.achieved <= 1e-9)) return '';

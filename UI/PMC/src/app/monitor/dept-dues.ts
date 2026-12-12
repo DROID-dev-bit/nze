@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { GanttRow, MonitorApi } from './api';
 import { PLAN, PLAN_DATE, PlanAct } from './schedule-plan';
-import { CalChip, dayNum, fmt, heat, isoOf, spanText, today } from './ui';
+import { CalChip, dayNum, fmt, heat, spanText, today } from './ui';
 
 /** Every department that holds activities of the project (Defence: a stakeholder with no scheduled activity). */
 const DEPTS: { key: string; name: string; logo?: string }[] = [
@@ -84,8 +84,8 @@ interface DeptCard { key: string; name: string; logo?: string; total: number; do
                 <td>{{ x.dept }}</td>
                 <td>{{ x.a.unit ?? '-' }}</td>
                 <td class="num">{{ x.a.qty != null ? fmt.num(x.a.qty) : '-' }}</td>
-                <td class="num">{{ x.a.qty != null ? fmt.num(+(x.a.qty * x.pct).toFixed(2)) : '-' }}</td>
-                <td class="num">{{ x.a.qty != null ? fmt.num(+Math.max(0, x.a.qty - x.a.qty * x.pct).toFixed(2)) : '-' }}</td>
+                <td class="num">{{ x.a.qty != null ? fmt.num(+(x.a.qty * x.pct).toFixed(3)) : '-' }}</td>
+                <td class="num">{{ x.a.qty != null ? fmt.num(+Math.max(0, x.a.qty - x.a.qty * x.pct).toFixed(3)) : '-' }}</td>
                 <td class="num">{{ x.start ? fmt.date(x.start) : '-' }}</td>
                 <td class="num">{{ x.due ? fmt.date(x.due) : '-' }}</td>
                 <td><span class="dd-p"><i><i [style.width.%]="x.pct * 100" [class.full]="x.pct >= 1" [style.background]="hc(x.pct)"></i></i><b>{{ fmt.pct1(x.pct) }}</b></span></td>
@@ -113,12 +113,14 @@ export class DeptDues {
   protected readonly show = signal<'late' | 'all'>('late');
   protected readonly dept = signal<string | null>(null);
 
-  /** the period's first and last day (week: Monday to Sunday) */
+  /** the period's first and last day (week: the action plan's week of the month, W1 1-7, W2 8-14, W3 15-21, W4 22 to the end,
+   *  as the server's "This week" and the work calendar count it) */
   protected readonly range = computed<[string, string]>(() => {
-    const t = this.asOf, d = dayNum(t), y = t.slice(0, 4), m = t.slice(5, 7);
+    const t = this.asOf, y = t.slice(0, 4), m = t.slice(5, 7);
     switch (this.per()) {
       case 'day': return [t, t];
-      case 'week': { const dow = (new Date(t + 'T00:00:00Z').getUTCDay() + 6) % 7; return [isoOf(d - dow), isoOf(d - dow + 6)]; }
+      case 'week': { const w = Math.min(3, Math.floor((+t.slice(8, 10) - 1) / 7)), last = new Date(Date.UTC(+y, +m, 0)).getUTCDate();
+        const a = 1 + 7 * w, b = w === 3 ? last : a + 6; return [`${y}-${m}-${String(a).padStart(2, '0')}`, `${y}-${m}-${String(b).padStart(2, '0')}`]; }
       case 'month': { const last = new Date(Date.UTC(+y, +m, 0)).getUTCDate(); return [`${y}-${m}-01`, `${y}-${m}-${String(last).padStart(2, '0')}`]; }
       case 'year': return [`${y}-01-01`, `${y}-12-31`];
       default: return ['0000-01-01', t];

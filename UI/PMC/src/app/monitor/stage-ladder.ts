@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MonitorApi, NodeRow } from './api';
 import { ActTable } from './act-table';
+import { upfrontDefault } from './ui';
 
 /**
  * The Construction page's PROGRESS table: the elements of the work schedule ("Shedule of Rotary project 4-12-26.xlsx",
@@ -15,7 +16,7 @@ import { ActTable } from './act-table';
   template: `
     @if (rows().length) {
       <!-- one table (10-12-2026): dismantling first, then the work schedule items 34-62, each with its work upfront -->
-      <m-act-table [rows]="all()" [asOf]="asOf()" numbering="index" [to]="dest()" [upfront]="up()" title="CONSTRUCTION PROGRESS"
+      <m-act-table [rows]="all()" [asOf]="asOf()" numbering="index" [to]="dest()" [upfront]="up()" title="WORK PROGRESS"
         heading="Construction, element by element, with the work upfront" hint="In the order of the work schedule · click an element to open its page" />
     } @else if (loaded()) {
       <p class="empty">No structure stages are set up.</p>
@@ -39,9 +40,8 @@ export class StageLadder {
   protected readonly up = computed(() => {
     const out: Record<number, number> = {};
     for (const r of this.all()) {
-      const n = r.name.toLowerCase(), total = r.headline?.total ?? r.total ?? null;
-      const v = r.workUpfront != null ? r.workUpfront
-        : /^piles?$/.test(n) ? 46 : /pile ?caps?/.test(n) || /^piers?$/.test(n) || /pier ?caps?/.test(n) ? 6 : total;
+      const total = r.headline?.total ?? r.total ?? null;
+      const v = r.workUpfront != null ? r.workUpfront : upfrontDefault(r.name) ?? total;
       if (v != null) out[r.id] = v;
     }
     return out;

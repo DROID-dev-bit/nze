@@ -1733,15 +1733,17 @@ renderer.setAnimationLoop((t) => {
 const WEB = new URLSearchParams(location.hash.slice(1));
 const SITE = WEB.get('site'), DEMO = WEB.has('demo');
 let SITE_S = null;
+/** dd-mm-yyyy (the DPR's own date style) */
+const dmy = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? `${m[3]}-${m[2]}-${m[1]}` : String(iso || ''); };
 const pierKey = (n) => String(n || '').toUpperCase().replace(/^([A-Z]+)-?(\d+)$/, '$1-$2');
 function siteRows(c, s) {
   const ev = s.evidence?.piles;
   if (c.type === 'foundation') {
-    const d = SITE_S?.drawingDate ? fmtDate(SITE_S.drawingDate) : '—';
+    const d = SITE_S?.drawingDate ? 'drawing ' + fmtDate(SITE_S.drawingDate) : SITE_S?.dprDate ? 'DPR ' + dmy(SITE_S.dprDate) : 'drawing —';
     return ev
-      ? `<dt>Piles (drawing ${d})</dt><dd>${ev.finished} finished of ${ev.total}${ev.blocked ? ` · <b style="color:var(--bad)">${ev.blocked} cannot be done</b>` : ''}${ev.darkGreen ? ` · ${ev.darkGreen} filled dark green (tree colour, not pile progress)` : ''}</dd>
+      ? `<dt>Piles (${d})</dt><dd>${ev.finished} finished of ${ev.total}${ev.blocked ? ` · <b style="color:var(--bad)">${ev.blocked} cannot be done</b>` : ''}${ev.darkGreen ? ` · ${ev.darkGreen} filled dark green (tree colour, not pile progress)` : ''}</dd>
          <dt>Shown as</dt><dd>${Math.round(s.progress)}% (share of piles finished; complete once the pile cap is recorded)</dd>`
-      : `<dt>Piles (drawing ${d})</dt><dd><span class="muted">This pier is not in the drawing</span></dd>`;
+      : `<dt>Piles (${d})</dt><dd><span class="muted">This pier is not in the ${SITE_S?.drawingDate ? 'drawing' : 'DPR'}</span></dd>`;
   }
   return `<dt>Recorded</dt><dd>${Math.round(s.progress)}% <span class="muted">(website, verified entries)</span></dd>`;
 }
@@ -1805,10 +1807,14 @@ async function siteStart(note) {
     ring.renderOrder = 5; scene.add(ring);
   }
   applyState(state);
-  const p = S.piles, d = S.drawingDate ? fmtDate(S.drawingDate) : null;
+  const p = S.piles, d = S.drawingDate ? fmtDate(S.drawingDate) : null, dd = !d && S.dprDate ? dmy(S.dprDate) : null;
   const missing = Object.keys(piers).filter((k) => !shown.has(k) && piers[k].total);
-  setBadge(d ? 'live' : 'wait', d ? `Recorded progress · drawing of ${d}` : 'Recorded progress · no drawing uploaded yet');
-  note.innerHTML = d
+  setBadge(d || dd ? 'live' : 'wait', d ? `Recorded progress · drawing of ${d}` : dd ? `Recorded progress · from DPR dated ${dd}` : 'Recorded progress · no drawing uploaded yet');
+  note.innerHTML = dd && p
+    ? `<b>Today</b> · from DPR dated ${dd}: <b>${p.finished}</b> of ${p.total} piles finished${p.blocked ? `, <b>${p.blocked}</b> cannot be done (red rings)` : ''}. `
+      + `Each pier's foundation grows with its share of finished piles. Piers, caps and spans: as recorded on the website.`
+      + (missing.length ? ` <span style="opacity:.75">${missing.length} DPR piers are not in this 3D model (${missing.slice(0, 4).join(', ')}${missing.length > 4 ? '…' : ''}).</span>` : '')
+    : d
     ? `<b>Today</b> · piles from the drawing of ${d}: <b>${p.finished}</b> finished, <b>${p.blocked}</b> cannot be done (red rings), ${p.noStatus + p.darkGreen} not started. `
       + `Each pier's foundation grows with its share of finished piles. Piers, caps and spans: as recorded on the website.`
       + (missing.length ? ` <span style="opacity:.75">${missing.length} drawing piers are not in this 3D model (${missing.slice(0, 4).join(', ')}${missing.length > 4 ? '…' : ''}).</span>` : '')

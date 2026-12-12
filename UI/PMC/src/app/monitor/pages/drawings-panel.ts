@@ -2,7 +2,7 @@ import { Component, OnDestroy, computed, effect, inject, signal } from '@angular
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Auth, Drawing, MonitorApi, errorText } from '../api';
-import { fmt } from '../ui';
+import { fmt, today } from '../ui';
 
 /**
  * Workspace: the daily site drawing. The site team uploads the day's DXF (and its PDF sheet); the website reads it by
@@ -99,7 +99,7 @@ export class DrawingsPanel implements OnDestroy {
   protected readonly busy = signal(false);
   protected readonly msg = signal<string | null>(null);
   protected readonly showLog = signal<number | null>(null);
-  protected readonly todayIso = new Date().toISOString().slice(0, 10);
+  protected readonly todayIso = today();   // India's date (the UTC date lags until 5:30 am IST)
   protected dxf: File | null = null;
   protected pdf: File | null = null;
   protected date = '';

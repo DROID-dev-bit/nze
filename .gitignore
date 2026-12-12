@@ -15,3 +15,6 @@ obj/
 # Runtime data written by the API
 API/PMCSSP/PMCSSP/uploads/
 API/PMCSSP/PMCSSP/drawings/
+
+# DPR workbooks edited on the website (working copies, backups, history)
+API/PMCSSP/PMCSSP/App_Data/

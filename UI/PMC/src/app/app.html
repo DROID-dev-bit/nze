@@ -24,6 +24,7 @@
     <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
       <span class="clock" id="clock">{{ clock() }}</span>
       @if (auth.user(); as u) {
+        @if (auth.canDpr()) { <a class="btn btn-sm btn-success tb-dpr" routerLink="/dpr" routerLinkActive="active" title="Open the DPR workbooks (Excel sheet) to update the daily progress"><i class="bi bi-file-earmark-spreadsheet"></i>DPR Sheet</a> }
         <a class="btn btn-sm btn-light" routerLink="/manage" title="{{ u.role }} · {{ u.organisation }}">{{ u.displayName }}</a>
         <button class="btn btn-sm btn-outline-light" type="button" (click)="auth.logout()" title="Sign out" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i></button>
       } @else {
@@ -59,6 +60,7 @@
       <a class="side" routerLink="/bill_status" routerLinkActive="on"><i class="bi bi-card-list"></i><span>Bill status</span></a>
       <a class="side" routerLink="/register" routerLinkActive="on"><i class="bi bi-clipboard-check"></i><span>Daily register</span></a>
       <a class="side" routerLink="/monthly" routerLinkActive="on"><i class="bi bi-journal-text"></i><span>Monthly progress</span></a>
+      @if (auth.canDpr()) { <a class="side" routerLink="/dpr" routerLinkActive="on"><i class="bi bi-file-earmark-spreadsheet"></i><span>DPR Sheet (update progress)</span></a> }
       @if (phaseIds()['11']; as id) {<a class="side" [routerLink]="['/phase', id]" routerLinkActive="on"><i class="bi bi-tools"></i><span>Maintenance works</span></a>} @else {<a class="side" routerLink="/group" [queryParams]="{ g: '11' }" routerLinkActive="on"><i class="bi bi-tools"></i><span>Maintenance works</span></a>}
     </aside>
     <main class="content" id="main" tabindex="-1"><router-outlet /></main>

@@ -85,8 +85,6 @@ interface Page { title: string; subtitle?: string; pdf?: string; sections: Secti
           @if (editing()) {
             <div class="ip-edit-h">
               <input class="form-control form-control-sm fw-semibold" [(ngModel)]="s.title" aria-label="Section title">
-              <button type="button" class="ia" title="Move up" [disabled]="si === 0" (click)="move(p, si, -1)"><i class="bi bi-arrow-up"></i></button>
-              <button type="button" class="ia" title="Move down" [disabled]="si === p.sections.length - 1" (click)="move(p, si, 1)"><i class="bi bi-arrow-down"></i></button>
               <button type="button" class="ia bad" title="Remove section" (click)="p.sections.splice(si, 1)"><i class="bi bi-trash"></i></button>
             </div>
             @if (s.intro != null || s.type === 'list' || s.type === 'facts') { <textarea class="form-control form-control-sm mb-2" rows="2" placeholder="Introduction (optional)" [(ngModel)]="s.intro"></textarea> }

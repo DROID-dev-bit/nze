@@ -294,9 +294,9 @@ namespace PMCSSP.Controllers
             try
             {
                 await using var st = file.OpenReadStream();
-                var rows = ScheduleImporter.Read(st);
+                var (rows, log) = ScheduleImporter.ReadAll(st);
                 if (rows.Count == 0) return BadRequest("No activity rows found. The sheet needs Sl. No, Activity, Unit, Total QTY, From, To columns.");
-                return Ok(new { rows = rows.Count, changes = await ScheduleImporter.CompareAsync(db, rows) });
+                return Ok(new { rows = rows.Count, logRows = log.Count, changes = await ScheduleImporter.CompareAsync(db, rows, log) });
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
@@ -311,9 +311,9 @@ namespace PMCSSP.Controllers
         {
             if (file is null) return BadRequest("Choose the work plan Excel file.");
             await using var st = file.OpenReadStream();
-            var rows = ScheduleImporter.Read(st);
-            var n = await ScheduleImporter.ApplyAsync(db, rows, newParentId, User.Identity!.Name, User);
-            Audit.Add(db, User, "import", "Schedule", null, null, new { file.FileName, Rows = rows.Count, Changes = n });
+            var (rows, log) = ScheduleImporter.ReadAll(st);
+            var n = await ScheduleImporter.ApplyAsync(db, rows, newParentId, User.Identity!.Name, User, log, file.FileName);
+            Audit.Add(db, User, "import", "Schedule", null, null, new { file.FileName, Rows = rows.Count, LogRows = log.Count, Changes = n });
             await db.SaveChangesAsync();
             return Ok(new { changes = n });
         }

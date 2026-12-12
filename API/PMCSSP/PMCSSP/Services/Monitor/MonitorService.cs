@@ -77,13 +77,23 @@ namespace PMCSSP.Services.Monitor
 
         static readonly string[] PeriodKeys = ["day", "week", "month", "year"];
 
-        /// <summary>The day, week (Monday to Sunday), month or calendar year that holds date t.</summary>
+        /// <summary>
+        /// The day, week, month or calendar year (1 Jan – 31 Dec) that holds date t.
+        /// A week is the action plan's week of the month (13-12-2026, so "This week" adds up to the same figure as the week column
+        /// of the work calendar and the plan's weekly target): W1 = days 1-7, W2 = 8-14, W3 = 15-21, W4 = 22 to the month end.
+        /// The weeks never cross a month end, so the four weeks of a month add up to the month exactly.
+        /// </summary>
         public static (DateOnly From, DateOnly To) PeriodBounds(string key, DateOnly t)
         {
             switch (key)
             {
                 case "day": return (t, t);
-                case "week": { var f = t.AddDays(-(((int)t.DayOfWeek + 6) % 7)); return (f, f.AddDays(6)); }
+                case "week":
+                {
+                    int w = Math.Min(3, (t.Day - 1) / 7);   // 0..3
+                    var f = new DateOnly(t.Year, t.Month, 1 + 7 * w);
+                    return (f, w == 3 ? new DateOnly(t.Year, t.Month, DateTime.DaysInMonth(t.Year, t.Month)) : f.AddDays(6));
+                }
                 case "month": { var f = new DateOnly(t.Year, t.Month, 1); return (f, f.AddMonths(1).AddDays(-1)); }
                 default: return (new DateOnly(t.Year, 1, 1), new DateOnly(t.Year, 12, 31));
             }
@@ -122,12 +132,12 @@ namespace PMCSSP.Services.Monitor
 
         /// <summary>
         /// How each phase is summed up in one quantity, following the original site's progress table.
-        /// Override any of them with a project setting "Headline.{code}", e.g. "leaf:6.4", "sum:m", "min:km", "count:Nos", "money",
+        /// Override any of them with a project setting "Headline.{code}", e.g. "leaf:6.4", "sum:m", "min:km", "count:Acres", "money",
         /// or "setting:Acres:LandTotalAcres:LandAcquiredAcres".
         /// </summary>
         static readonly Dictionary<string, string> DefaultHeadlines = new()
         {
-            ["1"] = "count:Nos", ["2"] = "min:km", ["3"] = "count:Nos", ["4"] = "setting:Acres:LandTotalAcres:LandAcquiredAcres",
+            ["1"] = "count:Acres", ["2"] = "min:km", ["3"] = "count:Acres", ["4"] = "setting:Acres:LandTotalAcres:LandAcquiredAcres",
             ["5"] = "sum:m", ["6"] = "leaf:6.4", ["7"] = "leaf:7.2", ["8"] = "money", ["11"] = "sum:month",
         };
 
@@ -142,7 +152,7 @@ namespace PMCSSP.Services.Monitor
             switch (p[0])
             {
                 case "count":
-                    return new() { Unit = p.ElementAtOrDefault(1) ?? "Nos", Total = row.LeafCount, Done = row.CompletedLeaves, Basis = "Activities completed" };
+                    return new() { Unit = p.ElementAtOrDefault(1) ?? "Acres", Total = row.LeafCount, Done = row.CompletedLeaves, Basis = "Activities completed" };
                 case "money":
                     return new() { Unit = "Rs Cr", Total = Math.Round(row.BudgetRs / 1e7, 2), Done = Math.Round(row.EarnedRs / 1e7, 2), Basis = "Value of work done, Rs crore" };
                 case "sum":
@@ -331,7 +341,7 @@ namespace PMCSSP.Services.Monitor
                 Id = i.Id, WorkItemId = i.WorkItemId, ItemCode = w?.Code, ItemName = w?.Name, Title = i.Title,
                 Details = details ? i.Details : null, Owner = i.Owner, Severity = i.Severity, RaisedOn = i.RaisedOn, DueOn = i.DueOn,
                 ClosedOn = i.ClosedOn, EscalatedTo = details ? i.EscalatedTo : null,
-                AgeDays = (i.ClosedOn ?? s.AsOf).DayNumber - i.RaisedOn.DayNumber,
+                AgeDays = Math.Max(0, (i.ClosedOn ?? s.AsOf).DayNumber - i.RaisedOn.DayNumber),
                 PastDue = i.ClosedOn is null && i.DueOn < s.AsOf,
             };
         }
@@ -605,7 +615,7 @@ namespace PMCSSP.Services.Monitor
                     {
                         var r = Row(s, l);
                         if (r.Status == "Completed" || !(r.Overdue || r.Rag is "Red" or "Amber")) continue;
-                        rep.Rows.Add(new() { r.Code, r.Name, phase, D(r.PlannedFinish), P(r.Ev), P(r.Pv), r.DelayDays ?? 0, r.OverdueDays });
+                        rep.Rows.Add(new() { r.Code, r.Name, phase, D(r.PlannedFinish), P(r.Ev), P(r.Pv), Math.Max(0, r.DelayDays ?? 0), r.OverdueDays });
                     }
                     rep.Rows = rep.Rows.OrderByDescending(x => (int)x[7]).ThenByDescending(x => (int)x[6]).ToList();
                     rep.Notes.Add("Behind by = today minus the date on which the plan reached the progress achieved (earned schedule).");
@@ -622,7 +632,7 @@ namespace PMCSSP.Services.Monitor
                         if (l.Finish < t) continue; // overdue items are in the delayed report
                         var r = Row(s, l);
                         var rate = l.Kind == WorkItemKind.Quantity && l.Total > 0 ? ProgressCalculator.Rates(l, t).RequiredPerDay : null;
-                        rep.Rows.Add(new() { r.Code, r.Name, phase, D(l.Start), D(l.Finish), P(r.Ev), P(ProgressCalculator.Planned(l.Start, l.Finish, end)), rate is null ? "-" : rate.Value.ToString("0.##"), l.Unit ?? "" });
+                        rep.Rows.Add(new() { r.Code, r.Name, phase, D(l.Start), D(l.Finish), P(r.Ev), P(ProgressCalculator.Planned(l.Start, l.Finish, end)), rate is null ? "-" : rate.Value.ToString("0.###"), l.Unit ?? "" });
                     }
                     rep.Rows = rep.Rows.OrderBy(x => x[3]).ToList();
                     break;
@@ -633,7 +643,8 @@ namespace PMCSSP.Services.Monitor
                     var (f, e) = type switch
                     {
                         "daily" => (from ?? t, to ?? t),
-                        "weekly" => (from ?? t.AddDays(-6), to ?? t),
+                        // the week that holds the date, as "This week" and the work calendar count it (was the last 7 days)
+                        "weekly" => (from ?? PeriodBounds("week", to ?? t).From, to ?? t),
                         _ => (from ?? new DateOnly(t.Year, t.Month, 1), to ?? t),
                     };
                     rep.From = f; rep.To = e;
@@ -644,7 +655,7 @@ namespace PMCSSP.Services.Monitor
                     {
                         if (!inPeriod.TryGetValue(l.Id, out var list)) continue;
                         var r = Row(s, l);
-                        var period = l.Kind == WorkItemKind.Quantity ? AbstractWriter.Num(list.Sum(x => (double)(x.Qty ?? 0))) : ProgressCalculator.StepNames[list.Last().StatusStep ?? 0];
+                        var period = l.Kind == WorkItemKind.Quantity ? AbstractWriter.Num(list.Sum(x => (double)(x.Qty ?? 0))) : ProgressCalculator.StepNames[list.OrderBy(x => x.Date).ThenBy(x => x.Id).Last().StatusStep ?? 0];   // the latest stage by date, not by row order
                         rep.Rows.Add(new() { r.Code, r.Name, phase, r.Unit ?? "", period, r.Done is null ? r.Step : AbstractWriter.Num(r.Done), AbstractWriter.Num(r.Total), P(r.Ev), P(r.Pv), r.Status });
                     }
                     if (rep.Rows.Count == 0) rep.Notes.Add("No verified progress was recorded in this period.");
@@ -669,7 +680,9 @@ namespace PMCSSP.Services.Monitor
                     {
                         if (!n.Counts) return;
                         var r = Row(s, n);
-                        rep.Rows.Add(new() { new string(' ', r.Depth * 2) + r.Code, r.Name, $"{r.WeightPct:0.##}%", $"{r.ProjectWeightPct:0.###}%", P(r.Ev), P(r.Pv), r.Spi is null ? "-" : r.Spi.Value.ToString("0.00"), r.DelayDays ?? 0, StatusText(r), $"{D(r.PlannedStart)} – {D(r.PlannedFinish)}" });
+                        rep.Rows.Add(new() { new string(' ', r.Depth * 2) + r.Code, r.Name, $"{r.WeightPct:0.##}%", $"{r.ProjectWeightPct:0.###}%", P(r.Ev), P(r.Pv), r.Spi is null ? "-" : r.Spi.Value.ToString("0.00"), r.Status == "Completed" ? 0 : Math.Max(0, r.DelayDays ?? 0), // finished work is not behind (user, 13-12-2026)
+                            // ahead of plan (earned schedule < 0): "Behind by" shows 0 and the status says how far ahead (user, 13-12-2026)
+                            r.DelayDays is < 0 && r.Status != "Completed" ? $"{-r.DelayDays.Value} days ahead" : StatusText(r), $"{D(r.PlannedStart)} – {D(r.PlannedFinish)}" });
                         foreach (var c in n.Children) Walk(c);
                     }
                     foreach (var p in s.Phases) Walk(p);

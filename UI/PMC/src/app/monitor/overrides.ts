@@ -1,3 +1,5 @@
+import { today } from './ui';
+
 /**
  * Headline site figures (first requested 08-12-2026 / 09-12-2026), applied to every answer the website receives,
  * until the matching entries are recorded and verified in the system. An admin edits them on the home page
@@ -6,7 +8,7 @@
  *   Dismantling (phase 7 / item 7.2): started 27-11-2026, in progress, 327.25 of 6,545 sqm = 5%
  *   Tree cutting (phase 6 / item 6.4): 23 of 135 trees (updated 10-12-2026)
  *   Utility shifting (phase 5): 90 of 3,500 m
- *   Pre-construction 17 of 17 Nos; Designs 5,000 of 5,000 m; Approvals 4,000 of 5,000 m
+ *   Pre-construction 17 of 17 Acres; Designs 5,000 of 5,000 m; Approvals 4,000 of 5,000 m
  *   Construction: Rs 22.86 Cr of 351.9 Cr; Physical progress / value of work done: Rs 42.23 Cr
  *   Financial progress (phase 10): the total of the bills in the bill register (bill 00 = Rs 40.45 Cr on 10-12-2026), not a fixed figure
  * Clear a phase's figures in the editor once the real entries are verified; the figures then come from the system again.
@@ -40,7 +42,7 @@ export const DEFAULT_OVERRIDES: UiOverrides = {
   contractRs: 3518973200,
   phases: {
     // requested 09-12-2026: pre-construction fully completed
-    '1': { match: 'pre.?construction', done: 17, total: 17, unit: 'Nos' },
+    '1': { match: 'pre.?construction', done: 17, total: 17, unit: 'Acres' },
     // requested 09-12-2026: Designs measured in metres and completed; Approvals 4,000 of 5,000 m
     '2': { match: 'design', done: 5000, total: 5000, unit: 'm' },
     '3': { match: 'approval', done: 4000, total: 5000, unit: 'm', name: 'Approvals (P&P / GAD)' },
@@ -48,7 +50,7 @@ export const DEFAULT_OVERRIDES: UiOverrides = {
     '6': { match: 'tree', also: ['6.4'], done: 23, total: 135 },
     '7': { match: 'dismantl', also: ['7.2'], done: 327.25, total: 6545, start: '2026-11-27' },
     // Construction: Rs 22.86 Cr of 351.9 Cr; target = the contract amount spread evenly over the dates (09-12-2026)
-    '8': { match: 'construction', done: 22.86, total: 351.9, name: 'Construction Progress (Physical Progress)' },
+    '8': { match: 'construction', done: 22.86, total: 351.9, name: 'Work Progress (Physical Progress)' },
     // value of work done (physical progress): Rs 42.23 Cr
     '9': { match: 'physical', done: 42.23 },
     // financial progress = billed: the total of the bill register (read from the system, see billedRs), on every row of phase 10
@@ -79,7 +81,33 @@ export function overridesUrl(base: string, hosted: boolean): string { return `${
 /** Reads the saved figures once at start-up (never blocks the site for long; the defaults stay on any failure). */
 export async function loadOverrides(base: string, hosted: boolean, timeoutMs = 4000): Promise<void> {
   await Promise.all([readOverrides(base, hosted, timeoutMs), readBills(base, hosted, timeoutMs)]);
+  await readBase(base, hosted, timeoutMs);
 }
+/**
+ * The system's own figures on the date the fixed figures were given (CFG.asOf), so that work verified AFTER that date is
+ * added on top of the fixed money figures (phase 8 "Construction", phase 9 / the whole project's value of work done):
+ * a day's work recorded today then moves those figures too (13-12-2026: "when a day's work is done, everywhere that day's
+ * work is related the updated value should reflect"). The figure given stays exactly as given on its own date.
+ */
+let BASE: { asOf: string; overall: number; p8: number; budget8: number } | null = null;
+async function readBase(base: string, hosted: boolean, timeoutMs: number): Promise<void> {
+  BASE = null;
+  if (hosted || !/^\d{4}-\d\d-\d\d$/.test(CFG.asOf ?? '')) return;   // the hosted copy is a picture of one day
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeoutMs);
+    const r = await fetch(`${base}/monitor/summary?asOf=${CFG.asOf}`, { signal: ctl.signal, cache: 'no-store' });
+    clearTimeout(t);
+    if (!r.ok) return;
+    const j = await r.json(), p8 = (j?.phases ?? []).find((p: any) => p?.code === '8');
+    if (typeof j?.overall?.ev === 'number' && typeof p8?.ev === 'number' && typeof p8?.budgetRs === 'number')
+      BASE = { asOf: CFG.asOf, overall: j.overall.ev, p8: p8.ev, budget8: p8.budgetRs };
+  } catch { /* offline: the fixed figures alone */ }
+}
+const baseOk = () => !!BASE && BASE.asOf === CFG.asOf;
+/** construction work (Rs crore) verified after the fixed figure's date, from the system's share done of phase 8 */
+const since8Cr = (sysEv: unknown) => baseOk() && typeof sysEv === 'number' ? (sysEv - BASE!.p8) * BASE!.budget8 / 1e7 : 0;
+/** the whole project's work (Rs) verified after the fixed figure's date */
+const sinceAllRs = (sysEv: unknown) => baseOk() && typeof sysEv === 'number' ? (sysEv - BASE!.overall) * CFG.contractRs : 0;
 /** the bill register's total, for the Financial Progress rows (on the hosted copy: the captured money answer) */
 async function readBills(base: string, hosted: boolean, timeoutMs: number): Promise<void> {
   try {
@@ -117,7 +145,8 @@ function setAll(o: any, ev: number, qty?: number): void {
 function straightLine(o: any): number | null {
   const s = (o.revisedStart ?? o.plannedStart)?.slice(0, 10), f = (o.revisedFinish ?? o.plannedFinish)?.slice(0, 10);
   if (!s || !f) return null;
-  const d = (x: string) => Date.parse(x) / 864e5, t = new Date().toISOString().slice(0, 10);
+  // today in India (the browser's date), not the UTC date: from midnight to 5:30 am IST the UTC date is still yesterday
+  const d = (x: string) => Date.parse(x) / 864e5, t = today();
   if (t < s) return 0;
   return Math.min(1, (d(t) - d(s) + 1) / (d(f) - d(s) + 1));
 }
@@ -150,6 +179,13 @@ function setTotal(o: any, workDoneRs: number): void {
 interface Rule { done: number; total: number; start?: string | null; unit?: string }
 function patch(o: any, r: Rule): number {
   const ASOF = CFG.asOf;
+  // The fixed figure holds only until the system has caught up with it (see the note at the top). Once verified entries
+  // take the system past it (a day's work recorded after the figure was given), the system's own figures are the newer
+  // ones: they are kept as they are, so that day's work shows in the cumulative and in Today / week / month / year alike.
+  // (Before 13-12-2026 the fixed figure was forced back on: a new day's work vanished and the period figures went negative.)
+  // (rows without a quantity, e.g. the schedule's, carry only the share done: measured on the fixed figure's total)
+  const sysDone = Number(o.headline?.done ?? o.done ?? (typeof o.ev === 'number' && r.total > 0 ? o.ev * r.total : 0));
+  if (sysDone > r.done + 1e-9) return 0;
   if (r.start) {                                                   // actual start on site: the timeline target runs from here
     o.actualStart = r.start; o.revisedStart = r.start;
     if (o.rag === 'NotDue') o.rag = 'Green';
@@ -220,6 +256,9 @@ function patchReport(x: any): void {
     if (!Array.isArray(row)) continue;
     const g = givenShare(String(row[iCode] ?? '').trim(), String(row[iName] ?? ''));
     if (!g) continue;
+    // the system has passed the fixed figure (work recorded since): its own figures stand, as on the pages (see patch)
+    const sysQty = iQty >= 0 ? parseFloat(String(row[iQty] ?? '').replace(/,/g, '')) : NaN;
+    if (g.done != null && isFinite(sysQty) && sysQty > g.done + 1e-9) continue;
     if (iDone >= 0) row[iDone] = pctText(g.ev);
     if (iProg >= 0) row[iProg] = pctText(g.ev);
     if (g.done != null && iQty >= 0 && row[iQty] !== '' && row[iQty] != null) row[iQty] = String(g.done);
@@ -244,7 +283,7 @@ export function applyOverrides<T>(body: T): T {
         const { key, f } = hit;
         if (f.name && x.code === key) x.name = f.name;                       // the phase's name as given
         if (qtyRule(key, f)) patch(x, { done: f.done!, total: f.total!, start: f.start, unit: f.unit });
-        else if (key === '8' && has(f.done) && has(f.total) && f.total > 0) setConstruction(x, { done: f.done, total: f.total });
+        else if (key === '8' && has(f.done) && has(f.total) && f.total > 0) setConstruction(x, { done: f.done + since8Cr(x.ev), total: f.total });
         else if (key === '9' && workDone != null) totals.push(x);
         else if (key === '10' && billed != null) { x.ev = billed / CFG.contractRs; setAll(x, x.ev, billed / 1e7); }
         if (f.unit && !qtyRule(key, f) && x.headline) x.headline.unit = f.unit;
@@ -267,9 +306,9 @@ export function applyOverrides<T>(body: T): T {
   };
   walk(body);
   // project-level figures: physical progress (value of work done) of the contract value
-  if (workDone != null) for (const t of new Set(totals)) setTotal(t, workDone);
+  if (workDone != null) for (const t of new Set(totals)) setTotal(t, workDone + sinceAllRs(t.ev));
   for (const m of moneys) {
-    if (workDone != null) { m.earnedRs = workDone; m.earnedPct = workDone / m.contractValue; }
+    if (workDone != null) { m.earnedRs = workDone + sinceAllRs(m.earnedPct); m.earnedPct = m.earnedRs / m.contractValue; }
     // billed: a figure an admin saved, until the bills recorded in the system pass it (otherwise the money answer is the bill register itself)
     if (billedFixed && billed != null && typeof m.billedRs === 'number' && billed > m.billedRs) { m.billedRs = billed; m.billedPct = billed / m.contractValue; }
   }

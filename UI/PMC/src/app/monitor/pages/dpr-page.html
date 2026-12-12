@@ -1,0 +1,160 @@
+<!-- one window, like Excel with both files open: workbook tabs on top, toolbar, formula bar + sheet, sheet tabs and status bar below -->
+<div class="dpr-files" role="tablist" aria-label="Open workbooks">
+  <span class="dpr-app"><i class="bi bi-file-earmark-spreadsheet-fill"></i> DPR Sheet</span>
+  @for (b of books() ?? []; track b.key) {
+    <button role="tab" class="dpr-file" [class.on]="b.key === bookKey()" [attr.aria-selected]="b.key === bookKey()" (click)="openBook(b.key)"
+      [title]="b.title + (b.updatedAt ? ' · saved ' + when(b.updatedAt) + (b.updatedBy ? ' by ' + b.updatedBy : '') : '')">
+      <i class="bi bi-file-earmark-excel-fill"></i><span>{{ b.fileName || b.title }}</span>
+      @if (bookPending(b.key); as n) { <i class="dot" [title]="n + ' unsaved change' + (n > 1 ? 's' : '')" [attr.aria-label]="n + ' unsaved changes'"></i> }
+    </button>
+  }
+  <span class="dpr-files-end">
+    @if (book(); as b) { <small class="dpr-upd">@if (b.updatedAt) { Saved {{ when(b.updatedAt) }}@if (b.updatedBy) { · {{ b.updatedBy }} } }</small> }
+    <button class="btn btn-sm btn-light" (click)="toggleFull()" [title]="full() ? 'Exit full screen (Esc)' : 'Full screen'" [attr.aria-label]="full() ? 'Exit full screen' : 'Full screen'">
+      <i class="bi" [class.bi-fullscreen]="!full()" [class.bi-fullscreen-exit]="full()"></i></button>
+  </span>
+</div>
+
+<div class="dpr-tools" role="toolbar" aria-label="Workbook tools">
+  <div class="grp">
+    <button class="btn btn-sm btn-primary" (click)="save()" [disabled]="!pending() || !!busy()" title="Save every sheet's changes (Ctrl+S)" aria-label="Save changes">
+      <i class="bi bi-floppy"></i> Save@if (pending()) { ({{ pending() }} change{{ pending() > 1 ? 's' : '' }}) }
+    </button>
+    <button class="btn btn-sm btn-outline-secondary" (click)="discard()" [disabled]="!pending() || !!busy()" title="Discard every unsaved change" aria-label="Discard unsaved changes"><i class="bi bi-x-lg"></i><span class="lbl"> Discard</span></button>
+    <button class="btn btn-sm btn-outline-secondary" (click)="undo()" [disabled]="!canUndo()" title="Undo (Ctrl+Z)" aria-label="Undo"><i class="bi bi-arrow-counterclockwise"></i></button>
+    <button class="btn btn-sm btn-outline-secondary" (click)="redo()" [disabled]="!canRedo()" title="Redo (Ctrl+Y)" aria-label="Redo"><i class="bi bi-arrow-clockwise"></i></button>
+  </div>
+  <div class="grp">
+    <button class="btn btn-sm btn-outline-secondary" (click)="insertRow(false)" [disabled]="!sheet() || !!busy()" title="Insert a row above the selection" aria-label="Insert row above"><i class="bi bi-arrow-bar-up"></i><span class="lbl"> Row</span></button>
+    <button class="btn btn-sm btn-outline-secondary" (click)="insertRow(true)" [disabled]="!sheet() || !!busy()" title="Insert a row below the selection" aria-label="Insert row below"><i class="bi bi-arrow-bar-down"></i><span class="lbl"> Row</span></button>
+    <button class="btn btn-sm btn-outline-secondary" (click)="deleteRows()" [disabled]="!sheet() || !!busy()" title="Delete the selected rows" aria-label="Delete selected rows"><i class="bi bi-trash3"></i></button>
+  </div>
+  <div class="grp find">
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <input #findBox class="form-control form-control-sm" placeholder="Find (Ctrl+F)" [value]="findQ()" (input)="findQ.set($any($event.target).value); findN.set(null)" (keydown)="findKey($event)" aria-label="Find in sheet">
+    <button class="btn btn-sm btn-outline-secondary" (click)="find(true)" [disabled]="!findQ()" aria-label="Previous match"><i class="bi bi-chevron-up"></i></button>
+    <button class="btn btn-sm btn-outline-secondary" (click)="find()" [disabled]="!findQ()" aria-label="Next match"><i class="bi bi-chevron-down"></i></button>
+    @if (findN() !== null) { <small class="text-muted">{{ findN() ? findN() + ' found' : 'none' }}</small> }
+  </div>
+  <div class="grp ms-lg-auto">
+    <select class="form-select form-select-sm zoom" (change)="setZoom(+$any($event.target).value)" aria-label="Zoom">
+      @for (z of zooms; track z) { <option [value]="z" [selected]="z === zoom()">{{ z * 100 }}%</option> }
+    </select>
+    <button class="btn btn-sm btn-outline-secondary" (click)="refresh()" [disabled]="!!busy()" title="Read the workbook again from the server" aria-label="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+    <button class="btn btn-sm btn-outline-secondary" (click)="download()" [disabled]="!book() || !!busy()" title="Download this workbook (.xlsx)" aria-label="Download workbook"><i class="bi bi-download"></i><span class="lbl"> Download</span></button>
+    <button class="btn btn-sm btn-outline-secondary" (click)="pickUpload()" [disabled]="!book() || !!busy()" title="Upload the new day's DPR (.xlsx): replaces this workbook" aria-label="Upload new DPR workbook"><i class="bi bi-upload"></i><span class="lbl"> Upload DPR</span></button>
+    <input #fileIn type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden (change)="upload($event)">
+    <button class="btn btn-sm" [class.btn-secondary]="panel() === 'history'" [class.btn-outline-secondary]="panel() !== 'history'" (click)="togglePanel('history')" aria-label="Change history"><i class="bi bi-clock-history"></i><span class="lbl"> History</span></button>
+    <button class="btn btn-sm" [class.btn-secondary]="panel() === 'sync'" [class.btn-outline-secondary]="panel() !== 'sync'" (click)="togglePanel('sync')" aria-label="Website sync report">
+      <i class="bi bi-arrow-left-right"></i><span class="lbl"> Sync report</span>@if (sync(); as s) { @if (s.updated) { <span class="badge text-bg-success ms-1">{{ s.updated }}</span> } }
+    </button>
+    <button class="btn btn-sm btn-outline-secondary" aria-label="Keyboard help" title="Type to replace a cell · double-click or F2 to edit · Enter / Tab move · Delete clears · Ctrl+C / Ctrl+V copy and paste blocks with Excel · Ctrl+Z undo · Ctrl+S save · right-click for rows. Formula cells show their result; editing shows the formula."><i class="bi bi-question-circle"></i></button>
+  </div>
+</div>
+
+@if (busy(); as b) { <div class="dpr-busy" role="status"><span class="spinner-border spinner-border-sm"></span> {{ b }}</div> }
+@if (error(); as e) { <div class="alert alert-danger py-2 small mb-0 d-flex gap-2 align-items-center"><i class="bi bi-exclamation-triangle"></i><span class="me-auto">{{ e }}</span><button class="btn btn-sm btn-outline-danger" (click)="refresh()">Try again</button></div> }
+@if (conflict(); as cf) {
+  <div class="alert alert-warning py-2 small mb-0 dpr-conflict" role="alert">
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <i class="bi bi-exclamation-octagon"></i>
+      <span class="me-auto"><b>This sheet was changed elsewhere</b> since you opened it ({{ cf.message }}). Your changes were not saved. Read the sheet again: your changes stay pending; check them and save.</span>
+      <button class="btn btn-sm btn-warning" (click)="reloadKeep()"><i class="bi bi-arrow-repeat"></i> Reload sheet, keep my changes</button>
+      <button class="btn btn-sm btn-outline-secondary" (click)="conflict.set(null)">Close</button>
+    </div>
+    @if (cf.edits.length) {
+      <details class="mt-1"><summary>Your {{ cf.edits.length }} pending change{{ cf.edits.length > 1 ? 's' : '' }}</summary>
+        <table class="mt mt-1"><thead><tr><th>Cell</th><th>Your value</th><th>In the sheet now</th></tr></thead><tbody>
+          @for (x of cf.edits; track $index) { <tr><td class="code">{{ addr(x.r, x.c) }}</td><td>{{ x.value === '' ? '(cleared)' : x.value }}</td><td>{{ currentText(x.r, x.c) }}</td></tr> }
+        </tbody></table>
+      </details>
+    }
+  </div>
+}
+@if (sheet()?.warnings?.length) {
+  <details class="dpr-warn"><summary><i class="bi bi-info-circle"></i> {{ sheet()!.warnings.length }} note{{ sheet()!.warnings.length > 1 ? 's' : '' }} on this sheet</summary>
+    <ul>@for (w of sheet()!.warnings; track $index) { <li>{{ w }}</li> }</ul></details>
+}
+
+<div class="dpr-body" [class.with-panel]="!!panel()">
+  <section class="dpr-sheet" [class.loading-sheet]="loading()">
+    @if (books() === null) {
+      <div class="dpr-empty"><span class="spinner-border spinner-border-sm"></span> Opening the DPR workbooks…</div>
+    } @else if (!books()!.length) {
+      <div class="dpr-empty"><i class="bi bi-file-earmark-x"></i> No DPR workbook is available.@if (error()) { <small>{{ error() }}</small> }</div>
+    } @else {
+      <!-- the grid stays in the page: it holds every sheet's unsaved edits -->
+      <m-sheet-grid [sheet]="sheet()" [sid]="shownSid()" [zoom]="zoom()" (rowsRequest)="rows($event)" (notify)="note($event)" />
+      @if (!sheet() && !loading()) { <div class="dpr-empty over"><i class="bi bi-grid-3x3"></i> Pick a sheet below.</div> }
+    }
+    @if (loading()) { <div class="dpr-loading"><span class="spinner-border spinner-border-sm"></span> Reading the sheet…</div> }
+    @if (book(); as b) {
+      <div class="dpr-tabbar">
+        <button class="nav-btn" (click)="scrollTabs(-1)" aria-label="Scroll sheet tabs left"><i class="bi bi-caret-left-fill"></i></button>
+        <button class="nav-btn" (click)="scrollTabs(1)" aria-label="Scroll sheet tabs right"><i class="bi bi-caret-right-fill"></i></button>
+        <nav #tabs class="dpr-tabs" aria-label="Sheets">
+          @for (s of b.sheets; track s.name) {
+            <button [class.on]="s.name === sheetName()" (click)="openSheet(s.name)" [attr.aria-current]="s.name === sheetName() ? 'page' : null" [title]="s.rows + ' rows × ' + s.cols + ' columns'">
+              {{ s.name }}@if (sheetPending(s.name); as n) { <i class="dot" [title]="n + ' unsaved change' + (n > 1 ? 's' : '')"></i> }
+            </button>
+          }
+        </nav>
+      </div>
+    }
+  </section>
+
+  @if (panel() === 'sync') {
+    <aside class="mcard dpr-panel" aria-label="Website sync report">
+      <div class="ph"><h2><i class="bi bi-arrow-left-right"></i> Website sync report</h2><button class="btn-close" (click)="panel.set(null)" aria-label="Close"></button></div>
+      @if (sync(); as s) {
+        <p class="small text-muted mb-2">{{ when(s.at) }}@if (s.by) { · {{ s.by }} }@if (s.dprDate) { · DPR of {{ fmt.date(s.dprDate) }} }</p>
+        <div class="chips">
+          <button [class.on]="syncFilter() === 'all'" (click)="syncFilter.set('all')">All {{ s.rows.length }}</button>
+          <button [class.on]="syncFilter() === 'updated'" (click)="syncFilter.set('updated')">Updated {{ s.updated }}</button>
+          <button [class.on]="syncFilter() === 'unchanged'" (click)="syncFilter.set('unchanged')">Unchanged {{ s.unchanged }}</button>
+          <button [class.on]="syncFilter() === 'unmatched'" (click)="syncFilter.set('unmatched')">Unmatched {{ s.unmatched }}</button>
+          <button [class.on]="syncFilter() === 'error'" (click)="syncFilter.set('error')">Errors {{ s.errors }}</button>
+        </div>
+        <div class="tscroll pscroll">
+          <table class="mt">
+            <thead><tr><th>DPR figure</th><th>Website item</th><th class="num">Before → after</th></tr></thead>
+            <tbody>
+              @for (r of syncRows(); track $index) {
+                <tr>
+                  <td class="nm">{{ r.label }}<small>{{ r.sheet }}@if (r.value !== null && r.value !== undefined) { · {{ val(r.value) }} {{ r.unit ?? '' }} }</small><span class="pill st-{{ r.status }}">{{ r.status }}</span></td>
+                  <td class="nm">@if (itemLink(r); as l) { <a [routerLink]="l.link" [queryParams]="l.q">{{ r.itemCode }} {{ r.itemName }}</a> } @else { <span class="text-muted">{{ r.itemCode || '–' }} {{ r.itemName ?? '' }}</span> }
+                    @if (r.message) { <small>{{ r.message }}</small> }</td>
+                  <td class="num">{{ val(r.before) }} →<br><b>{{ val(r.after) }}</b></td>
+                </tr>
+              } @empty { <tr><td colspan="3" class="empty">Nothing here.</td></tr> }
+            </tbody>
+          </table>
+        </div>
+      } @else { <div class="empty">No sync has run yet. Save a change, or run the sync now.</div> }
+      <div class="mt-2 d-flex gap-2"><button class="btn btn-sm btn-outline-primary" (click)="runSync()" [disabled]="!!busy()"><i class="bi bi-arrow-repeat"></i> Run sync now</button></div>
+    </aside>
+  }
+  @if (panel() === 'history') {
+    <aside class="mcard dpr-panel" aria-label="Change history">
+      <div class="ph"><h2><i class="bi bi-clock-history"></i> Change history</h2><button class="btn-close" (click)="panel.set(null)" aria-label="Close"></button></div>
+      <label class="small d-flex gap-2 align-items-center mb-2"><input type="checkbox" class="form-check-input m-0" [checked]="historyAll()" (change)="historyAll.set($any($event.target).checked)"> All sheets of this workbook</label>
+      <div class="tscroll pscroll">
+        @if (history() === null) { <div class="empty"><span class="spinner-border spinner-border-sm"></span></div> }
+        @else {
+          <table class="mt">
+            <thead><tr><th>When</th><th>Cell</th><th>Change</th></tr></thead>
+            <tbody>
+              @for (h of historyRows(); track $index) {
+                <tr [class.click]="!!h.sheet" (click)="openHist(h)">
+                  <td class="nm">{{ when(h.at) }}<small>{{ h.user }}</small></td>
+                  <td><span class="pill">{{ h.kind }}</span>@if (h.cell) { <div class="small"><b>{{ h.cell }}</b></div> }@if (h.sheet && historyAll()) { <small class="text-muted">{{ h.sheet }}</small> }</td>
+                  <td class="small">@if (h.kind === 'edit') { <span class="text-muted">{{ h.before || '(empty)' }}</span> → <b>{{ h.after || '(empty)' }}</b> } @else { {{ h.after || h.before }} }</td>
+                </tr>
+              } @empty { <tr><td colspan="3" class="empty">No changes yet.</td></tr> }
+            </tbody>
+          </table>
+        }
+      </div>
+    </aside>
+  }
+</div>

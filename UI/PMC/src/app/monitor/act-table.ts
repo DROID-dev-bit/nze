@@ -1,4 +1,4 @@
-import { Component, inject, input, output, computed, signal } from '@angular/core';
+import { Component, inject, input, output, computed, signal, ElementRef, DestroyRef, afterNextRender } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -7,7 +7,7 @@ import { ItemEditor } from './item-editor';
 import { PeriodFig, PeriodState, PeriodSwitch, RagBadge, figNonZero, figText, fmt, heat, heatDark, periodFig, qtyCols, scheduleText } from './ui';
 
 /** units as the home page's progress table writes them */
-const UNIT: Record<string, string> = { 'Rs Cr': '₹ Cr', m: 'Mtr', km: 'Km', sqm: 'Sqm', month: 'Months', nos: 'Nos', cum: 'Cum' };
+const UNIT: Record<string, string> = { 'Rs Cr': '₹ Cr', m: 'Mtr', km: 'Km', sqm: 'Sqm', month: 'Months', nos: 'Acres', cum: 'Cum' };
 
 /**
  * The activity table of the whole site, drawn exactly as the home page's PROGRESS table:
@@ -47,8 +47,6 @@ const UNIT: Record<string, string> = { 'Rs Cr': '₹ Cr', m: 'Mtr', km: 'Km', sq
                   <button type="button" title="Edit total, unit, work upfront and revised dates" [attr.aria-label]="'Edit ' + r.name" (click)="$event.preventDefault(); $event.stopPropagation(); editor.open(r.id, 'master')"><i class="bi bi-pencil"></i></button>
                   }
                   @if (admin() && !editOnly() && !sub) {
-                  <button type="button" title="Move up" aria-label="Move up" (click)="$event.preventDefault(); $event.stopPropagation(); move.emit({ row: r, by: -1 })"><i class="bi bi-arrow-up"></i></button>
-                  <button type="button" title="Move down" aria-label="Move down" (click)="$event.preventDefault(); $event.stopPropagation(); move.emit({ row: r, by: 1 })"><i class="bi bi-arrow-down"></i></button>
                   <button type="button" class="bad" title="Remove" aria-label="Remove" (click)="$event.preventDefault(); $event.stopPropagation(); remove.emit(r)"><i class="bi bi-trash"></i></button>
                   }
                 </span>
@@ -114,7 +112,7 @@ const UNIT: Record<string, string> = { 'Rs Cr': '₹ Cr', m: 'Mtr', km: 'Km', sq
               <input type="date" class="form-control form-control-sm" name="f" [(ngModel)]="nw.plannedFinish" aria-label="Planned finish" title="Planned finish"></span>
             <span class="at-btn"><button class="btn btn-sm btn-primary" [disabled]="busy()">Add</button><button type="button" class="btn btn-sm btn-link" (click)="adding.set(false)">Cancel</button></span>
             @if (err()) { <small class="at-err">{{ err() }}</small> }
-            <datalist id="at-units"><option value="Nos"></option><option value="m"></option><option value="sqm"></option><option value="cum"></option><option value="km"></option><option value="t"></option><option value="month"></option></datalist>
+            <datalist id="at-units"><option value="Acres"></option><option value="m"></option><option value="sqm"></option><option value="cum"></option><option value="km"></option><option value="t"></option><option value="month"></option></datalist>
           </form>
         } @else {
           <button type="button" class="at-plus no-print adm-ctl" (click)="startAdd()"><i class="bi bi-plus-lg"></i> Add activity</button>
@@ -124,6 +122,22 @@ const UNIT: Record<string, string> = { 'Rs Cr': '₹ Cr', m: 'Mtr', km: 'Km', sq
   `,
 })
 export class ActTable {
+  // keeps the column header row just below the sticky view-tabs bar while the page or the table scrolls
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly stickInit = (() => {
+    const onScroll = () => {
+      const box = this.host.nativeElement.querySelector('.plist.wbal') as HTMLElement | null;
+      if (!box) return;
+      const bar = document.querySelector('m-view-tabs') as HTMLElement | null;
+      const barBottom = bar ? bar.getBoundingClientRect().bottom : 0;
+      const off = Math.max(0, Math.round(barBottom - box.getBoundingClientRect().top));
+      box.style.setProperty('--stick', off + 'px');
+      box.classList.toggle('stuck', off > 0 || box.scrollTop > 0);
+    };
+    afterNextRender(() => { window.addEventListener('scroll', onScroll, true); window.addEventListener('resize', onScroll); onScroll(); });
+    inject(DestroyRef).onDestroy(() => { window.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', onScroll); });
+    return true;
+  })();
   protected readonly fmt = fmt;
   protected readonly fp = figText;
   protected readonly fz = figNonZero;
@@ -158,7 +172,7 @@ export class ActTable {
     for (const [re, to] of lead) if (re.test(n)) return n.replace(re, to);
     return n.replace(/\s+and\s+/gi, ' & ').replace(/\s+-\s+/g, ' – ').replace(/\s+/g, ' ').trim();
   }
-  protected upBal(r: NodeRow): number { const u = this.upfront()[r.id] ?? 0, d = r.headline?.done ?? r.done ?? 0; return Math.max(0, Math.round((u - d) * 100) / 100); }
+  protected upBal(r: NodeRow): number { const u = this.upfront()[r.id] ?? 0, d = r.headline?.done ?? r.done ?? 0; return Math.max(0, Math.round((u - d) * 1000) / 1000); }
   readonly hint = input<string | null>(null);
   /** # column: the activity code, a running number (stage lists), or the Sl. No. of the work schedule Excel (falls back to the running number) */
   readonly numbering = input<'code' | 'index' | 'excel'>('index');   // 1, 2, 3 … (no WBS codes in the tables, 10-12-2026)
@@ -193,14 +207,14 @@ export class ActTable {
   protected nw: any = {};
   protected startAdd(): void {
     const p = this.addUnder();
-    this.nw = { name: '', unit: 'Nos', totalQty: null, plannedStart: p?.plannedStart?.slice(0, 10) ?? null, plannedFinish: p?.plannedFinish?.slice(0, 10) ?? null };
+    this.nw = { name: '', unit: 'Acres', totalQty: null, plannedStart: p?.plannedStart?.slice(0, 10) ?? null, plannedFinish: p?.plannedFinish?.slice(0, 10) ?? null };
     this.err.set(null); this.adding.set(true);
   }
   protected async add(): Promise<void> {
     const p = this.addUnder(), n = this.nw; if (!p || !(n.name ?? '').trim()) return;
     this.busy.set(true); this.err.set(null);
     try {
-      await this.api.createItem({ parentId: p.id, name: n.name.trim(), kind: 'Quantity', unit: n.unit || 'Nos', totalQty: n.totalQty === '' ? null : n.totalQty,
+      await this.api.createItem({ parentId: p.id, name: n.name.trim(), kind: 'Quantity', unit: n.unit || 'Acres', totalQty: n.totalQty === '' ? null : n.totalQty,
         plannedStart: n.plannedStart || null, plannedFinish: n.plannedFinish || null } as any);
       this.adding.set(false); this.api.changed();
     } catch (e) { this.err.set(errorText(e)); } finally { this.busy.set(false); }
@@ -218,7 +232,7 @@ export class ActTable {
   private nums(r: NodeRow): { unit: string; total: number; done: number } | null {
     const h = r.headline;
     if (h) return { unit: this.unit(h.unit), total: h.total, done: h.done };
-    if (r.childCount > 0) return { unit: 'Nos', total: r.leafCount, done: r.completedLeaves ?? 0 };
+    if (r.childCount > 0) return { unit: 'Acres', total: r.leafCount, done: r.completedLeaves ?? 0 };
     if (r.total != null) return { unit: this.unit(fmt.unit(r.unit)), total: r.total, done: r.done ?? 0 };
     return null;
   }
@@ -246,5 +260,5 @@ export class ActTable {
   protected fig(r: NodeRow): PeriodFig | null { return periodFig(r, this.period.key(), r.headline?.total ?? r.total ?? null); }
   protected unit(u: string): string { return UNIT[u] ?? u; }
   /** quantities: whole numbers plain, fractions to two places, Indian grouping */
-  protected qn(v: number | null | undefined): string { return v == null ? '-' : new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(Math.max(0, +(+v).toFixed(2))); }
+  protected qn(v: number | null | undefined): string { return v == null ? '-' : new Intl.NumberFormat('en-IN', { maximumFractionDigits: 3 }).format(Math.max(0, +(+v).toFixed(3))); }
 }

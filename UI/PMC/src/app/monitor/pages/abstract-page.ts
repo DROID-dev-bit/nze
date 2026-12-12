@@ -95,7 +95,7 @@ export class AbstractPage {
     { code: '8', tiles: [
       { tab: 'plan', label: '2D drawings', sub: 'Concept, alignment and site drawings', img: 'assets/plans/concept-alignment-card.jpg' },
       { tab: '3d', label: '3D View', sub: 'Construction plan and the finished flyover', img: 'assets/plans/twin-aerial.jpg' },
-      { tab: 'progress', label: 'Live progress', sub: 'Construction progress on site', img: 'assets/plans/utility-today.jpg' },
+      { tab: 'progress', label: 'Live progress', sub: 'Work progress on site', img: 'assets/plans/utility-today.jpg' },
     ] },
   ];
   /** financial progress for the headline's second ring: the PROGRESS table's Financial row (phase 10), billed of the contract value */
@@ -104,14 +104,14 @@ export class AbstractPage {
   protected phaseId(code: string): number | undefined { return this.data()?.phases.find(p => p.code === code)?.id; }
   protected toTop(): void { document.querySelector('.content')?.scrollTo({ top: 0, behavior: 'smooth' }); }
   /** units as the original site's progress table writes them */
-  protected unitLabel(u: string): string { return ({ 'Rs Cr': '₹ Cr', m: 'Mtr', km: 'Km', sqm: 'Sqm', month: 'Months', nos: 'Nos' } as Record<string, string>)[u] ?? u; }
+  protected unitLabel(u: string): string { return ({ 'Rs Cr': '₹ Cr', m: 'Mtr', km: 'Km', sqm: 'Sqm', month: 'Months', nos: 'Acres' } as Record<string, string>)[u] ?? u; }
   /** quantities: whole numbers plain, fractions to two places, Indian grouping */
-  protected qn(v: number): string { return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(Math.max(0, +v.toFixed(2))); }
+  protected qn(v: number): string { return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 3 }).format(Math.max(0, +v.toFixed(3))); }
   /** rupees → crore, two decimals */
   protected cr(rs: number): string { return new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(rs / 1e7); }
   protected readonly daysLeft = computed(() => {
     const d = this.data(); const f = d?.project['ContractFinish'];
-    return d && f ? dayNum(f) - dayNum(d.asOf) : null;
+    return d && f ? Math.max(0, dayNum(f) - dayNum(d.asOf)) : null;   // never negative
   });
   protected readonly elapsedPct = computed(() => {
     const d = this.data(); const s = d?.project['ContractStart'], f = d?.project['ContractFinish'];

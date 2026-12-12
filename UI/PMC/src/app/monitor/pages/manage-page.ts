@@ -169,7 +169,7 @@ export class ManagePage {
   }
   protected addChild(r: TreeRow): Promise<void> | void {
     const name = prompt(`New sub-item under ${r.code} ${r.name}:`); if (!name) return;
-    return this.run(() => this.api.createItem({ parentId: r.id, name, kind: 'Quantity', unit: 'Nos', totalQty: 1, plannedStart: r.plannedStart, plannedFinish: r.plannedFinish } as any),
+    return this.run(() => this.api.createItem({ parentId: r.id, name, kind: 'Quantity', unit: 'Acres', totalQty: 1, plannedStart: r.plannedStart, plannedFinish: r.plannedFinish } as any),
       `Added "${name}". Set its unit, total and dates with Edit.`);
   }
   protected del(r: TreeRow): Promise<void> | void {

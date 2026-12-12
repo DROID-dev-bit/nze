@@ -91,7 +91,7 @@ export function tileBg(x: number): string {
             <span class="pb-badge" [style.background]="bg(s.phase.ev)" [class.lt]="s.phase.ev >= .55">{{ fmt.pct1(s.phase.ev) }}</span>
             <span class="pb-n">{{ s.count }} {{ s.count === 1 ? 'activity' : 'activities' }}</span>
           </header>
-          @for (g of s.groups; track g.head?.id ?? 0) {
+          @for (g of s.groups; track $index) {
             @if (g.head) { <h3 class="pb-gh"><a [routerLink]="['/phase', g.head.id]">{{ g.head.name }}</a><em>{{ fmt.pct1(g.head.ev) }}</em></h3> }
             @else if (g.label) { <h3 class="pb-gh"><span>{{ g.label }}</span></h3> }
             <div class="pb-grid">
@@ -131,8 +131,8 @@ export class BoardPage {
 
   protected bg(x: number): string { return tileBg(x); }
   protected rowNo(code: string): number | string { return ROW_NO[code] ?? code; }
-  protected round(v: number): number { return Math.round(v * 100) / 100; }
-  /** "23 / 492 Nos"; money as "₹22.86 / ₹351.9 Cr" */
+  protected round(v: number): number { return Math.round(v * 1000) / 1000; }
+  /** "23 / 492 Acres"; money as "₹22.86 / ₹351.9 Cr" */
   protected qtyText(q: Qty): string {
     const done = fmt.num(this.round(q.done ?? 0)), total = fmt.num(q.total);
     return q.unit === 'Rs Cr' ? `₹${done} / ₹${total} Cr` : `${done} / ${total} ${this.unit(q.unit)}`;

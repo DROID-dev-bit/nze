@@ -7,7 +7,7 @@ import { CommentsPage } from './site/pages/comments/comments';
 import { AuthorityPage } from './site/pages/authority/authority';
 import { PmcPage } from './site/pages/pmc/pmc';
 import { EpcPage } from './site/pages/epc/epc';
-import { loggedInGuard } from './monitor/api';
+import { adminGuard, loggedInGuard } from './monitor/api';
 import { CodeRedirect } from './monitor/pages/code-redirect';
 import { Contactpage } from './features/contact/contactpage/contactpage';
 
@@ -36,6 +36,10 @@ export const routes: Routes = [
   { path: 'diary', loadComponent: () => import('./monitor/pages/diary-page').then(m => m.DiaryPage), title: 'Site Diary' + SSP, data: M, canActivate: [loggedInGuard] },
   { path: 'diary/:date', loadComponent: () => import('./monitor/pages/diary-page').then(m => m.DiaryPage), title: 'Site Diary' + SSP, data: M, canActivate: [loggedInGuard] },
   { path: 'manage', loadComponent: () => import('./monitor/pages/manage-page').then(m => m.ManagePage), title: 'Workspace' + SSP, data: M, canActivate: [loggedInGuard] },
+  // the DPR workbooks as Excel sheets (PMC administrator only); leaving with unsaved edits asks first
+  { path: 'dpr', loadComponent: () => import('./monitor/pages/dpr-page').then(m => m.DprPage), title: 'DPR Sheet' + SSP, data: { bodyClass: 'mon dpr-full', shell: false },   // the whole window below the top bar, like a spreadsheet app
+   
+    canActivate: [adminGuard], canDeactivate: [(c: { canLeave?: () => boolean } | null) => c?.canLeave ? c.canLeave() : true] },
   { path: 'login', loadComponent: () => import('./monitor/pages/login-page').then(m => m.LoginPage), title: 'Login' + SSP, data: { bodyClass: 'login', shell: false } },
   // old addresses of the static site open the live pages
   { path: 'group', component: CodeRedirect, data: M },
